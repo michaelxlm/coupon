@@ -103,7 +103,7 @@ const SITES = [
   },
 ];
 
-const CONTACT_EMAIL = 'xlm8826@gmail.com';
+const CONTACT_EMAIL = 'xlm.8826@gmail.com';
 const ICP_URL = 'https://beian.miit.gov.cn/';
 // WO-194 公安备案号链接前缀（拼 recordcode 数字部分）；未申请到号码时页脚不输出链接
 const GONGAN_URL = 'https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=';

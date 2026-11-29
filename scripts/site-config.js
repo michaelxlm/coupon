@@ -43,7 +43,7 @@ const COUPON_SITE = {
       { label: '关于与免责', url: '/about.html' },
     ] },
   ],
-  contact: { email: 'xlm8826@gmail.com', feedback_url: 'https://antucao.com' },
+  contact: { email: 'xlm.8826@gmail.com', feedback_url: 'https://antucao.com' },
 };
 
 // 场景导购（topic/index.html 与 topic/<slug>.html）在主菜单中的落点

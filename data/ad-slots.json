@@ -1222,27 +1222,6 @@
         "footer",
         "next"
       ],
-      "weight": 3,
-      "id": "self-main-store",
-      "type": "self",
-      "eyebrow": "同族 · 省钱导购",
-      "title": "妥妥省钱 · store.fangkelianmeng.com",
-      "desc": "本地好店与优惠导购，先领券再下单，边逛边省。",
-      "cta": "去省钱 →",
-      "url": "https://store.fangkelianmeng.com/",
-      "rel": "noopener"
-    },
-    {
-      "enabled": true,
-      "pages": [
-        "*"
-      ],
-      "placements": [
-        "carousel",
-        "inline",
-        "footer",
-        "next"
-      ],
       "weight": 1,
       "id": "self-notes",
       "type": "self",

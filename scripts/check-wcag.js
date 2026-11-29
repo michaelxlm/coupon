@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* ==========================================================================
    check-wcag.js · 反色字对比度门禁（审计 T4，零依赖 Node 18+）
-   按站点分派配置（ROOT 目录名登记）：默认 store-web 变体直校
+   按站点分派配置（ROOT 目录名登记）：默认变体直校
    --primary / --primary-strong；zangeng 变体直校 --accent-solid 体系。
  *   aiWeb 使用 --accent-solid / --accent-strong，并额外覆盖返回顶部等反色字载体。
    校验两件事：

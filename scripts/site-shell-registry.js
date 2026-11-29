@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 /* ==========================================================================
-   site-shell-registry.js · 十站展示层唯一注册表（Site Shell Spec v1.0）
+   site-shell-registry.js · 九站展示层唯一注册表（Site Shell Spec v1.0）
    --------------------------------------------------------------------------
    单一事实源。改站点名 / 域名 / 定位 / 品牌色 / 广告配额只改本文件，然后：
      node packages/static-build-kit/sync-shell.js
@@ -15,7 +15,7 @@ const path = require('path');
    漂移门禁会红。品牌展示名用 name 字段（canonical），两者允许不同。
    ========================================================================== */
 
-const SHELL_VERSION = '1.0.1';
+const SHELL_VERSION = '1.0.2';
 
 /** 顺序与 main-api/shared/partials/index.js 的 SISTER_SITES 保持一致 */
 const SITES = [
@@ -93,21 +93,13 @@ const SITES = [
     source: '工具算法与文案由本站整理，结果仅供日常参考。',
     update: '按使用反馈迭代，重大算法变更会在关于页说明。',
   },
-  {
-    key: 'store-web', domain: 'store.fangkelianmeng.com', name: '东北电动车汇', label: '东北电动车汇',
-    tagline: '电动车选车看车与本地商家信息', group: 'commerce', type: 'commerce',
-    brand: '#dc2626', icp: '京ICP备18062653号-23', adQuota: 3,
-    about: '/about/wx.html', privacy: '/about/privacy.html', sitemap: '/sitemap.xml',
-    source: '车型与商家信息来自中台内容库，购买前请以门店为准。',
-    update: '车型与活动随中台内容同步更新。',
-  },
 ];
 
 const CONTACT_EMAIL = 'xlm.8826@gmail.com';
 const ICP_URL = 'https://beian.miit.gov.cn/';
 // WO-194 公安备案号链接前缀（拼 recordcode 数字部分）；未申请到号码时页脚不输出链接
 const GONGAN_URL = 'https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=';
-// 单一配置源：本文件在单源目录（src/）与十站副本（<site>/scripts/）都会被执行，
+// 单一配置源：本文件在单源目录（src/）与九站副本（<site>/scripts/）都会被执行，
 // 两种位置都能解析到 packages/static-build-kit/gongan.json。
 function loadGonganConfig() {
   const candidates = [
@@ -148,7 +140,7 @@ function get(key) {
   return SITES.filter(s => s.key === key || s.domain === key)[0] || null;
 }
 
-/** 排除本站的 9 条跨站链接（顺序 = 注册表顺序） */
+/** 排除本站的 8 条跨站链接（顺序 = 注册表顺序） */
 function sisterFor(key) {
   const self = get(key);
   const selfDomain = self ? self.domain : String(key || '');
@@ -179,7 +171,8 @@ function configFor(key) {
   const s = get(key);
   if (!s) return null;
   return {
-    version: SHELL_VERSION, key: s.key, domain: s.domain, name: s.name,
+    version: SHELL_VERSION, key: s.key, mpSite: s.key === 'aiWeb' ? 'aiweb' : s.key,
+    domain: s.domain, name: s.name,
     tagline: s.tagline, brand: s.brand, type: s.type, quota: quotaFor(s.key),
     about: s.about, privacy: s.privacy, hub: HUB_PATH,
     sister: sisterFor(s.key), related: relatedFor(s.key, 3), siteCount: SITES.length,

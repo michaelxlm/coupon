@@ -3,7 +3,7 @@
  * fingerprint.js · 内容哈希指纹（零依赖，Node 18+）· 双模式单源
  *
  * 背景（2026-11 改造）：此前各站各自存一份 fingerprint.js，已分叉为两种不兼容方案：
- *   - Gen-1（store-web / xuyiheng-tools）：生成 assets/manifest.json（path→token），
+ *   - Gen-1（xuyiheng-tools）：生成 assets/manifest.json（path→token），
  *     prerender 引用资源时按 manifest 追加 ?v=<token>（查询串缓存失效）。
  *   - Gen-2（其余 8 站）：把资源复制为 name.<hash>.ext 并改写 HTML/CSS 引用（文件名失效）。
  * 本文件为两者唯一事实源，由 site.json 的 build.fingerprintMode 选择，行为完全等价于原方案：
@@ -114,7 +114,7 @@ function resolveMode() {
 }
 
 /* ==========================================================================
- * Gen-1 · manifest 模式：复刻原 store-web/xuyiheng-tools fingerprint.js
+ * Gen-1 · manifest 模式：复刻原 xuyiheng-tools fingerprint.js
  *   扫描 assets 下 .min.css/.min.js，对每个取 sha256 前 10 位作为 token，
  *   生成 assets/manifest.json：{ "/assets/css/theme.min.css": "a1b2c3d4e5", ... }
  *   prerender 引用资源时按 manifest 追加 ?v=<token>。

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   site-shell.css · 十站展示层统一皮肤（Site Shell Spec v1.0）
+   site-shell.css · 九站展示层统一皮肤（Site Shell Spec v1.0）
    单一事实源：packages/static-build-kit/shared/site-shell.css
    由 sync-shell.js 分发到各站 assets/css/site-shell.css，禁止站点内改动。
    仅作用于 .ss-* / #site-shell-* 组件，不改各站业务样式。

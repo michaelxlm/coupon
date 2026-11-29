@@ -14,7 +14,7 @@
      - 与紧随其后的优惠券位留足间距（下外边距 40px），两块不贴在一起
      - 优惠券位由独立 coupon-slot.js 渲染（正文中部），与广告内容不同
    （历史能力：carousel 顶部轮播 / footer 多条淡入淡出 / 图片卡仍保留在代码与数据中，仅默认不启用）
-   样式：脚本自带（注入 <style id="ad-slots-style">，adsl- 前缀），不依赖各站主题 CSS，保证十站一致。
+   样式：脚本自带（注入 <style id="ad-slots-style">，adsl- 前缀），不依赖各站主题 CSS，保证九站一致。
 
    埋点（复用统一埋点 SDK，口径与原脚本一致）：
      - 展示 ad_view：可见 ≥50% 且停留 1s 计一次，同一广告同一会话只报一次
@@ -31,7 +31,7 @@
   'use strict';
 
   var CONFIG = {
-    // 十站统一广告 JSON：管理端「广告管理」一键生成并同步到 OSS
+    // 九站统一广告 JSON：管理端「广告管理」一键生成并同步到 OSS
     src: 'https://antucao.oss-cn-beijing.aliyuncs.com/json/ad-slots.json',
     // 远程取不到时的本地兜底（各站保留 data/ad-slots.json）
     fallbackSrc: 'data/ad-slots.json',

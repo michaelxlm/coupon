@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /* ==========================================================================
-   apply-site-shell.js · 十站展示层统一注入器（Site Shell Spec v1.0）
+   apply-site-shell.js · 九站展示层统一注入器（Site Shell Spec v1.0）
    构建期零依赖脚本；部署流水线中「所有生成/压缩/指纹/自检之后、tar 同步之前」
    的最后一步运行。对全站 HTML 幂等写入五类标记块：
      SITE-SHELL:CSS / RUNTIME / FOOTER / ABOUT / SITEMAP
@@ -17,6 +17,24 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const R = require('./site-shell-registry');
+
+// 站点副本优先使用同目录模块；缺失时回退到 CI 已检出的 packages 单源仓。
+function loadKitModule(name, exportName) {
+  const candidates = [
+    path.join(__dirname, name),
+    path.join(__dirname, '..', '..', 'packages', 'static-build-kit', 'src', name),
+  ];
+  for (const file of candidates) {
+    if (!fs.existsSync(file)) continue;
+    try {
+      const mod = require(file);
+      if (typeof mod[exportName] === 'function') return mod;
+    } catch (e) { /* 继续尝试 packages 单源 */ }
+  }
+  return null;
+}
+const PARTIALS = loadKitModule('shared-partials.js', 'renderThemeBoot');
+const NAVIGATION = loadKitModule('shared-navigation.js', 'renderNavSeamless');
 
 const args = process.argv.slice(2);
 const arg = (name) => {
@@ -156,11 +174,6 @@ const EN_SITE_COPY = {
     source: 'Algorithms and copy are curated by the site; results are for everyday reference.',
     update: 'Tools improve with feedback; major algorithm changes are documented on the about page.',
   },
-  'store.fangkelianmeng.com': {
-    name: 'NE E-Vehicle Hub', tagline: 'Electric-vehicle comparisons and local dealer information',
-    source: 'Vehicle and dealer data comes from the central content library; confirm with the store before buying.',
-    update: 'Vehicles and campaigns update with the central content feed.',
-  },
 };
 
 function siteView(site, lang) {
@@ -185,10 +198,12 @@ function sisterView(item, lang) {
 function renderCss(v) {
   return block('css', '<link rel="stylesheet" href="/assets/css/site-shell.css?v=' + v + '" data-site-shell="css">');
 }
-function renderRuntime(cfg, v) {
+function renderRuntime(cfg, v, lang) {
   const json = JSON.stringify(cfg).replace(/</g, '\\u003c');
   const cfgTag = '<script id="site-shell-config" type="application/json">' + json + '</' + 'script>';
-  return block('runtime', cfgTag + '\n' +
+  // 小程序码配置与 Site Shell 同源，避免完整构建重生成 HTML 后丢失；英文页按 WO-140 不加载。
+  const mpCfg = lang === 'en' ? '' : '<script>window.MpSlotConfig={site:' + JSON.stringify(cfg.mpSite) + '};</script>\n';
+  return block('runtime', cfgTag + '\n' + mpCfg +
     '<script src="/assets/js/site-shell.js?v=' + v + '" data-site-shell="js" defer></' + 'script>');
 }
 
@@ -360,7 +375,39 @@ function renderAbout(site, lang) {
   return block('about', html);
 }
 
-function renderHub(site, cfg, v) {
+function renderHubAlternates(site, hasEnHub) {
+  // aiWeb 的 hreflang 门禁覆盖 sites.html；中文独有页不得谎报英文版。
+  if (!hasEnHub && site.key !== 'aiWeb') return '';
+  const canonical = 'https://' + site.domain + R.HUB_PATH;
+  const enUrl = 'https://' + site.domain + '/en' + R.HUB_PATH;
+  const links = [
+    ['zh-CN', canonical],
+    hasEnHub ? ['en', enUrl] : null,
+    ['x-default', hasEnHub ? enUrl : canonical],
+  ].filter(Boolean);
+  return links.map(([lang, href]) =>
+    '<link rel="alternate" hreflang="' + lang + '" href="' + href + '">').join('\n');
+}
+
+// 站群页重建时保留既有物料运行期脚本（含指纹与 slot-loader），缺省才补独立 mp-slot。
+function renderHubMpRuntime(existingHub) {
+  const hit = String(existingHub || '').match(/<script\b[^>]*\bsrc=["'][^"']*(?:\/|^)(?:mp-slot|slot-loader)(?:\.[A-Za-z0-9_-]+)?\.js(?:[?#][^"']*)?["'][^>]*>\s*<\/script>/i);
+  return hit ? hit[0] : '<script src="/assets/js/mp-slot.js" defer></script>';
+}
+
+function renderHub(site, cfg, v, hasEnHub, existingHub) {
+  const themeLegacy = {
+    aiWeb: ['theme', 'cs-color-tool:theme'],
+    'color-tool': ['theme', 'cs-color-tool:theme'],
+    visitor: ['theme', 'cs-color-tool:theme'],
+    notes: ['__theme'], zangeng: ['__theme'], coupon: ['__theme'], history: ['__theme'],
+    'main-img': ['__theme'], 'xuyiheng-tools': ['theme'],
+  };
+  const themeBoot = PARTIALS.renderThemeBoot({ legacy: themeLegacy[site.key] || [] });
+  const navSeamless = NAVIGATION.renderNavSeamless({ site: site.key });
+  const canonical = 'https://' + site.domain + R.HUB_PATH;
+  const alternates = renderHubAlternates(site, hasEnHub);
+  const mpRuntime = renderHubMpRuntime(existingHub);
   const cards = R.SITES.map(s => {
     const isSelf = s.key === site.key;
     const url = isSelf ? '/' : 'https://' + s.domain + '/?src=hub';
@@ -371,12 +418,13 @@ function renderHub(site, cfg, v) {
       '<span class="ss-hub-desc">' + esc(s.tagline) + '</span>' +
       (isSelf ? '<b>当前站点</b>' : '') + '</a></li>';
   }).join('\n');
-  return '<!doctype html>\n<html lang="zh-CN">\n<head>\n' +
+  return '<!doctype html>\n<html lang="zh-CN" data-theme-default="light">\n<head>\n' +
     '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
+    themeBoot + '\n' +
     '<title>全部站点 · 站群导航</title>\n' +
-    '<meta name="description" content="十站站群导航：工具、内容、画廊与选车站点一览。">\n' +
-    '<link rel="canonical" href="https://' + site.domain + R.HUB_PATH + '">\n' +
-    renderCss(v) + '\n' +
+    '<meta name="description" content="九站站群导航：工具、内容、画廊与选车站点一览。">\n' +
+    '<link rel="canonical" href="' + canonical + '">' + (alternates ? '\n' + alternates : '') + '\n' +
+    renderCss(v) + '\n' + navSeamless + '\n' +
     '</head>\n<body class="ss-hub" data-site-shell-hub="1">\n' +
     '<main class="ss-hub-main">\n  <header class="ss-hub-head">' +
     '<a class="ss-hub-back" href="/">← 返回 ' + esc(site.name) + '</a>' +
@@ -384,7 +432,7 @@ function renderHub(site, cfg, v) {
     '  <ul class="ss-hub-grid">\n' + cards + '\n  </ul>\n' +
     '  <p class="ss-hub-foot">© ' + new Date().getFullYear() + ' ' + esc(site.name) +
     ' · <a href="' + esc(site.about) + '">关于</a> · <a href="' + esc(site.sitemap) + '">站点地图</a></p>\n' +
-    '</main>\n' + renderRuntime(cfg, v) + '\n</body>\n</html>\n';
+    '</main>\n' + renderRuntime(cfg, v, 'zh') + '\n' + mpRuntime + '\n</body>\n</html>\n';
 }
 
 function replaceOrInsert(html, kind, body, anchorRe) {
@@ -447,7 +495,7 @@ function injectAbout(html, site, lang) {
 function injectHtml(html, ctx) {
   let out = html;
   out = replaceOrInsert(out, 'css', renderCss(ctx.v), /<\/head>/i);
-  out = replaceOrInsert(out, 'runtime', renderRuntime(ctx.cfg, ctx.v), /<\/body>/i);
+  out = replaceOrInsert(out, 'runtime', renderRuntime(ctx.cfg, ctx.v, ctx.lang), /<\/body>/i);
   if (!ctx.isHub) {
     out = injectFooter(out, ctx.site, ctx.cfg, ctx.lang);
     if (ctx.isAbout) out = injectAbout(out, ctx.site, ctx.lang);
@@ -471,6 +519,10 @@ function injectSitemap(site) {
 
 function main() {
   if (!SITE) { console.error('✗ 未知站点：' + SITE_KEY); process.exit(2); }
+  if (!PARTIALS || !NAVIGATION) {
+    console.error('✗ 缺少 static-build-kit 共享主题/导航模块，请检出 packages 单源仓后重试');
+    process.exit(2);
+  }
   const cfg = R.configFor(SITE.key);
   const missing = [CSS_FILE, JS_FILE].filter(f => !fs.existsSync(f));
   if (missing.length) {
@@ -527,8 +579,9 @@ function main() {
     return;
   }
 
-  const hubHtml = renderHub(SITE, cfg, v);
-  const hubChanged = !fs.existsSync(HUB_FILE) || fs.readFileSync(HUB_FILE, 'utf8') !== hubHtml;
+  const existingHub = fs.existsSync(HUB_FILE) ? fs.readFileSync(HUB_FILE, 'utf8') : '';
+  const hubHtml = renderHub(SITE, cfg, v, fs.existsSync(path.join(ROOT, 'en', 'sites.html')), existingHub);
+  const hubChanged = existingHub !== hubHtml;
   if (hubChanged && !DRY) fs.writeFileSync(HUB_FILE, hubHtml, 'utf8');
   const smChanged = DRY ? false : injectSitemap(SITE);
 
@@ -539,4 +592,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { run: main };
+module.exports = { run: main, renderRuntime, renderHub };

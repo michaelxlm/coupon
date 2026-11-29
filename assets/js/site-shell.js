@@ -1,5 +1,5 @@
 /* ==========================================================================
-   site-shell.js · 十站展示层统一运行时（Site Shell Spec v1.0）
+   site-shell.js · 九站展示层统一运行时（Site Shell Spec v1.0）
    单一事实源：packages/static-build-kit/shared/site-shell.js
    职责：① 写入品牌色 ② 广告/券/图位硬配额（S4） ③ 短内容页标记（S5）
         ④ 统一回到顶部。页脚/关于/互链由构建期注入，运行时不改动 DOM 结构。
@@ -22,7 +22,7 @@
   // 不参与广告/券/图位的首屏硬配额。若把它留在 HOST_SEL 里，govern() 会按
   // 「footer/carousel 位必静音 + aux 超额」给它打 data-shell-muted=promo，
   // site-shell.css 的 [data-shell-muted]{display:none!important} 会把卡片整个藏掉
-  // （WO-140 重出码后十站均踩此坑：manifest 13/13 ok、卡片已渲染，用户却看不到二维码）。
+  // （WO-140 重出码后九站均踩此坑：manifest 13/13 ok、卡片已渲染，用户却看不到二维码）。
   var HOST_SEL = '[data-ad-slot],[data-coupon-slot],[data-img-slot]';
 
   try { doc.documentElement.style.setProperty('--ss-brand', cfg.brand || '#3b6cff'); } catch (e) {}
@@ -120,7 +120,7 @@
   function backToTop() {
     if (doc.getElementById('site-shell-top')) return;
     // 站群统一「回到顶部」：历史站点各自带 .back-to-top / #backToTop 等控件，
-    // 与统一按钮并存时会出现两个重叠的悬浮箭头（实测 7/10 站如此）。
+    // 与统一按钮并存时会出现两个重叠的悬浮箭头（多数历史站点如此）。
     // 先隐藏站点自带控件，仅保留统一实现（顶部不显示、滚动 600px 后淡入），避免重复与样式漂移。
     var legacy = doc.querySelectorAll('.back-to-top, #backToTop, #back-to-top, [data-back-to-top]');
     for (var li = 0; li < legacy.length; li++) {

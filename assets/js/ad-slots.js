@@ -590,7 +590,8 @@
   }
 
   function scheduleBoundary(host, ad, data, hosts) {
-    if (ad.kind !== 'fixed') return;
+    // 定时器只负责已通过候选校验的广告；入口再次校验，避免后续代码绕过 URL 白名单。
+    if (ad.kind !== 'fixed' || !safeUrl(ad.url)) return;
     var boundaries = [ millis(ad.startAt), millis(ad.endAt) ].filter(Boolean);
     var now = Date.now();
     boundaries.forEach(function (boundary) {

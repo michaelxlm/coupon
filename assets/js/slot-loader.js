@@ -6,8 +6,8 @@
 /* ===== ad-slots.js ===== */
 /* ==========================================================================
    ad-slots.js · 统一广告位渲染 + 轮播 + 埋点（零依赖，纯静态可用）
-   —— 本文件为各站共用的唯一权威副本（main-api 为单一事实源）；
-      由 main-api/scripts/sync-ad-js.js 分发到各站自托管目录（静态/构建站 assets/js/，uni-app 两端 static/），
+   —— 本文件为各站共用的唯一权威副本（packages/site-sdk/src 为单一事实源）；
+      由 packages/site-sdk/sync.js 分发到各站自托管目录，并同步 main-api 兼容副本，
       HTML 以同源路径引用；【不再从 OSS 加载可执行脚本】，数据 ad-slots.json 仍从 OSS 读取。
       各站仅需：<script>window.AdSlotsConfig={site:'<key>'}</script> + <script src 本文件 defer>
       SPA 站（main-tool H5 端）额外：页面/组件 mounted 后调 window.AdSlots.scan() 补扫新容器
@@ -20,7 +20,7 @@
      - 与紧随其后的优惠券位留足间距（下外边距 40px），两块不贴在一起
      - 优惠券位由独立 coupon-slot.js 渲染（正文中部），与广告内容不同
    （历史能力：carousel 顶部轮播 / footer 多条淡入淡出 / 图片卡仍保留在代码与数据中，仅默认不启用）
-   样式：脚本自带（注入 <style id="ad-slots-style">，adsl- 前缀），不依赖各站主题 CSS，保证六站一致。
+   样式：脚本自带（注入 <style id="ad-slots-style">，adsl- 前缀），不依赖各站主题 CSS，保证十站一致。
 
    埋点（复用统一埋点 SDK，口径与原脚本一致）：
      - 展示 ad_view：可见 ≥50% 且停留 1s 计一次，同一广告同一会话只报一次
@@ -37,13 +37,13 @@
   'use strict';
 
   var CONFIG = {
-    // 六站统一广告 JSON：管理端「广告管理」一键生成并同步到 OSS
+    // 十站统一广告 JSON：管理端「广告管理」一键生成并同步到 OSS
     src: 'https://antucao.oss-cn-beijing.aliyuncs.com/json/ad-slots.json',
     // 远程取不到时的本地兜底（各站保留 data/ad-slots.json）
     fallbackSrc: 'data/ad-slots.json',
     // 本地优先：先用同源 JSON 立即渲染，再后台拉远程，仅确有更新时覆盖
     localFirst: true,
-    // 本站分片 key：aiweb / color-tool / visitor / 585ink / zangeng / 20101115 / main-tool
+    // 本站分片 key：十个静态媒体使用独立 key；main-tool/main-store 仅供 legacy 消费端
     site: 'aiweb',
     debug: false,
     viewRatio: 0.5,
@@ -217,8 +217,8 @@
   }
 
   // 历史能力保留：carousel 顶部轮播默认不启用，启用时按 placement 过滤候选位
-  // eslint-disable-next-line no-unused-vars
   function matchPlacement(ad, placement) {
+    if (ad.placement) return String(ad.placement) === placement;
     var list = ad.placements;
     if (!list || !list.length) return true;
     for (var i = 0; i < list.length; i++) {
@@ -227,13 +227,28 @@
     return false;
   }
 
-  function inPeriod(ad) {
-    var now = new Date();
-    var today = now.getFullYear() + '-' +
-      ('0' + (now.getMonth() + 1)).slice(-2) + '-' +
-      ('0' + now.getDate()).slice(-2);
-    if (ad.startAt && typeof ad.startAt === 'string' && today < ad.startAt) return false;
-    if (ad.endAt && typeof ad.endAt === 'string' && today > ad.endAt) return false;
+  function millis(value) {
+    if (value === null || value === undefined || value === '') return 0;
+    if (typeof value === 'number') return isFinite(value) && value > 0 ? value : 0;
+    if (typeof value === 'string' && /^\d+$/.test(value)) {
+      var numeric = Number(value);
+      return isFinite(numeric) && numeric > 0 ? numeric : 0;
+    }
+    return 0;
+  }
+
+  function inPeriod(ad, nowMs) {
+    var now = nowMs === undefined ? Date.now() : nowMs;
+    var start = millis(ad.startAt);
+    var end = millis(ad.endAt);
+    if (start && now < start) return false;
+    if (end && now >= end) return false;
+    var date = new Date(now);
+    var today = date.getFullYear() + '-' +
+      ('0' + (date.getMonth() + 1)).slice(-2) + '-' +
+      ('0' + date.getDate()).slice(-2);
+    if (!start && ad.startAt && typeof ad.startAt === 'string' && today < ad.startAt) return false;
+    if (!end && ad.endAt && typeof ad.endAt === 'string' && today > ad.endAt) return false;
     return true;
   }
 
@@ -389,7 +404,7 @@
     a.href = applyAffiliate(safeUrl(ad.url), ad) || '#';
     a.target = ad.target || '_blank';
     var isNext = placement === 'next';
-    a.setAttribute('rel', ad.rel || (isNext ? 'noopener' : 'sponsored noopener'));
+    a.setAttribute('rel', ad.kind === 'fixed' ? 'sponsored noopener' : (ad.rel || (isNext ? 'noopener' : 'sponsored noopener')));
     a.setAttribute('data-track', isNext ? 'next_step_click' : 'ad_click');
     a.setAttribute('data-track-props', JSON.stringify({
       ad_id: ad.id || '', slot: placement, type: ad.type || (isNext ? 'next' : 'self'), card: ad.cardType || '', page: pageId(),
@@ -409,7 +424,14 @@
    * @param ads
    * @param placement
    */
+  function clearHostTimers(host) {
+    var timers = host.__adslTimers || [];
+    for (var i = 0; i < timers.length; i++) global.clearTimeout(timers[i]);
+    host.__adslTimers = [];
+  }
+
   function renderCards(host, ads, placement) {
+    clearHostTimers(host);
     var doc = global.document;
     if (ads.length === 1) {
       var single = ads[0];
@@ -428,7 +450,7 @@
     var cards = stack.children;
     if (cards[0]) cards[0].classList.add('is-active');
     observeView(cards[0], ads[0], placement);
-    global.setInterval(function () {
+    var timer = global.setInterval(function () {
       if (cards[idx]) cards[idx].classList.remove('is-active');
       idx = (idx + 1) % cards.length;
       if (cards[idx]) {
@@ -436,6 +458,7 @@
         observeView(cards[idx], ads[idx], placement);
       }
     }, CONFIG.rotateInterval);
+    (host.__adslTimers || (host.__adslTimers = [])).push(timer);
   }
 
   /**
@@ -566,8 +589,46 @@
   /* ------------------------------ 主流程 ------------------------------ */
   // 本次会话已拉取的广告 JSON（SPA 路由切换后新容器直接用它渲染，不重复走网络）
   var lastData = null;
+  var expiredFixed = {};
 
-  function apply(data, hosts) {
+  function fixedKey(ad) {
+    return String(ad.mediaId || ad.id || '') + '@' + String(millis(ad.endAt) || ad.endAt || '');
+  }
+
+  function scheduleBoundary(host, ad, data, hosts) {
+    if (ad.kind !== 'fixed') return;
+    var boundaries = [ millis(ad.startAt), millis(ad.endAt) ].filter(Boolean);
+    var now = Date.now();
+    boundaries.forEach(function (boundary) {
+      if (boundary <= now) return;
+      var delay = boundary - now;
+      // 超过 setTimeout 上限时分段等待，避免长周期广告永不触发。
+      var wait = Math.min(delay, 2147483647);
+      var timer = global.setTimeout(function () {
+        if (wait < delay) { scheduleBoundary(host, ad, data, hosts); return; }
+        if (boundary === millis(ad.endAt)) expiredFixed[fixedKey(ad)] = true;
+        apply(data, hosts, boundary === millis(ad.endAt) ? fixedKey(ad) : '');
+        loadJson(CONFIG.src, function (remote) {
+          if (!remote) return;
+          lastData = remote;
+          apply(remote, docHosts(global.document));
+        });
+      }, wait);
+      (host.__adslTimers || (host.__adslTimers = [])).push(timer);
+    });
+  }
+
+  function docHosts(doc) {
+    return doc ? Array.prototype.slice.call(doc.querySelectorAll('[data-ad-slot]')) : [];
+  }
+
+  function candidateMatches(ad, placement, page) {
+    if (!ad || ad.enabled === false || ad.type === 'next') return false;
+    if (!matchPage(ad, page) || !matchPlacement(ad, placement) || !safeUrl(ad.url)) return false;
+    return !(ad.kind === 'fixed' && expiredFixed[fixedKey(ad)]);
+  }
+
+  function apply(data, hosts, expiringFixedKey) {
     var site = pickSite(data);
     var settings = (site && site.settings) || (data && data.settings) || {};
     if (settings.enabled === false) { log('disabled by settings'); return; }
@@ -602,6 +663,7 @@
 
     for (i = 0; i < hosts.length; i++) {
       var host = hosts[i];
+      clearHostTimers(host);
       host.innerHTML = '';
       if (host.className.indexOf('adsl-host') === -1) host.className = (host.className ? host.className + ' ' : '') + 'adsl-host';
       host.removeAttribute('data-ad-filled');
@@ -617,22 +679,33 @@
       var placement = target.getAttribute('data-ad-slot') || 'inline';
       showHost(target);
       var candidates = [];
+      var upcomingFixed = null;
+      var nowMs = Date.now();
       for (var j = 0; j < all.length; j++) {
         var ad = all[j];
-        if (!ad || ad.enabled === false) continue;
-        if (ad.type === 'next') continue;
-        if (!matchPage(ad, page)) continue;
-        if (!inPeriod(ad)) continue;
-        if (!safeUrl(ad.url)) continue;
+        if (!candidateMatches(ad, placement, page) || !inPeriod(ad, nowMs)) continue;
         candidates.push(ad);
       }
-      if (!candidates.length) {
+      var fixed = candidates.filter(function (ad) { return ad.kind === 'fixed'; });
+      if (!fixed.length) {
+        for (var n = 0; n < all.length; n++) {
+          var future = all[n];
+          if (!candidateMatches(future, placement, page) || future.kind !== 'fixed') continue;
+          var startAt = millis(future.startAt);
+          var endAt = millis(future.endAt);
+          if (startAt > nowMs && (!endAt || endAt > startAt)) { upcomingFixed = future; break; }
+        }
+      }
+      var chosen = fixed.length ? [ fixed[0] ] : (expiringFixedKey ? [] : pickMany(candidates, 1));
+      if (!chosen.length) {
         hideHost(target);
         log('empty: single ad @', page);
       } else {
-        renderCards(target, pickMany(candidates, 1), placement); // 每页仅一条静态广告
+        renderCards(target, chosen, placement); // 付费固定位独占，否则每页一条普通广告
+        scheduleBoundary(target, chosen[0], data, hosts);
         target.setAttribute('data-ad-filled', '1');
       }
+      if (upcomingFixed) scheduleBoundary(target, upcomingFixed, data, hosts);
     } else {
       log('no in-article ad host');
     }
@@ -742,7 +815,13 @@
   }
 
   // scan：供 SPA（uni-app H5 等）页面/组件挂载后手动补扫新容器；已渲染过的不会重复处理
-  global.AdSlots = { render: buildCard, pageId: pageId, config: CONFIG, scan: boot };
+  global.AdSlots = {
+    render: buildCard, pageId: pageId, config: CONFIG, scan: boot,
+    destroy: function () {
+      docHosts(global.document).forEach(clearHostTimers);
+      expiredFixed = {};
+    },
+  };
 })(window);
 
 

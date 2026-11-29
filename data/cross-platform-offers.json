@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T06:19:14.598Z",
+  "updatedAt": "2026-11-29T04:24:45.888Z",
   "generatedBy": "scripts/build-cross-platform.js",
   "source": "data/coupon-snapshot.json",
   "note": "仅使用券快照中真实存在的 platform 与到手价；未生成任何缺失平台报价、点击数据或同款猜测。单平台组不构成立足比价。",
-  "totalCoupons": 260,
-  "validOffers": 260,
-  "dedupedOffers": 260,
-  "groupCount": 260,
+  "totalCoupons": 294,
+  "validOffers": 294,
+  "dedupedOffers": 293,
+  "groupCount": 293,
   "comparableGroupCount": 0,
   "platformsSeen": [
     "jd",
@@ -16,8 +16,8 @@
   "normalizeRule": "小写去空白 → 去括号块 → 去促销词 → 去规格数量 → 去活动价数字 → 去分隔符号；键长<4 不归并",
   "items": [
     {
-      "key": "1996系列ecojacketlogo字母撞色刺绣立领绒服男女",
-      "label": "1996系列Eco Jacket Logo字母撞色刺绣立领绒服男女同款",
+      "key": "202615.6英寸高性能轻薄笔记本电脑ai办公学习商务游戏全能本",
+      "label": "2026新款15.6英寸高性能轻薄笔记本电脑AI办公学习商务游戏全能本",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -26,35 +26,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 69,
-          "tao_id": "vrwWn3IZt6728rP0Nu9pwI0te-eQ9mM0QIzvMQgBBvI9O",
-          "_id": "6b092a5b6b024e6753c24d09",
-          "title": "1996系列Eco Jacket Logo字母撞色刺绣立领绒服男女同款"
+          "price": 955,
+          "tao_id": "POyDXkXYt3t6aRdPzo6FxXWIPt6-36GWN76IXROD0vWwhR",
+          "_id": "6b0b8ef696ed83d0ebeb86c1",
+          "title": "2026新款15.6英寸高性能轻薄笔记本电脑AI办公学习商务游戏全能本"
         }
       ],
-      "minPrice": 69,
-      "maxPrice": 69,
-      "diff": 0
-    },
-    {
-      "key": "2026勤学早大培优七上九上八年级上册数学人教版物理化学初二一三下册中考同步教材练习名校压轴题初中作业必尖子生专用必刷题早练",
-      "label": "2026勤学早大培优七上九上八年级上册数学人教版物理化学初二一三下册中考同步教材练习名校压轴题初中作业必尖子生专用必刷题早练",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 36.58,
-          "tao_id": "XjPy56zIGtXae2y49Rc02rsBtg-Xq83weqU304orOWkcww",
-          "_id": "6b0a6e9454a3e5bfd9b96e28",
-          "title": "2026勤学早大培优七上九上八年级上册数学人教版物理化学初二一三下册中考同步教材练习名校压轴题初中作业必尖子生专用必刷题早练"
-        }
-      ],
-      "minPrice": 36.58,
-      "maxPrice": 36.58,
+      "minPrice": 955,
+      "maxPrice": 955,
       "diff": 0
     },
     {
@@ -79,8 +58,8 @@
       "diff": 0
     },
     {
-      "key": "361飞燃5跑步鞋专业马拉松全掌碳板竞速跑鞋减震回弹运动鞋训练鞋",
-      "label": "361飞燃5跑步鞋专业马拉松全掌碳板竞速跑鞋减震回弹运动鞋训练鞋",
+      "key": "240w四合一弹簧车载数据线c手机快充6acarplay17充电器usb伸缩驰寸适用华为小米苹果16tpyec投屏接口收纳",
+      "label": "240w四合一弹簧车载数据线c超级手机快充6Acarplay17充电器usb伸缩驰寸适用华为小米苹果16tpyec投屏接口收纳",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -89,14 +68,119 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 459.99,
-          "tao_id": "278ZedWsotgVpz2dwZi68VsDtD-YJb6epJHjb6wd6apiRW",
-          "_id": "6b0a5b3a54a3e5bfd9b92b4a",
-          "title": "361飞燃5跑步鞋专业马拉松全掌碳板竞速跑鞋减震回弹运动鞋训练鞋"
+          "price": 29.57,
+          "tao_id": "JekXDgYhRtqr4JxJPNiYq5Svta-bXJm73XUvyOd40MwcWB",
+          "_id": "6b0b90b196ed83d0ebeb91e9",
+          "title": "240w四合一弹簧车载数据线c超级手机快充6Acarplay17充电器usb伸缩驰寸适用华为小米苹果16tpyec投屏接口收纳"
         }
       ],
-      "minPrice": 459.99,
-      "maxPrice": 459.99,
+      "minPrice": 29.57,
+      "maxPrice": 29.57,
+      "diff": 0
+    },
+    {
+      "key": "304柴火灶家用烧木柴土灶农村新型庭院不锈钢可移动地锅灶台",
+      "label": "304柴火灶家用新款烧木柴土灶农村新型庭院不锈钢可移动地锅灶台",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 179,
+          "tao_id": "bXdOqaqPFgtoRkzyvPohzjRHQt6-NO46KBOfndM4KQQNCp7",
+          "_id": "6b0b8ef696ed83d0ebeb86b4",
+          "title": "304柴火灶家用新款烧木柴土灶农村新型庭院不锈钢可移动地锅灶台"
+        }
+      ],
+      "minPrice": 179,
+      "maxPrice": 179,
+      "diff": 0
+    },
+    {
+      "key": "304柴火灶烧木柴家用不锈钢灶炉农村户外可移动无烟灶台灶炉",
+      "label": "304柴火灶烧木柴家用新款不锈钢灶炉农村户外可移动无烟灶台灶炉",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 168,
+          "tao_id": "YJ7okak2cptX4DYAO7XFKVku2t6-9zAr5VzCODJqbw3QfrQ",
+          "_id": "6b0b8ef696ed83d0ebeb86bd",
+          "title": "304柴火灶烧木柴家用新款不锈钢灶炉农村户外可移动无烟灶台灶炉"
+        }
+      ],
+      "minPrice": 168,
+      "maxPrice": 168,
+      "diff": 0
+    },
+    {
+      "key": "304灶炉用柴火灶农村家用烧木柴大铁锅无烟移动不锈钢土灶台",
+      "label": "304灶炉用柴火灶新款农村家用烧木柴大铁锅无烟移动不锈钢土灶台",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 119,
+          "tao_id": "MPr3XDXbUKtXe5kJDzXFdRGsQtA-v6nmKo6IBPeqnZg2h4",
+          "_id": "6b0b8ef696ed83d0ebeb86c2",
+          "title": "304灶炉用柴火灶新款农村家用烧木柴大铁锅无烟移动不锈钢土灶台"
+        }
+      ],
+      "minPrice": 119,
+      "maxPrice": 119,
+      "diff": 0
+    },
+    {
+      "key": "3d打印笔儿童款女孩子益智手工diy生日礼物小学生男孩玩具6岁以上",
+      "label": "3D打印笔儿童款女孩子益智手工diy生日礼物小学生男孩玩具6岁以上",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 20.37,
+          "tao_id": "27rNqyXiotgV805xBVh6GwiDtD-KqV6okqUnNWegq7MU6",
+          "_id": "6b090eca6b024e6753c1fd41",
+          "title": "3D打印笔儿童款女孩子益智手工diy生日礼物小学生男孩玩具6岁以上"
+        }
+      ],
+      "minPrice": 20.37,
+      "maxPrice": 20.37,
+      "diff": 0
+    },
+    {
+      "key": "3d打印笔儿童款小女孩子玩具7生日5礼物女生610岁以上8三d7立体9",
+      "label": "3d打印笔儿童款小女孩子玩具7生日5礼物女生6-10岁以上8三d7立体9",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 29.8,
+          "tao_id": "9bvaVn2CBtOD5je6e2iZW8uQt6-qkam4qkTnZAwr8JJToM",
+          "_id": "6b07e7a02aa728c509d7e45b",
+          "title": "3d打印笔儿童款小女孩子玩具7生日5礼物女生6-10岁以上8三d7立体9"
+        }
+      ],
+      "minPrice": 29.8,
+      "maxPrice": 29.8,
       "diff": 0
     },
     {
@@ -121,6 +205,27 @@
       "diff": 0
     },
     {
+      "key": "3d打印键盘字母名字diy定制图案钥匙扣解压按键帽玩具挂件点击器",
+      "label": "3D打印键盘字母名字diy定制图案钥匙扣解压按键帽玩具挂件点击器",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 4.48,
+          "tao_id": "nQ2zJecMt3jWmXYPJtA05c0tP-5nw8Wqns6Y4ogRWOUN",
+          "_id": "6b0ba3e096ed83d0ebebca64",
+          "title": "3D打印键盘字母名字diy定制图案钥匙扣解压按键帽玩具挂件点击器"
+        }
+      ],
+      "minPrice": 4.48,
+      "maxPrice": 4.48,
+      "diff": 0
+    },
+    {
       "key": "3d打印解压球按压旋转指尖陀螺双玩法办公室随身解闷解压玩具",
       "label": "爆款3D打印解压球按压旋转指尖陀螺双玩法办公室随身解闷解压玩具",
       "platformCount": 1,
@@ -132,8 +237,8 @@
         {
           "platform": "taobao",
           "price": 2.58,
-          "tao_id": "J0bR5nphRtqrYAxXoWtYRZCvta-J5B6mP5hQGA0VkqMhVx",
-          "_id": "6b07e7982aa728c509d7e23f",
+          "tao_id": "vJxB6kMsZt673vXg3vS9pDC0te-J5B6mP5hQGA0VkqMhVx",
+          "_id": "6b0ba3c296ed83d0ebebc5ab",
           "title": "爆款3D打印解压球按压旋转指尖陀螺双玩法办公室随身解闷解压玩具"
         }
       ],
@@ -153,55 +258,13 @@
         {
           "platform": "taobao",
           "price": 399.9,
-          "tao_id": "KmPY22zS3toVJ8qNGquOw0HJtW-36GWN76IXKyN4qbvtq",
-          "_id": "6b0a51a254a3e5bfd9b9059d",
+          "tao_id": "kb77kgeIYtaYO4jPdmiBDJHPtJ-36GWN76IXKyN4qbvtq",
+          "_id": "6b0a97f86b97bbb1bb36860f",
           "title": "【意大利富铤 男女同款】90%白鸭绒 新国标羽绒服"
         }
       ],
       "minPrice": 399.9,
       "maxPrice": 399.9,
-      "diff": 0
-    },
-    {
-      "key": "阿华田麦片牛奶味燕麦速食开学代早餐儿童健康饱腹速即食冲饮零食",
-      "label": "阿华田麦片牛奶味燕麦速食开学代早餐儿童健康饱腹速即食冲饮零食",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 23.66,
-          "tao_id": "9zVneK4gUBtOD9ax5q4FZW2TQt6-MP2RaWPhV5Wp9jwWUZ",
-          "_id": "6b0a48c054a3e5bfd9b8eae3",
-          "title": "阿华田麦片牛奶味燕麦速食开学代早餐儿童健康饱腹速即食冲饮零食"
-        }
-      ],
-      "minPrice": 23.66,
-      "maxPrice": 23.66,
-      "diff": 0
-    },
-    {
-      "key": "阿宽零食杯土豆泥泥火鸡面拌面泥面甜辣泡面方便速食夜宵早餐冲泡",
-      "label": "阿宽零食杯土豆泥泥火鸡面拌面泥面甜辣泡面方便速食夜宵早餐冲泡",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 9.9,
-          "tao_id": "O3BAjdJtzt6nGPv5XMFVXNtMtJ-POon6eOfOP6QZzqaUGO",
-          "_id": "6b0a443e54a3e5bfd9b8dd90",
-          "title": "阿宽零食杯土豆泥泥火鸡面拌面泥面甜辣泡面方便速食夜宵早餐冲泡"
-        }
-      ],
-      "minPrice": 9.9,
-      "maxPrice": 9.9,
       "diff": 0
     },
     {
@@ -216,13 +279,34 @@
         {
           "platform": "taobao",
           "price": 89,
-          "tao_id": "J5PvyMznURtqr4MrRywCYqbtvta-OqmzjwqU0Nm7pzDgTNe",
-          "_id": "6b0a365254a3e5bfd9b8ab31",
+          "tao_id": "qBPwoPh2t4OKJQazqTDKvsWt0-OqmzjwqU0Nm7pzDgTNe",
+          "_id": "6b0ba3e096ed83d0ebebca6b",
           "title": "艾蒙岛色彩游戏机色感挑战游戏训练闯关益智玩具儿童专注力训练"
         }
       ],
       "minPrice": 89,
       "maxPrice": 89,
+      "diff": 0
+    },
+    {
+      "key": "爱贝迪拉婴儿纯棉纱布围嘴围兜宝宝新生儿口水巾防吐奶垫a类秋冬",
+      "label": "爱贝迪拉婴儿纯棉纱布围嘴围兜宝宝新生儿口水巾防吐奶垫a类秋冬",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 20.3,
+          "tao_id": "rVvBkneFOtVe3pw7NJiKngtqtZ-Q0w6kp0sbrmW6xGQibn",
+          "_id": "6b0ba85096ed83d0ebebd5ab",
+          "title": "爱贝迪拉婴儿纯棉纱布围嘴围兜宝宝新生儿口水巾防吐奶垫a类秋冬"
+        }
+      ],
+      "minPrice": 20.3,
+      "maxPrice": 20.3,
       "diff": 0
     },
     {
@@ -247,6 +331,27 @@
       "diff": 0
     },
     {
+      "key": "百补全棉时代婴儿棉柔巾洗脸巾纯棉超柔乳霜新生儿童宝宝试尝鲜装",
+      "label": "百补全棉时代婴儿棉柔巾洗脸巾纯棉超柔乳霜新生儿童宝宝试尝鲜装",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 8.46,
+          "tao_id": "74jwQVmS4t53G6prA0u6NPhMtV-26GApP6IMWg9omwNfj",
+          "_id": "6b0ba85096ed83d0ebebd5aa",
+          "title": "百补全棉时代婴儿棉柔巾洗脸巾纯棉超柔乳霜新生儿童宝宝试尝鲜装"
+        }
+      ],
+      "minPrice": 8.46,
+      "maxPrice": 8.46,
+      "diff": 0
+    },
+    {
       "key": "百补新秀丽贝壳拉杆箱女行李箱登机旅行箱单杆行李箱v22",
       "label": "百补新秀丽贝壳拉杆箱女行李箱20寸登机旅行箱28寸单杆行李箱 V22",
       "platformCount": 1,
@@ -268,8 +373,8 @@
       "diff": 0
     },
     {
-      "key": "保暖抗寒防护手套触屏防风男女冬季跑步骑行防水运动防寒防滑加绒",
-      "label": "保暖抗寒防护手套触屏防风男女冬季跑步骑行防水运动防寒防滑加绒",
+      "key": "宝宝游戏围栏爬行婴儿护栏客厅地上爬爬垫儿童室内家用乐园安全栏",
+      "label": "宝宝游戏围栏爬行婴儿护栏客厅地上爬爬垫儿童室内家用乐园安全栏",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -278,19 +383,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 11.9,
-          "tao_id": "n9mDZdJuMt3jW0dZ5acAgkC0tP-36GWN76IX3B9ePVoCRB",
-          "_id": "6b0a5f9754a3e5bfd9b930e5",
-          "title": "保暖抗寒防护手套触屏防风男女冬季跑步骑行防水运动防寒防滑加绒"
+          "price": 199,
+          "tao_id": "BAAG4n2Ah6t85wmyxPGCd43Urte-0vGpwkvh5RboYGnwCxw",
+          "_id": "6b0ba3c296ed83d0ebebc61b",
+          "title": "宝宝游戏围栏爬行婴儿护栏客厅地上爬爬垫儿童室内家用乐园安全栏"
         }
       ],
-      "minPrice": 11.9,
-      "maxPrice": 11.9,
+      "minPrice": 199,
+      "maxPrice": 199,
       "diff": 0
     },
     {
-      "key": "贝易儿童彩虹地上围栏爬爬垫一体宝宝婴儿客厅爬行游戏防护栏",
-      "label": "贝易儿童彩虹地上围栏爬爬垫一体宝宝婴儿客厅爬行游戏防护栏",
+      "key": "贝亲超宽口学饮吸管杯牛奶杯配件儿童水杯吸嘴奶嘴重力球",
+      "label": "贝亲超宽口学饮吸管杯牛奶杯配件儿童水杯吸嘴奶嘴重力球旗舰店",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -299,14 +404,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 743,
-          "tao_id": "DK5jG86UDt5QrdQYXMtRXWTjtn-4VGxArVH8DAmpAB4Up",
-          "_id": "6b0a361b54a3e5bfd9b8a453",
-          "title": "贝易儿童彩虹地上围栏爬爬垫一体宝宝婴儿客厅爬行游戏防护栏"
+          "price": 32.3,
+          "tao_id": "WQ8bkMahot2BX9VYRdiXe6uQta-YJb6epJHjKvj60jYSa3",
+          "_id": "6b0ba85096ed83d0ebebd5a7",
+          "title": "贝亲超宽口学饮吸管杯牛奶杯配件儿童水杯吸嘴奶嘴重力球旗舰店"
         }
       ],
-      "minPrice": 743,
-      "maxPrice": 743,
+      "minPrice": 32.3,
+      "maxPrice": 32.3,
       "diff": 0
     },
     {
@@ -499,8 +604,8 @@
       "diff": 0
     },
     {
-      "key": "不准无聊游戏挑战本多种玩法创意挑战全套各种闯关任务休闲娱乐",
-      "label": "不准无聊游戏挑战本多种玩法创意挑战全套各种闯关任务休闲娱乐",
+      "key": "波司登冬季户外极寒工装情侣长款防风保暖鹅绒羽绒服男女",
+      "label": "波司登冬季新款户外极寒工装情侣长款防风保暖鹅绒羽绒服男女同款",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -509,19 +614,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 4.03,
-          "tao_id": "xnzMjYvOSktqaVdayqYsR45SAt9-mPamBQPhjdgMGznmcYe",
-          "_id": "6b0a365254a3e5bfd9b8aaa2",
-          "title": "不准无聊游戏挑战本多种玩法创意挑战全套各种闯关任务休闲娱乐"
+          "price": 1889,
+          "tao_id": "pGjovBxFxt6pZZJmjgH5XKuptm-wo3mjnoHQkD0YRn6cyq",
+          "_id": "6b0a93756b97bbb1bb3678d2",
+          "title": "波司登冬季新款户外极寒工装情侣长款防风保暖鹅绒羽绒服男女同款"
         }
       ],
-      "minPrice": 4.03,
-      "maxPrice": 4.03,
+      "minPrice": 1889,
+      "maxPrice": 1889,
       "diff": 0
     },
     {
-      "key": "超棋大师多合一智能棋盘双屏对战电子五子棋围棋儿童益智玩具游戏",
-      "label": "超棋大师多合一智能棋盘双屏对战电子五子棋围棋儿童益智玩具游戏",
+      "key": "波司登极寒90鹅绒冬羽绒服女工装连帽防风保暖高蓬收腰显瘦",
+      "label": "波司登极寒90鹅绒冬新款羽绒服女工装连帽防风保暖高蓬收腰显瘦",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -530,19 +635,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 439,
-          "tao_id": "aRjvYZo8TotMJ0PJ3zDhxMyCjty-POon6eOfOoW7e48DUGO",
-          "_id": "6b0a365254a3e5bfd9b8ab40",
-          "title": "超棋大师多合一智能棋盘双屏对战电子五子棋围棋儿童益智玩具游戏"
+          "price": 1224,
+          "tao_id": "4YRavdNugtNRWwB8xjIn3etNtg-Xq83weqU0ZKDJ0VBiB",
+          "_id": "6b0a93896b97bbb1bb367aff",
+          "title": "波司登极寒90鹅绒冬新款羽绒服女工装连帽防风保暖高蓬收腰显瘦"
         }
       ],
-      "minPrice": 439,
-      "maxPrice": 439,
+      "minPrice": 1224,
+      "maxPrice": 1224,
       "diff": 0
     },
     {
-      "key": "潮牌工装羊毛羽绒滑雪服秋冬男女宽松暖户外通勤简约百搭外套",
-      "label": "潮牌工装羊毛羽绒滑雪服秋冬男女同款宽松暖户外通勤简约百搭外套",
+      "key": "波司登羽绒服女经典都市休闲保暖加厚中长款连帽时尚百搭",
+      "label": "波司登新款羽绒服女经典都市休闲保暖加厚中长款连帽时尚百搭",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -551,14 +656,77 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 179.9,
-          "tao_id": "g7NgGV0u3t2O0rRVbouY8yCatr-GKQ6O5KfbmWXV7d0fnN",
-          "_id": "6b092a5b6b024e6753c24c29",
-          "title": "潮牌工装羊毛羽绒滑雪服秋冬男女同款宽松暖户外通勤简约百搭外套"
+          "price": 644,
+          "tao_id": "OXNo2jKFzt6nGGjx5XiVX4HMtJ-88N7bv8F03WpqJrAcr",
+          "_id": "6b0a93746b97bbb1bb367790",
+          "title": "波司登新款羽绒服女经典都市休闲保暖加厚中长款连帽时尚百搭"
         }
       ],
-      "minPrice": 179.9,
-      "maxPrice": 179.9,
+      "minPrice": 644,
+      "maxPrice": 644,
+      "diff": 0
+    },
+    {
+      "key": "波司登羽绒服女连帽中长款加厚保暖防风显气质90绒",
+      "label": "【送妈妈】波司登新款羽绒服女连帽中长款加厚保暖防风显气质90绒",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 479,
+          "tao_id": "6dXMo2yS8tGRJJpVmyFVymfot3-0vGpwkvhBJ7qZvWoUx",
+          "_id": "6b0a93636b97bbb1bb36760a",
+          "title": "【送妈妈】波司登新款羽绒服女连帽中长款加厚保暖防风显气质90绒"
+        }
+      ],
+      "minPrice": 479,
+      "maxPrice": 479,
+      "diff": 0
+    },
+    {
+      "key": "波司登羽绒服女时尚休闲中长款收腰百搭加厚舒适保暖可脱卸帽",
+      "label": "波司登新款羽绒服女时尚休闲中长款收腰百搭加厚舒适保暖可脱卸帽",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 533,
+          "tao_id": "x9OVaKriktqaVV2n0AHRyRCAt9-0vGpwkvhBkPpKO5Jiv",
+          "_id": "6b0a93756b97bbb1bb367849",
+          "title": "波司登新款羽绒服女时尚休闲中长款收腰百搭加厚舒适保暖可脱卸帽"
+        }
+      ],
+      "minPrice": 533,
+      "maxPrice": 533,
+      "diff": 0
+    },
+    {
+      "key": "茶颜悦色干脆碱水面包丁休闲零食方便即食酥脆小饼干海盐焦糖味",
+      "label": "茶颜悦色干脆碱水面包丁休闲零食方便即食酥脆小饼干海盐焦糖味",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 14.21,
+          "tao_id": "ZrN2N9yNt6tPD3BXaoJsJXBuVt6-oKjmO7KfBjxyozpyuJ5",
+          "_id": "6b0b9a4896ed83d0ebebadfc",
+          "title": "茶颜悦色干脆碱水面包丁休闲零食方便即食酥脆小饼干海盐焦糖味"
+        }
+      ],
+      "minPrice": 14.21,
+      "maxPrice": 14.21,
       "diff": 0
     },
     {
@@ -583,8 +751,8 @@
       "diff": 0
     },
     {
-      "key": "车载逆变器12v24v转220v充电器汽货车大功率快充点烟器插座",
-      "label": "车载逆变器12V24V转220V充电器汽货车大功率超级快充点烟器插座",
+      "key": "车载摆件仿真泰迪小狗可爱捏捏汽车摆件中控台高级装饰品玩偶",
+      "label": "车载摆件仿真泰迪小狗可爱捏捏汽车摆件中控台高级装饰品玩偶新款",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -593,19 +761,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 53.04,
-          "tao_id": "Vb3yamNT6tw5kY289DFvKbSvtV-wo3mjnoHMXW70RO7iy",
-          "_id": "6b095498350cc1247544af48",
-          "title": "车载逆变器12V24V转220V充电器汽货车大功率超级快充点烟器插座"
+          "price": 39.8,
+          "tao_id": "AOB9yvKTzt4XKq7jr4F8jzUvtn-Zr56pNrFR9BvzvpzsOM",
+          "_id": "6b0ba33596ed83d0ebebc034",
+          "title": "车载摆件仿真泰迪小狗可爱捏捏汽车摆件中控台高级装饰品玩偶新款"
         }
       ],
-      "minPrice": 53.04,
-      "maxPrice": 53.04,
+      "minPrice": 39.8,
+      "maxPrice": 39.8,
       "diff": 0
     },
     {
-      "key": "车载汽车充气泵电动打气筒无线便携式打气泵轮胎带测胎压充电电源",
-      "label": "车载汽车充气泵电动打气筒无线便携式打气泵轮胎带测胎压充电电源",
+      "key": "车载除雪铲汽车除霜冬季除雪神器扫雪工具除冰铲玻璃车用铲雪刮雪",
+      "label": "车载除雪铲汽车除霜冬季除雪神器扫雪工具除冰铲玻璃车用铲雪刮雪",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -614,19 +782,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 31.8,
-          "tao_id": "NMz8a0T5tG609jqNqCYPySRtB-0vGpwkvh53erwNr7Tn",
-          "_id": "6b095498350cc1247544afb9",
-          "title": "车载汽车充气泵电动打气筒无线便携式打气泵轮胎带测胎压充电电源"
+          "price": 9.8,
+          "tao_id": "dw4mVDdtZt3vjbZZKKi2AAIet3-Wqx6XwqUQwaapBzzfm8",
+          "_id": "6b0ba33596ed83d0ebebbf2f",
+          "title": "车载除雪铲汽车除霜冬季除雪神器扫雪工具除冰铲玻璃车用铲雪刮雪"
         }
       ],
-      "minPrice": 31.8,
-      "maxPrice": 31.8,
+      "minPrice": 9.8,
+      "maxPrice": 9.8,
       "diff": 0
     },
     {
-      "key": "车载汽车电动充气泵打气筒无线便携式打气泵轮胎带测胎压充电电源",
-      "label": "车载汽车电动充气泵打气筒无线便携式打气泵轮胎带测胎压充电电源",
+      "key": "车载单人床汽车用suv后排折叠床垫车上睡觉神器后备箱找平垫睡垫",
+      "label": "车载单人床汽车用suv后排折叠床垫车上睡觉神器后备箱找平垫睡垫",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -635,19 +803,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 35.8,
-          "tao_id": "x5ABMbxIktqaV0DxP8hR4JuAt9-gPVmqnPhA6qdvmVjfGz",
-          "_id": "6b095498350cc1247544af20",
-          "title": "车载汽车电动充气泵打气筒无线便携式打气泵轮胎带测胎压充电电源"
+          "price": 89,
+          "tao_id": "YMYqROpSptX4DdkkooHKVqF2t6-5nw8WqnsW0o3bW06sND",
+          "_id": "6b0ba33596ed83d0ebebbf43",
+          "title": "车载单人床汽车用suv后排折叠床垫车上睡觉神器后备箱找平垫睡垫"
         }
       ],
-      "minPrice": 35.8,
-      "maxPrice": 35.8,
+      "minPrice": 89,
+      "maxPrice": 89,
       "diff": 0
     },
     {
-      "key": "车载汽车遮阳帘侧窗户玻璃遮挡帘车子内用防晒隔热隐私帘婴儿宝宝",
-      "label": "车载汽车遮阳帘侧窗户玻璃遮挡帘车子内用防晒隔热隐私帘婴儿宝宝",
+      "key": "车载电饭煲12v24v多功能车用电饭锅小车自驾游大货车专用煮饭神器",
+      "label": "车载电饭煲12v24v多功能车用电饭锅小车自驾游大货车专用煮饭神器",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -656,19 +824,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 1.6,
-          "tao_id": "NwyQDmyS5tG609jqDxcYPDCRtB-36GWN76I08NqB4X4sRB",
-          "_id": "6b095498350cc1247544af44",
-          "title": "车载汽车遮阳帘侧窗户玻璃遮挡帘车子内用防晒隔热隐私帘婴儿宝宝"
+          "price": 79,
+          "tao_id": "mjOvXQbiktJ7xWgGxbIrVPSot3-k3mDd03h8338xdbGt5v",
+          "_id": "6b07e6e82aa728c509d7dbf5",
+          "title": "车载电饭煲12v24v多功能车用电饭锅小车自驾游大货车专用煮饭神器"
         }
       ],
-      "minPrice": 1.6,
-      "maxPrice": 1.6,
+      "minPrice": 79,
+      "maxPrice": 79,
       "diff": 0
     },
     {
-      "key": "车载吸尘器车用大吸力超强无线小型手持式汽车车内家用两用强吸力",
-      "label": "车载吸尘器车用大吸力超强无线小型手持式汽车车内家用两用强吸力",
+      "key": "车载电饭煲12v24v小车大货车用多功能电饭锅大车用自驾游做饭神器",
+      "label": "车载电饭煲12v24v小车大货车用多功能电饭锅大车用自驾游做饭神器",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -677,19 +845,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 62.6,
-          "tao_id": "WB80n5Hot2BXaG5V5SXPMIQta-7np58WnsOPxbkDdbcVV",
-          "_id": "6b095498350cc1247544afa9",
-          "title": "车载吸尘器车用大吸力超强无线小型手持式汽车车内家用两用强吸力"
+          "price": 79,
+          "tao_id": "9POj8pGFBtOD5jQP50cZKbIQt6-MP2RaWPhAA9Bpe5wFRW",
+          "_id": "6b07e6e82aa728c509d7dc1a",
+          "title": "车载电饭煲12v24v小车大货车用多功能电饭锅大车用自驾游做饭神器"
         }
       ],
-      "minPrice": 62.6,
-      "maxPrice": 62.6,
+      "minPrice": 79,
+      "maxPrice": 79,
       "diff": 0
     },
     {
-      "key": "车载吸尘器手持式小型无线2026家汽内吹两专用超强大吸力功率",
-      "label": "车载吸尘器手持式小型无线2026新款家汽内吹两专用超强大吸力功率",
+      "key": "车载挂钩汽车座椅后背挂钩双挂钩手机支架包包小物件储物挂钩收纳",
+      "label": "车载挂钩汽车座椅后背挂钩双挂钩手机支架包包小物件储物挂钩收纳",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -698,19 +866,250 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 69,
-          "tao_id": "5b6gGM0uxtywGRBbWmFQD3sMtV-Wqx6XwqUX3PVnBVPumN",
-          "_id": "6b095498350cc1247544af16",
-          "title": "车载吸尘器手持式小型无线2026新款家汽内吹两专用超强大吸力功率"
+          "price": 4.41,
+          "tao_id": "xX09QnMUktqaVQj9jocRpqIAt9-MP2RaWPhAGWJdN46CB",
+          "_id": "6b0ba33596ed83d0ebebc0c1",
+          "title": "车载挂钩汽车座椅后背挂钩双挂钩手机支架包包小物件储物挂钩收纳"
         }
       ],
-      "minPrice": 69,
-      "maxPrice": 69,
+      "minPrice": 4.41,
+      "maxPrice": 4.41,
       "diff": 0
     },
     {
-      "key": "车载香薰2026持久留香车内香氛水高档汽车男女士专用高级淡香",
-      "label": "车载香薰2026新款持久留香车内香氛水高档汽车男女士专用高级淡香",
+      "key": "车载垃圾桶伞桶车门雨伞收纳筒车用垃圾桶专用车门硅胶桶收纳神器",
+      "label": "车载垃圾桶伞桶车门雨伞收纳筒车用垃圾桶专用车门硅胶桶收纳神器",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 8.23,
+          "tao_id": "5QVYX3KixtywG7XvOnHQezsMtV-gPVmqnPhA0a5mVbKFGa",
+          "_id": "6b0ba33596ed83d0ebebbf9e",
+          "title": "车载垃圾桶伞桶车门雨伞收纳筒车用垃圾桶专用车门硅胶桶收纳神器"
+        }
+      ],
+      "minPrice": 8.23,
+      "maxPrice": 8.23,
+      "diff": 0
+    },
+    {
+      "key": "车载挪车电话牌车用临时停车号码移车牌摆件汽车内用品夜光留号牌",
+      "label": "车载挪车电话牌车用临时停车号码移车牌摆件汽车内用品夜光留号牌",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 4.19,
+          "tao_id": "zVA86ZXtetaVQdnnGGizDjCdt4-aR065jRsdbz9AwWmtN",
+          "_id": "6b0ba33596ed83d0ebebbf45",
+          "title": "车载挪车电话牌车用临时停车号码移车牌摆件汽车内用品夜光留号牌"
+        }
+      ],
+      "minPrice": 4.19,
+      "maxPrice": 4.19,
+      "diff": 0
+    },
+    {
+      "key": "车载收纳挂钩汽车挂钩原车副驾驶手套箱小挂钩支架内饰改装用品",
+      "label": "车载收纳挂钩汽车挂钩原车副驾驶手套箱小挂钩支架内饰改装用品",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 10.8,
+          "tao_id": "7gKnqRaC4t53G6O5PwC6NguMtV-GKQ6O5KfbDgX5q7esnN",
+          "_id": "6b0ba30796ed83d0ebebba92",
+          "title": "车载收纳挂钩汽车挂钩原车副驾驶手套箱小挂钩支架内饰改装用品"
+        }
+      ],
+      "minPrice": 10.8,
+      "maxPrice": 10.8,
+      "diff": 0
+    },
+    {
+      "key": "车载香水空瓶香薰瓶精油容器迷你空调出风口挥发香氛装饰扩香车内",
+      "label": "车载香水空瓶香薰瓶精油容器迷你空调出风口挥发香氛装饰扩香车内",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 2.24,
+          "tao_id": "aaZX3JjHotMJ0BDmWPtxMoujty-xnam6ZnsO9B27mWriJe",
+          "_id": "6b0ba33596ed83d0ebebbfb6",
+          "title": "车载香水空瓶香薰瓶精油容器迷你空调出风口挥发香氛装饰扩香车内"
+        }
+      ],
+      "minPrice": 2.24,
+      "maxPrice": 2.24,
+      "diff": 0
+    },
+    {
+      "key": "车载香水汽车香薰固体香膏车内除异味空气清新剂香氛摆件持久留香",
+      "label": "车载香水汽车香薰固体香膏车内除异味空气清新剂香氛摆件持久留香",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 7.83,
+          "tao_id": "WAJ5zBGTot2BX9q0z2hXeeCQta-aR065jRsdp9WWNJ5SgQ",
+          "_id": "6b0ba33596ed83d0ebebc056",
+          "title": "车载香水汽车香薰固体香膏车内除异味空气清新剂香氛摆件持久留香"
+        }
+      ],
+      "minPrice": 7.83,
+      "maxPrice": 7.83,
+      "diff": 0
+    },
+    {
+      "key": "车载香薰2025持久留香固体香膏高档汽车香氛净化空气祛除异味",
+      "label": "车载香薰2025新款持久留香固体香膏高档汽车香氛净化空气祛除异味",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 3.9,
+          "tao_id": "N7Rm0zZT5tG60dn87RSYPrSRtB-eQ9mM0QIGbR8j8pKi9q",
+          "_id": "6b0ba33596ed83d0ebebbfd0",
+          "title": "车载香薰2025新款持久留香固体香膏高档汽车香氛净化空气祛除异味"
+        }
+      ],
+      "minPrice": 3.9,
+      "maxPrice": 3.9,
+      "diff": 0
+    },
+    {
+      "key": "车载香薰补充液香水2026迈巴赫大瓶汽车专用全自动喷雾机古龙",
+      "label": "车载香薰补充液香水2026新款迈巴赫大瓶汽车专用全自动喷雾机古龙",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 139,
+          "tao_id": "DgwY4qQIDt5QrgG2zNTR5xIjtn-qkam4qkTnzNYKoJjSo9",
+          "_id": "6b0ba33596ed83d0ebebbf5d",
+          "title": "车载香薰补充液香水2026新款迈巴赫大瓶汽车专用全自动喷雾机古龙"
+        }
+      ],
+      "minPrice": 139,
+      "maxPrice": 139,
+      "diff": 0
+    },
+    {
+      "key": "车载香薰古龙男士汽车车载香水车内高级饰品车载香薰摆件去除异味",
+      "label": "车载香薰古龙男士汽车车载香水车内高级饰品车载香薰摆件去除异味",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 1.9,
+          "tao_id": "deAVz8btZt3vjbZAR3i2yKtet3-5nw8WqnsWDxANKRAHN5",
+          "_id": "6b0ba33596ed83d0ebebc072",
+          "title": "车载香薰古龙男士汽车车载香水车内高级饰品车载香薰摆件去除异味"
+        }
+      ],
+      "minPrice": 1.9,
+      "maxPrice": 1.9,
+      "diff": 0
+    },
+    {
+      "key": "车载香薰汽车出风口香水车内香氛高档汽车旋转舵手挂件持久淡香",
+      "label": "车载香薰汽车出风口香水车内香氛高档汽车旋转舵手挂件持久淡香",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 4.84,
+          "tao_id": "eRZ62PoHDtdJxVX2OyU6bJFzt0-gPVmqnPhpDwD5rdohG",
+          "_id": "6b0ba33596ed83d0ebebc007",
+          "title": "车载香薰汽车出风口香水车内香氛高档汽车旋转舵手挂件持久淡香"
+        }
+      ],
+      "minPrice": 4.84,
+      "maxPrice": 4.84,
+      "diff": 0
+    },
+    {
+      "key": "车载香薰汽车内香水2026茶香持久留香淡香车上车用专用高档",
+      "label": "车载香薰汽车内香水2026新款茶香持久留香淡香车上车用专用高档",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 29.9,
+          "tao_id": "QMnmOZkSQtB0WNJ7eXFW34IatQ-oKjmO7KfB2Gq22YyS5",
+          "_id": "6b0ba33596ed83d0ebebc006",
+          "title": "车载香薰汽车内香水2026新款茶香持久留香淡香车上车用专用高档"
+        }
+      ],
+      "minPrice": 29.9,
+      "maxPrice": 29.9,
+      "diff": 0
+    },
+    {
+      "key": "车载香薰汽车香水车用车内持久淡香除异味栀子花香氛固体香膏男士",
+      "label": "车载香薰汽车香水车用车内持久淡香除异味栀子花香氛固体香膏男士",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 8.8,
+          "tao_id": "yJdB6XbCRt2KOZ0R07Sr3rTvtA-4VGxArVH8YQ5WZoeHp7",
+          "_id": "6b0ba33596ed83d0ebebc099",
+          "title": "车载香薰汽车香水车用车内持久淡香除异味栀子花香氛固体香膏男士"
+        }
+      ],
+      "minPrice": 8.8,
+      "maxPrice": 8.8,
+      "diff": 0
+    },
+    {
+      "key": "车载悬浮小桌子汽车内前排小桌板车上餐桌主驾驶神器副驾车用托盘",
+      "label": "车载悬浮小桌子汽车内前排小桌板车上餐桌主驾驶神器副驾车用托盘",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -720,9 +1119,9 @@
         {
           "platform": "taobao",
           "price": 11.5,
-          "tao_id": "VBxqeWS6tw5kY28m8SvegTvtV-4VGxArVH9Y79qpJ3cp",
-          "_id": "6b095498350cc1247544af78",
-          "title": "车载香薰2026新款持久留香车内香氛水高档汽车男女士专用高级淡香"
+          "tao_id": "7xyNGnvT4t53G6O8O7F680fMtV-Xq83weqU38bmnOZOtW",
+          "_id": "6b0ba33596ed83d0ebebc0a6",
+          "title": "车载悬浮小桌子汽车内前排小桌板车上餐桌主驾驶神器副驾车用托盘"
         }
       ],
       "minPrice": 11.5,
@@ -730,8 +1129,8 @@
       "diff": 0
     },
     {
-      "key": "车载香薰2026持久留香高级汽车香水女男士车内用出风口去异味",
-      "label": "车载香薰2026新款持久留香高级汽车香水女男士车内用出风口去异味",
+      "key": "车载折叠马桶厕所露营便携式儿童坐便椅外出移动神器户外防臭凳子",
+      "label": "车载折叠马桶厕所露营便携式儿童坐便椅外出移动神器户外防臭凳子",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -740,19 +1139,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 22.9,
-          "tao_id": "xXvGRjSktqaV0DxRxsRyjtAt9-0vGpwkvh5RZRDjvbtv",
-          "_id": "6b095498350cc1247544afba",
-          "title": "车载香薰2026新款持久留香高级汽车香水女男士车内用出风口去异味"
+          "price": 17.4,
+          "tao_id": "gWeNXPbc3t2Oy6AWApSYqVFatr-qkam4qkTX03rjoq7Sy",
+          "_id": "6b0ba33596ed83d0ebebc0ca",
+          "title": "车载折叠马桶厕所露营便携式儿童坐便椅外出移动神器户外防臭凳子"
         }
       ],
-      "minPrice": 22.9,
-      "maxPrice": 22.9,
+      "minPrice": 17.4,
+      "maxPrice": 17.4,
       "diff": 0
     },
     {
-      "key": "车载香薰汽车香水男女士专用古龙车内用高端除味香氛2026香氛",
-      "label": "车载香薰汽车香水男女士专用古龙车内用高端除味香氛2026新款香氛",
+      "key": "车载折叠小桌板办公多功能桌板电脑笔记本架汽车桌板主副驾驶通用",
+      "label": "车载折叠小桌板办公多功能桌板电脑笔记本架汽车桌板主副驾驶通用",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -761,19 +1160,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 49,
-          "tao_id": "eOgqa62sDtdJxY3e68t6b4czt0-qkam4qkTXx62zVbvHoy",
-          "_id": "6b095498350cc1247544af3d",
-          "title": "车载香薰汽车香水男女士专用古龙车内用高端除味香氛2026新款香氛"
+          "price": 58.9,
+          "tao_id": "JXAaORzSRtqr4PwNzqUYqbtvta-26GApP6I6xqvdg0NFj",
+          "_id": "6b0ba33596ed83d0ebebc061",
+          "title": "车载折叠小桌板办公多功能桌板电脑笔记本架汽车桌板主副驾驶通用"
         }
       ],
-      "minPrice": 49,
-      "maxPrice": 49,
+      "minPrice": 58.9,
+      "maxPrice": 58.9,
       "diff": 0
     },
     {
-      "key": "车载座椅背升级隐藏双挂钩汽车翻毛皮后排车内包包小物件储物挂钩",
-      "label": "车载座椅背升级隐藏双挂钩汽车翻毛皮后排车内包包小物件储物挂钩",
+      "key": "冲锋衣外套男女2026秋冬情侣潮牌户外防风防水夹克2",
+      "label": "冲锋衣外套男女2026秋冬新款情侣潮牌户外防风防水夹克2",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -782,14 +1181,35 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 6.9,
-          "tao_id": "kBoZkdSYtaYOeBxgxCBDYhPtJ-6RebxvRs6o9kRoJjiK",
-          "_id": "6b095498350cc1247544afb0",
-          "title": "车载座椅背升级隐藏双挂钩汽车翻毛皮后排车内包包小物件储物挂钩"
+          "price": 229.9,
+          "tao_id": "zOKKRbMTetaVQ3Z4GbizDyHdt4-9zAr5VzC5gd0xnjXcX",
+          "_id": "6b0a97f86b97bbb1bb3685e6",
+          "title": "冲锋衣外套男女2026秋冬新款情侣潮牌户外防风防水夹克2"
         }
       ],
-      "minPrice": 6.9,
-      "maxPrice": 6.9,
+      "minPrice": 229.9,
+      "maxPrice": 229.9,
+      "diff": 0
+    },
+    {
+      "key": "冲锋衣外套男女2026秋冬情侣潮牌户外防风防水夹克p18",
+      "label": "冲锋衣外套男女2026秋冬新款情侣潮牌户外防风防水夹克P18",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 149.9,
+          "tao_id": "KnrB8QAi3toVJqm8mQIOwQIJtW-NO46KBOfzwOJ4kO2Sy",
+          "_id": "6b0a97ec6b97bbb1bb3683a2",
+          "title": "冲锋衣外套男女2026秋冬新款情侣潮牌户外防风防水夹克P18"
+        }
+      ],
+      "minPrice": 149.9,
+      "maxPrice": 149.9,
       "diff": 0
     },
     {
@@ -825,8 +1245,8 @@
         {
           "platform": "taobao",
           "price": 16.4,
-          "tao_id": "gzJGRgmh3t2O0ZjMwQtYqmiatr-oKjmO7KfBkzGPnGMc4d",
-          "_id": "6b07d46f2aa728c509d7a810",
+          "tao_id": "xxBYBjOuktqaVRBRVXTRyrUAt9-oKjmO7KfBkzGPnGMc4d",
+          "_id": "6b0b90a796ed83d0ebeb8ff0",
           "title": "床上书桌折叠小桌子加高实高中生网课学习桌大学生宿舍床上桌炕桌"
         }
       ],
@@ -835,8 +1255,8 @@
       "diff": 0
     },
     {
-      "key": "炊大皇迷你封口机家用小型便携塑料包装密封神器零食品封口器",
-      "label": "炊大皇迷你封口机家用小型便携塑料包装密封神器新款零食品封口器",
+      "key": "纯棉枕套卡通夏凉枕头套夏季儿童枕套单个婴儿小枕套30x",
+      "label": "100支纯棉枕套卡通夏凉枕头套夏季儿童枕套单个婴儿小枕套30x50cm",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -845,56 +1265,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 17.86,
-          "tao_id": "qMBJkNNI2t4OK3bZW9hDKbtWt0-jG4oQqGidBdb4doqFz3",
-          "_id": "6b0a437754a3e5bfd9b8d078",
-          "title": "炊大皇迷你封口机家用小型便携塑料包装密封神器新款零食品封口器"
+          "price": 25,
+          "tao_id": "rVvBknrTOtVe3pw7NJiKnYHqtZ-pBam27BCRpAM5w8qHj7",
+          "_id": "6b0ba85096ed83d0ebebd5ac",
+          "title": "100支纯棉枕套卡通夏凉枕头套夏季儿童枕套单个婴儿小枕套30x50cm"
         }
       ],
-      "minPrice": 17.86,
-      "maxPrice": 17.86,
-      "diff": 0
-    },
-    {
-      "key": "当当网一千零一夜正版原著完整版儿童文学名著故事读物必小学生一二三四五六年级必读课外书阅读寒暑假书目书",
-      "label": "当当网【彩绘注音版】一千零一夜 正版原著完整版 儿童文学名著故事读物必小学生一二三四五六年级必读课外书推荐阅读寒暑假书目书",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 3.8,
-          "tao_id": "99W2beQfBtOD9j5V4gCZOZCQt6-v6nmKo6I89MreMoJTdz",
-          "_id": "6b0a6e9454a3e5bfd9b96e29",
-          "title": "当当网【彩绘注音版】一千零一夜 正版原著完整版 儿童文学名著故事读物必小学生一二三四五六年级必读课外书推荐阅读寒暑假书目书"
-        }
-      ],
-      "minPrice": 3.8,
-      "maxPrice": 3.8,
-      "diff": 0
-    },
-    {
-      "key": "得力3d打印笔三d儿童款立体涂鸦绘画笔低温不烫手3d打印机笔开学儿童礼物套装送礼生日diy套装多功能马良神笔",
-      "label": "得力3d打印笔三d儿童款立体涂鸦绘画笔低温不烫手3d打印机笔开学儿童礼物套装送礼生日diy套装多功能马良神笔",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 38.9,
-          "tao_id": "AWw8P7Nizt4X2VxGoRs87zHvtn-rXaYmPXUMq0N5BxgSkv",
-          "_id": "6b03d73470863d92e499e9e1",
-          "title": "得力3d打印笔三d儿童款立体涂鸦绘画笔低温不烫手3d打印机笔开学儿童礼物套装送礼生日diy套装多功能马良神笔"
-        }
-      ],
-      "minPrice": 38.9,
-      "maxPrice": 38.9,
+      "minPrice": 25,
+      "maxPrice": 25,
       "diff": 0
     },
     {
@@ -909,8 +1287,8 @@
         {
           "platform": "taobao",
           "price": 38.9,
-          "tao_id": "JVM4eAnIRtqr4AyoXpsYRdTvta-rXaYmPXUMq0N5BxgSkv",
-          "_id": "6b0a693354a3e5bfd9b95546",
+          "tao_id": "zDzbAQqXuetaVQY5gY0CzD0Udt4-rXaYmPXUMq0N5BxgSkv",
+          "_id": "6b0b908396ed83d0ebeb8c02",
           "title": "得力3d打印笔三d儿童款立体涂鸦绘画笔低温不烫手3d打印机笔圣诞儿童礼物套装送礼生日diy套装多功能马良神笔"
         }
       ],
@@ -930,8 +1308,8 @@
         {
           "platform": "taobao",
           "price": 69,
-          "tao_id": "g2yBBb6c3t2OyDpjeVSYqdhatr-D3qV9R3hPx8go907fO",
-          "_id": "6b0a694554a3e5bfd9b9567e",
+          "tao_id": "JJaX40AuRtqr4Jx44xHYq9hvta-D3qV9R3hPx8go907fO",
+          "_id": "6b0b909196ed83d0ebeb8e1b",
           "title": "得力3d打印机笔儿童低温不烫手无线充电立体涂鸦绘画笔生日圣诞儿童节礼物三d笔套装多功能创意神笔马良耗材"
         }
       ],
@@ -961,8 +1339,8 @@
       "diff": 0
     },
     {
-      "key": "电动跑步机安全磁扣急停开关方形安全钥匙磁性锁扣通用亿健舒华",
-      "label": "电动跑步机安全磁扣急停开关方形安全钥匙磁性锁扣通用亿健舒华",
+      "key": "德国bauerfeind保而防基础款韧带半月板跑步篮球第8代新护膝单只",
+      "label": "德国bauerfeind保而防基础款韧带半月板跑步篮球第8代新护膝单只",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -971,14 +1349,77 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 3.43,
-          "tao_id": "eQQoxVwohDtdJx8nYQZI628tzt0-88N7bv8F0OgJjQJoHAX",
-          "_id": "6b0a64e154a3e5bfd9b94786",
-          "title": "电动跑步机安全磁扣急停开关方形安全钥匙磁性锁扣通用亿健舒华"
+          "price": 479.25,
+          "tao_id": "gPD5eNpPF3t2OykjmbJhY8WUatr-9zAr5VzC7kZW5rVyFrk",
+          "_id": "6b0b8c3396ed83d0ebeb8209",
+          "title": "德国bauerfeind保而防基础款韧带半月板跑步篮球第8代新护膝单只"
         }
       ],
-      "minPrice": 3.43,
-      "maxPrice": 3.43,
+      "minPrice": 479.25,
+      "maxPrice": 479.25,
+      "diff": 0
+    },
+    {
+      "key": "德佑婴儿湿巾便携小包新生儿宝宝手口屁专用小学生湿纸巾出行加厚",
+      "label": "德佑婴儿湿巾便携小包新生儿宝宝手口屁专用小学生湿纸巾出行加厚",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 8.5,
+          "tao_id": "A4jK76Buzt4XKq5AyDc877hvtn-J5B6mP5hQKRJqRJZcVy",
+          "_id": "6b0ba85096ed83d0ebebd5a6",
+          "title": "德佑婴儿湿巾便携小包新生儿宝宝手口屁专用小学生湿纸巾出行加厚"
+        }
+      ],
+      "minPrice": 8.5,
+      "maxPrice": 8.5,
+      "diff": 0
+    },
+    {
+      "key": "迪桑娜焕欣水桶包真皮女包单肩斜挎包大容量手提菜篮子包牛皮桶包",
+      "label": "迪桑娜焕欣水桶包真皮女包单肩斜挎包大容量手提菜篮子包牛皮桶包",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 840,
+          "tao_id": "nknrq9PFMt3jWy8y7pHA0Zh0tP-6RebxvRs6yJXKbReHKX",
+          "_id": "6b0a98a46b97bbb1bb368ddf",
+          "title": "迪桑娜焕欣水桶包真皮女包单肩斜挎包大容量手提菜篮子包牛皮桶包"
+        }
+      ],
+      "minPrice": 840,
+      "maxPrice": 840,
+      "diff": 0
+    },
+    {
+      "key": "帝博后备箱储物盒侧边适用特斯拉焕新modely3收纳装饰yl配件神器",
+      "label": "帝博后备箱储物盒侧边适用特斯拉焕新ModelY/3收纳装饰YL配件神器",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 59,
+          "tao_id": "G3RAdPgU8tYk60mYxdU6R5HQtJ-MP2RaWPhVVJDkjooHRy",
+          "_id": "6b0ba31a96ed83d0ebebbcb0",
+          "title": "帝博后备箱储物盒侧边适用特斯拉焕新ModelY/3收纳装饰YL配件神器"
+        }
+      ],
+      "minPrice": 59,
+      "maxPrice": 59,
       "diff": 0
     },
     {
@@ -1045,8 +1486,8 @@
       "diff": 0
     },
     {
-      "key": "儿童笔画笔顺练字帖幼小衔接偏旁部首点阵控笔训练每日一练字帖学前练字本初学者入门幼儿园一二三年级练习描红本练字帖小学生专用",
-      "label": "儿童笔画笔顺练字帖幼小衔接偏旁部首点阵控笔训练每日一练字帖学前练字本初学者入门幼儿园一二三年级练习描红本练字帖小学生专用",
+      "key": "儿童3d打印笔2026火爆网红过家家玩具女孩子益智6岁以上生日礼物8",
+      "label": "儿童3d打印笔2026火爆网红过家家玩具女孩子益智6岁以上生日礼物8",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1055,19 +1496,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 7.92,
-          "tao_id": "6W683VMH8tGRJZ8jWjSVyAcot3-mPamBQPh7d8rwgZJuB",
-          "_id": "6b0a6e8454a3e5bfd9b96b3f",
-          "title": "儿童笔画笔顺练字帖幼小衔接偏旁部首点阵控笔训练每日一练字帖学前练字本初学者入门幼儿园一二三年级练习描红本练字帖小学生专用"
+          "price": 19.8,
+          "tao_id": "aexdM0dcotMJ0jKMboixMWsjty-D3qV9R3hPJZ0qqvoTz",
+          "_id": "6b0a7c9654a3e5bfd9b9aaa0",
+          "title": "儿童3d打印笔2026火爆网红过家家玩具女孩子益智6岁以上生日礼物8"
         }
       ],
-      "minPrice": 7.92,
-      "maxPrice": 7.92,
+      "minPrice": 19.8,
+      "maxPrice": 19.8,
       "diff": 0
     },
     {
-      "key": "儿童绘本3到6岁幼儿园适合2岁宝宝启蒙认知早教书睡前阅读科普读物五花八门的交通工具硬壳科普机关立体书",
-      "label": "儿童绘本3到6岁幼儿园适合2岁宝宝启蒙认知早教书睡前阅读科普读物五花八门的交通工具硬壳科普机关立体书",
+      "key": "儿童奥特卡牌对战机赛卡片卡牌迪双人对战玩具曼男生迦小孩子的罗",
+      "label": "儿童奥特卡牌对战机赛卡片卡牌迪双人对战玩具曼男生迦小孩子的罗",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1076,19 +1517,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 18.91,
-          "tao_id": "DvPBoe8hDt5QrjwpzpFR2Zsjtn-J5B6mP5hQ4vBNBbMsV2",
-          "_id": "6b0a6e8454a3e5bfd9b96b32",
-          "title": "儿童绘本3到6岁幼儿园适合2岁宝宝启蒙认知早教书睡前阅读科普读物五花八门的交通工具硬壳科普机关立体书"
+          "price": 28.8,
+          "tao_id": "5nBPpJ4YuxtywG7b8aGiQAeuMtV-aR065jRsjQpJG8aATgQ",
+          "_id": "6b0ba3e096ed83d0ebebc9f6",
+          "title": "儿童奥特卡牌对战机赛卡片卡牌迪双人对战玩具曼男生迦小孩子的罗"
         }
       ],
-      "minPrice": 18.91,
-      "maxPrice": 18.91,
+      "minPrice": 28.8,
+      "maxPrice": 28.8,
       "diff": 0
     },
     {
-      "key": "儿童面霜山羊奶3宝宝10专用6到12岁以上女孩保湿补水秋冬滋润肤乳",
-      "label": "儿童面霜山羊奶3宝宝10专用6到12岁以上女孩保湿补水秋冬滋润肤乳",
+      "key": "儿童变形机器人金刚战士男孩宝宝变身卡车惯性汽车战警益智玩具",
+      "label": "儿童变形机器人金刚战士男孩宝宝变身卡车惯性汽车战警益智玩具",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1097,19 +1538,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 22.1,
-          "tao_id": "4VvJJzkAfgtNRWMw8vjUnvMINtg-5nw8Wqns6OMgO8W4UN5",
-          "_id": "6b0a605154a3e5bfd9b93b5f",
-          "title": "儿童面霜山羊奶3宝宝10专用6到12岁以上女孩保湿补水秋冬滋润肤乳"
+          "price": 13,
+          "tao_id": "oKM947K2IrtK9xNbOz7H56oHntN-k3mDd03h8V6B8RRktv",
+          "_id": "6b0ba3e096ed83d0ebebcaf6",
+          "title": "儿童变形机器人金刚战士男孩宝宝变身卡车惯性汽车战警益智玩具"
         }
       ],
-      "minPrice": 22.1,
-      "maxPrice": 22.1,
+      "minPrice": 13,
+      "maxPrice": 13,
       "diff": 0
     },
     {
-      "key": "儿童游戏围栏婴儿室内家用推不倒防护栏宝宝爬行防摔安全学步围栏",
-      "label": "儿童游戏围栏婴儿室内家用推不倒防护栏宝宝爬行防摔安全学步围栏",
+      "key": "儿童变形玩具警车坦克工程车机甲柱金刚汽车机器人模型礼物",
+      "label": "儿童变形玩具警车坦克工程车机甲柱金刚汽车机器人模型礼物",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1118,19 +1559,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 70,
-          "tao_id": "5nBGRXwrFxtywGrwdyOIQeJTMtV-GKQ6O5KfbG0e6nyGunO",
-          "_id": "6b0a365254a3e5bfd9b8aa7b",
-          "title": "儿童游戏围栏婴儿室内家用推不倒防护栏宝宝爬行防摔安全学步围栏"
+          "price": 19.9,
+          "tao_id": "xYw80QhktqaVQxjA3FR4QCAt9-gPVmqnPhAoWMpqqdHoY",
+          "_id": "6b0ba3e096ed83d0ebebcaa3",
+          "title": "儿童变形玩具警车坦克工程车机甲柱金刚汽车机器人模型礼物"
         }
       ],
-      "minPrice": 70,
-      "maxPrice": 70,
+      "minPrice": 19.9,
+      "maxPrice": 19.9,
       "diff": 0
     },
     {
-      "key": "儿童帐篷室内男孩女孩家用公主城堡宝宝印第安小房子玩具屋游戏屋",
-      "label": "儿童帐篷室内男孩女孩家用公主城堡宝宝印第安小房子玩具屋游戏屋",
+      "key": "儿童磁性涂鸦婴儿可擦写字1一2岁3到6益智宝宝磁吸力画画板玩具大",
+      "label": "儿童磁性涂鸦婴儿可擦写字1一2岁3到6益智宝宝磁吸力画画板玩具大",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1139,19 +1580,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 125,
-          "tao_id": "MPPaY2gVfKtXe5demDbsdn6iQtA-oKjmO7KferdkzqYmfn",
-          "_id": "6b0a364554a3e5bfd9b8a9d6",
-          "title": "儿童帐篷室内男孩女孩家用公主城堡宝宝印第安小房子玩具屋游戏屋"
+          "price": 49.8,
+          "tao_id": "v6z9W3P2FZt673vXkM3H983F0te-POon6eOfOGPArxOaCGb",
+          "_id": "6b0ba3e096ed83d0ebebc9e1",
+          "title": "儿童磁性涂鸦婴儿可擦写字1一2岁3到6益智宝宝磁吸力画画板玩具大"
         }
       ],
-      "minPrice": 125,
-      "maxPrice": 125,
+      "minPrice": 49.8,
+      "maxPrice": 49.8,
       "diff": 0
     },
     {
-      "key": "儿童字帖学前班控笔训练幼儿园启蒙凹槽练字帖每日一练幼小衔接练字本3岁456初学者幼儿数字拼音笔画描红本小中大班宝宝入门练习册",
-      "label": "儿童字帖学前班控笔训练幼儿园启蒙凹槽练字帖每日一练幼小衔接练字本3岁456初学者幼儿数字拼音笔画描红本小中大班宝宝入门练习册",
+      "key": "儿童荡秋千室内家用户外庭院幼婴儿宝宝吊椅小孩感统摇篮室外便携",
+      "label": "儿童荡秋千室内家用户外庭院幼婴儿宝宝吊椅小孩感统摇篮室外便携",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1160,14 +1601,392 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 5.7,
-          "tao_id": "bPVvxVMhgtoRk5ekrPizrVUQt6-D3qV9R3h6KjpJJ0wC64",
-          "_id": "6b0a6e7054a3e5bfd9b96a10",
-          "title": "儿童字帖学前班控笔训练幼儿园启蒙凹槽练字帖每日一练幼小衔接练字本3岁456初学者幼儿数字拼音笔画描红本小中大班宝宝入门练习册"
+          "price": 49.9,
+          "tao_id": "7nQqgWnqf4t53G6oOK9I68juMtV-9zAr5VzCOwQaAnDdtr0",
+          "_id": "6b0ba3e096ed83d0ebebcb06",
+          "title": "儿童荡秋千室内家用户外庭院幼婴儿宝宝吊椅小孩感统摇篮室外便携"
         }
       ],
-      "minPrice": 5.7,
-      "maxPrice": 5.7,
+      "minPrice": 49.9,
+      "maxPrice": 49.9,
+      "diff": 0
+    },
+    {
+      "key": "儿童发光蘑菇钉拼图益智玩具拼豆立体拼搭积木小颗粒男女圣诞礼物",
+      "label": "儿童发光蘑菇钉拼图益智玩具拼豆立体拼搭积木小颗粒男女圣诞礼物",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 43.9,
+          "tao_id": "OqpMDdGetzt6nGmQMjGHVP6IMtJ-MP2RaWPhAGPj8JNmhZn",
+          "_id": "6b0ba3e096ed83d0ebebc9f1",
+          "title": "儿童发光蘑菇钉拼图益智玩具拼豆立体拼搭积木小颗粒男女圣诞礼物"
+        }
+      ],
+      "minPrice": 43.9,
+      "maxPrice": 43.9,
+      "diff": 0
+    },
+    {
+      "key": "儿童感统训练器材家用幼儿园大滑板车早教教具前庭平衡板户外玩具",
+      "label": "儿童感统训练器材家用幼儿园大滑板车早教教具前庭平衡板户外玩具",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 27.38,
+          "tao_id": "y3nZ4KYkHRt2KOZX0Jdsr38UvtA-djdYPBjhnP8rM6onhW8",
+          "_id": "6b0ba3e096ed83d0ebebca1c",
+          "title": "儿童感统训练器材家用幼儿园大滑板车早教教具前庭平衡板户外玩具"
+        }
+      ],
+      "minPrice": 27.38,
+      "maxPrice": 27.38,
+      "diff": 0
+    },
+    {
+      "key": "儿童公交车玩具男孩公交巴士超大号模型宝宝玩具车大巴车公共汽车",
+      "label": "儿童公交车玩具男孩公交巴士超大号模型宝宝玩具车大巴车公共汽车",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 59,
+          "tao_id": "BA0JVp27s6t85wmy42bUd3aTrte-eQ9mM0QIzDpooAZbcj",
+          "_id": "6b0ba3e096ed83d0ebebca09",
+          "title": "儿童公交车玩具男孩公交巴士超大号模型宝宝玩具车大巴车公共汽车"
+        }
+      ],
+      "minPrice": 59,
+      "maxPrice": 59,
+      "diff": 0
+    },
+    {
+      "key": "儿童火箭炮发射筒玩具rgp迫击炮大炮软弹枪灯光大炮吃鸡玩具枪男",
+      "label": "儿童火箭炮发射筒玩具RGP迫击炮大炮软弹枪灯光大炮吃鸡玩具枪男",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 12.1,
+          "tao_id": "zDz7AnD3SetaVQdenZ6uz32Idt4-88N7bv8F5znv2gR3SAX",
+          "_id": "6b0ba3e096ed83d0ebebcb1c",
+          "title": "儿童火箭炮发射筒玩具RGP迫击炮大炮软弹枪灯光大炮吃鸡玩具枪男"
+        }
+      ],
+      "minPrice": 12.1,
+      "maxPrice": 12.1,
+      "diff": 0
+    },
+    {
+      "key": "儿童加大滑滑梯室内家用小型宝宝滑梯秋千组合小孩玩具家庭游乐场",
+      "label": "儿童加大滑滑梯室内家用小型宝宝滑梯秋千组合小孩玩具家庭游乐场",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 138,
+          "tao_id": "QPOKJ9UQtB0WN5JopfWeeUatQ-7np58WnswnQ0qQ8WF0",
+          "_id": "6b0ba3e096ed83d0ebebca6f",
+          "title": "儿童加大滑滑梯室内家用小型宝宝滑梯秋千组合小孩玩具家庭游乐场"
+        }
+      ],
+      "minPrice": 138,
+      "maxPrice": 138,
+      "diff": 0
+    },
+    {
+      "key": "儿童可开门大号警车玩具车合金仿真特警察公安车模型110男孩小汽",
+      "label": "儿童可开门大号警车玩具车合金仿真特警察公安车模型110男孩小汽",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 10.88,
+          "tao_id": "vY0W9ptZt673vXjJyT9pGi0te-jG4oQqGidR6daevpT8",
+          "_id": "6b0ba3e096ed83d0ebebca72",
+          "title": "儿童可开门大号警车玩具车合金仿真特警察公安车模型110男孩小汽"
+        }
+      ],
+      "minPrice": 10.88,
+      "maxPrice": 10.88,
+      "diff": 0
+    },
+    {
+      "key": "儿童恐龙变形玩具合体机甲机器人霸王龙金刚模型男孩6岁生日礼物",
+      "label": "儿童恐龙变形玩具合体机甲机器人霸王龙金刚模型男孩6岁生日礼物",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 13.9,
+          "tao_id": "vY0W9oSZt673vXjJyT9pMt0te-YJb6epJHBAgVQjzxca",
+          "_id": "6b0ba3e096ed83d0ebebca6a",
+          "title": "儿童恐龙变形玩具合体机甲机器人霸王龙金刚模型男孩6岁生日礼物"
+        }
+      ],
+      "minPrice": 13.9,
+      "maxPrice": 13.9,
+      "diff": 0
+    },
+    {
+      "key": "儿童兰博大牛警车玩具合金跑车赛车男孩110警察玩具车小汽车模型",
+      "label": "儿童兰博大牛警车玩具合金跑车赛车男孩110警察玩具车小汽车模型",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 21.8,
+          "tao_id": "YJPDdN95CptX4DdKkbJFKXJU2t6-eQ9mM0QIGv9k4JbXF94",
+          "_id": "6b0ba3e096ed83d0ebebca30",
+          "title": "儿童兰博大牛警车玩具合金跑车赛车男孩110警察玩具车小汽车模型"
+        }
+      ],
+      "minPrice": 21.8,
+      "maxPrice": 21.8,
+      "diff": 0
+    },
+    {
+      "key": "儿童泥瓦匠盖房子砌墙玩具水泥迷你真砖块头建筑手工造diy小屋6男",
+      "label": "儿童泥瓦匠盖房子砌墙玩具水泥迷你真砖块头建筑手工造diy小屋6男",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 24.9,
+          "tao_id": "88ZVW6Dehnt9NpRw73ptOQvsbt8-xnam6Zns6YdrgdRGhJY",
+          "_id": "6b0ba3e096ed83d0ebebc9d5",
+          "title": "儿童泥瓦匠盖房子砌墙玩具水泥迷你真砖块头建筑手工造diy小屋6男"
+        }
+      ],
+      "minPrice": 24.9,
+      "maxPrice": 24.9,
+      "diff": 0
+    },
+    {
+      "key": "儿童捏捏乐手作球解压玩具diy制作材料包女孩炒冰网红圣诞节礼物",
+      "label": "儿童捏捏乐手作球解压玩具DIY制作材料包女孩炒冰网红圣诞节礼物",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 25.5,
+          "tao_id": "OqpMDdGdFzt6nGmQMjGHVRxCMtJ-eQ9mM0QIz4WqMZMXc9d",
+          "_id": "6b0ba3e096ed83d0ebebc9dd",
+          "title": "儿童捏捏乐手作球解压玩具DIY制作材料包女孩炒冰网红圣诞节礼物"
+        }
+      ],
+      "minPrice": 25.5,
+      "maxPrice": 25.5,
+      "diff": 0
+    },
+    {
+      "key": "儿童扭扭车2026宝宝大人可坐双人1岁婴儿玩具溜溜车周岁礼物",
+      "label": "儿童扭扭车2026新款宝宝大人可坐双人1岁婴儿玩具溜溜车周岁礼物",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 109,
+          "tao_id": "owYwYbNTrtK9x0eK2ec5oVsntN-26GApP6I6WP9XaVXTZg",
+          "_id": "6b0a7c9654a3e5bfd9b9aa51",
+          "title": "儿童扭扭车2026新款宝宝大人可坐双人1岁婴儿玩具溜溜车周岁礼物"
+        }
+      ],
+      "minPrice": 109,
+      "maxPrice": 109,
+      "diff": 0
+    },
+    {
+      "key": "儿童生日礼物女孩20263到6岁爆火4小女童5男生十玩具抓娃娃机",
+      "label": "儿童生日礼物女孩2026新款3到6岁爆火4小女童5男生十玩具抓娃娃机",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 48,
+          "tao_id": "PONQadGmC3t6aR58ywRHxZMsPt6-djdYPBjh07P5Q2waIWe",
+          "_id": "6b0ba3e096ed83d0ebebc9e3",
+          "title": "儿童生日礼物女孩2026新款3到6岁爆火4小女童5男生十玩具抓娃娃机"
+        }
+      ],
+      "minPrice": 48,
+      "maxPrice": 48,
+      "diff": 0
+    },
+    {
+      "key": "儿童水晶宝石玩具公主七彩动物钻石恐龙考古过家家游戏宝藏箱挖掘",
+      "label": "儿童水晶宝石玩具公主七彩动物钻石恐龙考古过家家游戏宝藏箱挖掘",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 5.8,
+          "tao_id": "PryaeyU3t6aR58rBNTxgVuPt6-jG4oQqGiX6YZWo45tw",
+          "_id": "6b0ba3e096ed83d0ebebcac3",
+          "title": "儿童水晶宝石玩具公主七彩动物钻石恐龙考古过家家游戏宝藏箱挖掘"
+        }
+      ],
+      "minPrice": 5.8,
+      "maxPrice": 5.8,
+      "diff": 0
+    },
+    {
+      "key": "儿童水枪玩具喷水网红子母双枪喷洒水呲滋射程远男女孩打水仗神器",
+      "label": "儿童水枪玩具喷水网红子母双枪喷洒水呲滋射程远男女孩打水仗神器",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 9.1,
+          "tao_id": "gP0p8xN9i3t2Oy6NAXwsYqpSatr-7np58WnswqKMnW6Mc0",
+          "_id": "6b0ba3e096ed83d0ebebca51",
+          "title": "儿童水枪玩具喷水网红子母双枪喷洒水呲滋射程远男女孩打水仗神器"
+        }
+      ],
+      "minPrice": 9.1,
+      "maxPrice": 9.1,
+      "diff": 0
+    },
+    {
+      "key": "儿童玩具女孩生日礼物10岁以上6男童小学生8孵化乌龟蛋益智爆火的",
+      "label": "儿童玩具女孩生日礼物10岁以上6男童小学生8孵化乌龟蛋益智爆火的",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 47,
+          "tao_id": "kq2zO7tYtaYOQxGnNTB06TPtJ-4VGxArVH8B6WdqKRtk",
+          "_id": "6b0ba3e096ed83d0ebebca71",
+          "title": "儿童玩具女孩生日礼物10岁以上6男童小学生8孵化乌龟蛋益智爆火的"
+        }
+      ],
+      "minPrice": 47,
+      "maxPrice": 47,
+      "diff": 0
+    },
+    {
+      "key": "儿童星空太空玩具沙子粘土套装室内魔力动力沙非无毒味36男女孩",
+      "label": "儿童星空太空玩具沙子粘土套装室内魔力动力沙非无毒味3-6男女孩",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 47,
+          "tao_id": "dj8o4B3GCZt3vjbwZGXS2AdFet3-POon6eOfnM63Rzb5sg",
+          "_id": "6b0ba3e096ed83d0ebebcaef",
+          "title": "儿童星空太空玩具沙子粘土套装室内魔力动力沙非无毒味3-6男女孩"
+        }
+      ],
+      "minPrice": 47,
+      "maxPrice": 47,
+      "diff": 0
+    },
+    {
+      "key": "儿童浴袍可穿式浴巾带帽斗篷吸水速干中大男女童专用游泳秋冬加厚",
+      "label": "儿童浴袍可穿式浴巾带帽斗篷吸水速干中大男女童专用游泳秋冬加厚",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 67.9,
+          "tao_id": "bxQdWkNcgtoRkwz05ZTzj8sQt6-Rge63NguVOxpOJQgsO",
+          "_id": "6b0ba85096ed83d0ebebd5b0",
+          "title": "儿童浴袍可穿式浴巾带帽斗篷吸水速干中大男女童专用游泳秋冬加厚"
+        }
+      ],
+      "minPrice": 67.9,
+      "maxPrice": 67.9,
+      "diff": 0
+    },
+    {
+      "key": "耳钉专用收纳盒耳饰首饰盒饰品华子耳饰盒eva海绵耳骨钉盒子",
+      "label": "耳钉专用收纳盒耳饰首饰盒饰品华子耳饰盒eva海绵耳骨钉盒子",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 16.5,
+          "tao_id": "BBw8g02t6t85wmxMePFd92frte-xnam6Zns68xkpXBXFJv",
+          "_id": "6b0b9ea496ed83d0ebebb299",
+          "title": "耳钉专用收纳盒耳饰首饰盒饰品华子耳饰盒eva海绵耳骨钉盒子"
+        }
+      ],
+      "minPrice": 16.5,
+      "maxPrice": 16.5,
       "diff": 0
     },
     {
@@ -1202,14 +2021,35 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 1.9,
-          "tao_id": "mMzJZMtktJ7xkppK2UrVKuot3-GKQ6O5KfqodWGBgJInj",
-          "_id": "6b094211350cc12475447c10",
+          "price": 2.68,
+          "tao_id": "g5krk2AT3t2OybabynfYqksatr-pBam27BCRaZqKQV7sjA",
+          "_id": "6b0b90a796ed83d0ebeb8fc4",
           "title": "耳机清洁笔听筒除尘神器工具手机孔多功能清洁刷蓝牙耳机清理神器"
         }
       ],
-      "minPrice": 1.9,
-      "maxPrice": 1.9,
+      "minPrice": 2.68,
+      "maxPrice": 2.68,
+      "diff": 0
+    },
+    {
+      "key": "耳机转换头转接头typec转圆孔接口适用于华为苹果15荣耀vivo小米oppo手机二合一转换器一加转接线tpc",
+      "label": "耳机转换头转接头typec转3.5mm圆孔接口适用于华为苹果15荣耀vivo小米oppo手机二合一转换器一加转接线tpc",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 3.29,
+          "tao_id": "ONR428nhzt6nGyrWJaCVRjHMtJ-Rge63NguVGrJDYOwh6v",
+          "_id": "6b0b908396ed83d0ebeb8acb",
+          "title": "耳机转换头转接头typec转3.5mm圆孔接口适用于华为苹果15荣耀vivo小米oppo手机二合一转换器一加转接线tpc"
+        }
+      ],
+      "minPrice": 3.29,
+      "maxPrice": 3.29,
       "diff": 0
     },
     {
@@ -1234,27 +2074,6 @@
       "diff": 0
     },
     {
-      "key": "梵格丽臻萃修护精萃水奢护精华乳2as",
-      "label": "梵格丽臻萃修护精萃水+奢护精华乳-2-AS",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 147,
-          "tao_id": "jrgwnqAu0tJ7AkDd6AfNoPCJte-nJamVPJHj9zKGvpacBb",
-          "_id": "6b0939066b024e6753c27a70",
-          "title": "梵格丽臻萃修护精萃水+奢护精华乳-2-AS"
-        }
-      ],
-      "minPrice": 147,
-      "maxPrice": 147,
-      "diff": 0
-    },
-    {
       "key": "浮造3d打印笔三d儿童款立体涂鸦绘画笔低温不烫手3d打印机笔六一儿童节礼物送礼生日diy套装多功能马良神笔",
       "label": "浮造3d打印笔三d儿童款立体涂鸦绘画笔低温不烫手3d打印机笔六一儿童节礼物送礼生日diy套装多功能马良神笔",
       "platformCount": 1,
@@ -1276,8 +2095,8 @@
       "diff": 0
     },
     {
-      "key": "谷本日记燕麦脆谷物脆块棒0蔗糖高蛋白饱腹解馋零食即食早餐代餐",
-      "label": "谷本日记燕麦脆谷物脆块棒0蔗糖高蛋白饱腹解馋零食即食早餐代餐",
+      "key": "赶鸡入笼游戏道具扇风赶小鸡气球趣味运动会比赛公司团建扩展玩具",
+      "label": "赶鸡入笼游戏道具扇风赶小鸡气球趣味运动会比赛公司团建扩展玩具",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1286,14 +2105,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 26.4,
-          "tao_id": "v6zaBV8vUZt673Y9WanU98pu0te-y3awR23h6XAMM3okfy4",
-          "_id": "6b0a48c054a3e5bfd9b8ebc9",
-          "title": "谷本日记燕麦脆谷物脆块棒0蔗糖高蛋白饱腹解馋零食即食早餐代餐"
+          "price": 5.98,
+          "tao_id": "y32aRmmQsRt2KOZX9PxcrD5tvtA-oKjmO7KfBpmq7JZ6sJ",
+          "_id": "6b0ba3d696ed83d0ebebc898",
+          "title": "赶鸡入笼游戏道具扇风赶小鸡气球趣味运动会比赛公司团建扩展玩具"
         }
       ],
-      "minPrice": 26.4,
-      "maxPrice": 26.4,
+      "minPrice": 5.98,
+      "maxPrice": 5.98,
       "diff": 0
     },
     {
@@ -1308,8 +2127,8 @@
         {
           "platform": "taobao",
           "price": 8799,
-          "tao_id": "6R3y027Vs8tGRJwndz8tVyJcot3-Q0w6kp0s9WYQwRa0hbd",
-          "_id": "6b0a604b54a3e5bfd9b93a11",
+          "tao_id": "6jOQPoMf8tGRJPN3oxuVyJcot3-Q0w6kp0s9WYQwRa0hbd",
+          "_id": "6b0b879b96ed83d0ebeb72a4",
           "title": "【U先】谷雨发光胶囊片装尝鲜试用美白精华油以油养肤#"
         }
       ],
@@ -1318,8 +2137,8 @@
       "diff": 0
     },
     {
-      "key": "桂花车载香薰2026高级香水汽车内持久留香车专用高档香氛摆件",
-      "label": "桂花车载香薰2026新款高级香水汽车内持久留香车专用高档香氛摆件",
+      "key": "孩贝王儿童安全座椅汽车用婴儿宝宝车载坐椅012岁可坐躺通风加热",
+      "label": "孩贝王儿童安全座椅汽车用婴儿宝宝车载坐椅0-12岁可坐躺通风加热",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1328,19 +2147,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 18.8,
-          "tao_id": "OeyQk2Pizt6nG2eQ5JSVX5FMtJ-88N7bv8F5b38YbeRiq2",
-          "_id": "6b095498350cc1247544af36",
-          "title": "桂花车载香薰2026新款高级香水汽车内持久留香车专用高档香氛摆件"
+          "price": 489,
+          "tao_id": "mdPgXnMTktJ7QxVdJpsrDBSot3-qkam4qkTnZMn79yYc7B",
+          "_id": "6b0a7bd854a3e5bfd9b9a0f0",
+          "title": "孩贝王儿童安全座椅汽车用婴儿宝宝车载坐椅0-12岁可坐躺通风加热"
         }
       ],
-      "minPrice": 18.8,
-      "maxPrice": 18.8,
+      "minPrice": 489,
+      "maxPrice": 489,
       "diff": 0
     },
     {
-      "key": "韩束x肽面霜紧致提拉修护抗皱淡纹补水保湿霜秋冬滋润护肤品",
-      "label": "韩束X肽面霜紧致提拉修护抗皱淡纹补水保湿霜秋冬滋润礼盒护肤品",
+      "key": "海尔变频超一级能效空气能热水器家用200升统帅分体式热泵",
+      "label": "海尔变频超一级能效空气能热水器家用200升300L统帅分体式热泵",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1349,19 +2168,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 249.26,
-          "tao_id": "yyNrzrCRt2KMedQgVir3ZUvtA-88N7bv8F0QbM2Pmdtqx",
-          "_id": "6b0939166b024e6753c27d6e",
-          "title": "韩束X肽面霜紧致提拉修护抗皱淡纹补水保湿霜秋冬滋润礼盒护肤品"
+          "price": 2599,
+          "tao_id": "ay0vQ07UotMJ0ba9oGuxMrIjty-KqV6okqUwkKZvM3qU6N",
+          "_id": "6b0b8edc96ed83d0ebeb84e8",
+          "title": "海尔变频超一级能效空气能热水器家用200升300L统帅分体式热泵"
         }
       ],
-      "minPrice": 249.26,
-      "maxPrice": 249.26,
+      "minPrice": 2599,
+      "maxPrice": 2599,
       "diff": 0
     },
     {
-      "key": "汉曹全碑传世碑帖精粹隶书毛笔书法集字练字帖张迁乙瑛礼器史晨学生成人临摹临帖练习教材古帖历代碑帖精粹临摹字卡安徽美术",
-      "label": "汉 曹全碑 传世碑帖精粹 隶书毛笔书法集字练字帖 张迁乙瑛礼器史晨学生成人临摹临帖练习教材古帖 历代碑帖精粹临摹字卡 安徽美术",
+      "key": "海马爸比三代婴儿看护器宝宝监护器哭声检测热成像",
+      "label": "【限量发售】海马爸比三代婴儿看护器宝宝监护器哭声检测热成像",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1370,19 +2189,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 12.1,
-          "tao_id": "QgW854MsQtB0WxZz4DtW3esatQ-Xq83weqUpXx8XG6Biw",
-          "_id": "6b0a6e9454a3e5bfd9b96e2e",
-          "title": "汉 曹全碑 传世碑帖精粹 隶书毛笔书法集字练字帖 张迁乙瑛礼器史晨学生成人临摹临帖练习教材古帖 历代碑帖精粹临摹字卡 安徽美术"
+          "price": 899,
+          "tao_id": "Qg29Z6xCQtB0WZDZwXCWOdcatQ-oKjmO7KfBqGqNvPBiJX",
+          "_id": "6b0a810554a3e5bfd9b9cbf1",
+          "title": "【限量发售】海马爸比三代婴儿看护器宝宝监护器哭声检测热成像"
         }
       ],
-      "minPrice": 12.1,
-      "maxPrice": 12.1,
+      "minPrice": 899,
+      "maxPrice": 899,
       "diff": 0
     },
     {
-      "key": "黑鲨散热器6pro磁吸半导体制冷手机电竞游戏降温适用苹果iphone18神器",
-      "label": "【旗舰新品】黑鲨散热器6Pro磁吸【创新全彩高清智慧屏】半导体制冷手机电竞游戏降温适用苹果iPhone18神器",
+      "key": "好吃点酥性饼干高纤粗粮零食代餐整箱下午茶聚会小吃",
+      "label": "好吃点酥性饼干高纤粗粮零食代餐整箱下午茶聚会小吃",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1391,19 +2210,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 157,
-          "tao_id": "2m4wBV5UotgVp5vdn3h6GYUDtD-y3awR23h6k9nDq3jTQ",
-          "_id": "6b0a693354a3e5bfd9b95607",
-          "title": "【旗舰新品】黑鲨散热器6Pro磁吸【创新全彩高清智慧屏】半导体制冷手机电竞游戏降温适用苹果iPhone18神器"
+          "price": 21.6,
+          "tao_id": "pAB5KMRIxt6pZeNgPOs5WZtptm-KqV6okqUwAmWnWaGf6Z",
+          "_id": "6b0b9a4896ed83d0ebebad6b",
+          "title": "好吃点酥性饼干高纤粗粮零食代餐整箱下午茶聚会小吃"
         }
       ],
-      "minPrice": 157,
-      "maxPrice": 157,
+      "minPrice": 21.6,
+      "maxPrice": 21.6,
       "diff": 0
     },
     {
-      "key": "华夏万卷满腹经纶行楷字帖成人练字惊艳诗句初中生高中生学生考试作文提分夏哲冠硬笔钢笔描红练字帖成人练字静心",
-      "label": "华夏万卷满腹经纶行楷字帖成人练字惊艳诗句初中生高中生学生考试作文提分夏哲冠硬笔钢笔描红练字帖成人练字静心",
+      "key": "黑鲨手机散热器5磁吸散热背夹半导体制冷冰封降温神器苹果iphone18安卓手机平板直播电竞游戏小巧便携",
+      "label": "黑鲨手机散热器5磁吸散热背夹半导体制冷冰封降温神器苹果iPhone18安卓手机平板直播电竞游戏小巧便携",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1412,19 +2231,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 9.9,
-          "tao_id": "YjMqmRxFptX4DwVoZ2cKeRu2t6-Zr56pNrFRjw7BbpaUO",
-          "_id": "6b0a6e9454a3e5bfd9b96e34",
-          "title": "华夏万卷满腹经纶行楷字帖成人练字惊艳诗句初中生高中生学生考试作文提分夏哲冠硬笔钢笔描红练字帖成人练字静心"
+          "price": 129,
+          "tao_id": "Bn5gD5NI6t85wYJYm3Hd3Ghrte-BAM9QKAsrXxAdKDktD",
+          "_id": "6b0b90b196ed83d0ebeb91d2",
+          "title": "黑鲨手机散热器5磁吸散热背夹半导体制冷冰封降温神器苹果iPhone18安卓手机平板直播电竞游戏小巧便携"
         }
       ],
-      "minPrice": 9.9,
-      "maxPrice": 9.9,
+      "minPrice": 129,
+      "maxPrice": 129,
       "diff": 0
     },
     {
-      "key": "环草牧场新疆富硒高钙乳铁蛋白驼奶粉a",
-      "label": "环草牧场正品新疆官方旗舰店富硒高钙乳铁蛋白驼奶粉a",
+      "key": "华强北无线蓝牙耳机2026高音质8",
+      "label": "【新款首发】华强北无线蓝牙耳机2026新款高音质8",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1433,14 +2252,35 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 169,
-          "tao_id": "Oepm4nqizt6nGPyZpPcVX2hMtJ-ANPdJqNCDQVbRd9xSx",
-          "_id": "6b0a48a954a3e5bfd9b8e91e",
-          "title": "环草牧场正品新疆官方旗舰店富硒高钙乳铁蛋白驼奶粉a"
+          "price": 39.9,
+          "tao_id": "p6DMWpNtxt6pZeWebMC5MACptm-ANPdJqNCDj7Nx8X8fDQ",
+          "_id": "6b0b90b196ed83d0ebeb91fd",
+          "title": "【新款首发】华强北无线蓝牙耳机2026新款高音质8"
         }
       ],
-      "minPrice": 169,
-      "maxPrice": 169,
+      "minPrice": 39.9,
+      "maxPrice": 39.9,
+      "diff": 0
+    },
+    {
+      "key": "黄芪面霜老牌国货补水保湿紧致抗皱面部护肤提亮女",
+      "label": "黄芪面霜老牌国货补水保湿紧致抗皱面部护肤提亮女官方旗舰店正品",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 42.09,
+          "tao_id": "r5kpn7XHOtVe3BWnW7uKngtqtZ-J5B6mP5hakRyr2ngTVx",
+          "_id": "6b0b879b96ed83d0ebeb72fe",
+          "title": "黄芪面霜老牌国货补水保湿紧致抗皱面部护肤提亮女官方旗舰店正品"
+        }
+      ],
+      "minPrice": 42.09,
+      "maxPrice": 42.09,
       "diff": 0
     },
     {
@@ -1462,6 +2302,27 @@
       ],
       "minPrice": 3580,
       "maxPrice": 3580,
+      "diff": 0
+    },
+    {
+      "key": "嘉顿威化饼干巧克力草莓牛奶花生多口味下午茶休闲办公室零食",
+      "label": "嘉顿威化饼干400g巧克力草莓牛奶花生多口味下午茶休闲办公室零食",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 3.9,
+          "tao_id": "450xYbjUgtNRW3aXN7FnvdsNtg-qkam4qkTnav4YOyrCz",
+          "_id": "6b0b9a4896ed83d0ebebade0",
+          "title": "嘉顿威化饼干400g巧克力草莓牛奶花生多口味下午茶休闲办公室零食"
+        }
+      ],
+      "minPrice": 3.9,
+      "maxPrice": 3.9,
       "diff": 0
     },
     {
@@ -1507,8 +2368,8 @@
       "diff": 0
     },
     {
-      "key": "键盘刷耳机清洁清理工具清洁机械键盘专用电脑除尘软毛刷灰尘刷子多功能清灰手机缝隙airpods笔擦笔记本套装",
-      "label": "键盘刷耳机清洁清理工具清洁机械键盘专用电脑除尘软毛刷灰尘刷子多功能清灰手机缝隙airpods笔擦笔记本套装",
+      "key": "劲丰博士素牛筋面辣条香辣解馋儿时8090后怀旧豆筋香辣休闲小零食",
+      "label": "劲丰博士素牛筋面辣条香辣解馋儿时8090后怀旧豆筋香辣休闲小零食",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1517,56 +2378,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 6.74,
-          "tao_id": "XawgYVViGtXay769DMc0zySBtg-D3qV9R3h6ovM6KrJF6R",
-          "_id": "6b08fba26b024e6753c1c2be",
-          "title": "键盘刷耳机清洁清理工具清洁机械键盘专用电脑除尘软毛刷灰尘刷子多功能清灰手机缝隙airpods笔擦笔记本套装"
+          "price": 28.41,
+          "tao_id": "YnD6Qd7HptX4DYeyXjHKe9F2t6-rXaYmPXUM5Ax3337HkX",
+          "_id": "6b0b9a4896ed83d0ebebadc8",
+          "title": "劲丰博士素牛筋面辣条香辣解馋儿时8090后怀旧豆筋香辣休闲小零食"
         }
       ],
-      "minPrice": 6.74,
-      "maxPrice": 6.74,
-      "diff": 0
-    },
-    {
-      "key": "金味强化钙低聚糖营养麦片燕麦速食懒人冲泡早餐零食",
-      "label": "【低糖口味】金味强化钙低聚糖营养麦片燕麦速食懒人冲泡早餐零食",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 25.56,
-          "tao_id": "adA0xg6UotMJ0VbzeVfxMAhjty-aR065jRsYnmn47r5hgz",
-          "_id": "6b0a48a954a3e5bfd9b8e8de",
-          "title": "【低糖口味】金味强化钙低聚糖营养麦片燕麦速食懒人冲泡早餐零食"
-        }
-      ],
-      "minPrice": 25.56,
-      "maxPrice": 25.56,
-      "diff": 0
-    },
-    {
-      "key": "金味咸味果蔬营养麦片独立包装燕麦速食早餐代餐零食",
-      "label": "【咸味非甜】金味咸味果蔬营养麦片独立包装燕麦速食早餐代餐零食",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 25.56,
-          "tao_id": "57XXRxzSxtywGkAyoqIQAQFMtV-D3qV9R3hP9ryJOwxsO",
-          "_id": "6b0a48a954a3e5bfd9b8e9dd",
-          "title": "【咸味非甜】金味咸味果蔬营养麦片独立包装燕麦速食早餐代餐零食"
-        }
-      ],
-      "minPrice": 25.56,
-      "maxPrice": 25.56,
+      "minPrice": 28.41,
+      "maxPrice": 28.41,
       "diff": 0
     },
     {
@@ -1588,6 +2407,27 @@
       ],
       "minPrice": 1499,
       "maxPrice": 1499,
+      "diff": 0
+    },
+    {
+      "key": "卡卡女装收腹提臀三排扣小黑裤显瘦高腰微喇小脚裤打底裤",
+      "label": "卡卡女装官方正品收腹提臀三排扣小黑裤显瘦高腰微喇小脚裤打底裤",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 59.1,
+          "tao_id": "JApqk9YhRtqr4JkP58IYqrIvta-rXaYmPXUb0AzrNn6ikX",
+          "_id": "6b0b8efe96ed83d0ebeb872f",
+          "title": "卡卡女装官方正品收腹提臀三排扣小黑裤显瘦高腰微喇小脚裤打底裤"
+        }
+      ],
+      "minPrice": 59.1,
+      "maxPrice": 59.1,
       "diff": 0
     },
     {
@@ -1675,27 +2515,6 @@
       "diff": 0
     },
     {
-      "key": "酷溪干红葡萄酒14度红酒整箱送礼袋节日送礼",
-      "label": "酷溪干红葡萄酒14度红酒整箱6支送礼袋节日送礼！",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 139,
-          "tao_id": "9dbn7mVfBtODaODX0vIZKwfQt6-ANPdJqNCK5onkaZrhD",
-          "_id": "6afd0e8a6150babe72b25f84",
-          "title": "酷溪干红葡萄酒14度红酒整箱6支送礼袋节日送礼！"
-        }
-      ],
-      "minPrice": 139,
-      "maxPrice": 139,
-      "diff": 0
-    },
-    {
       "key": "拉赛龙马年典藏波尔多干红葡萄酒品鉴送礼f瓶装",
       "label": "拉赛龙马年典藏超级波尔多干红葡萄酒 品鉴送礼F 1.5L*2 双瓶礼盒装",
       "platformCount": 1,
@@ -1759,6 +2578,27 @@
       "diff": 0
     },
     {
+      "key": "老钱风立领羊毛大衣女中长款双面呢气质国风外套",
+      "label": "老钱风立领羊毛大衣女中长款双面呢气质国风外套",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 199.9,
+          "tao_id": "xXpK6BatktqaVOvXKxHRy5hAt9-zDke3nDhBbDoGQPxSp",
+          "_id": "6b0a97e16b97bbb1bb36821a",
+          "title": "老钱风立领羊毛大衣女中长款双面呢气质国风外套"
+        }
+      ],
+      "minPrice": 199.9,
+      "maxPrice": 199.9,
+      "diff": 0
+    },
+    {
       "key": "老钱风立领羊毛大衣女中长款双面呢气质国风外套cq",
       "label": "老钱风立领羊毛大衣女中长款双面呢气质国风外套CQ",
       "platformCount": 1,
@@ -1777,6 +2617,27 @@
       ],
       "minPrice": 199.9,
       "maxPrice": 199.9,
+      "diff": 0
+    },
+    {
+      "key": "李宁跑步护膝专用男士运动膝盖损伤关节护具保护套羽毛爬山篮球女",
+      "label": "李宁跑步护膝专用男士运动膝盖损伤关节护具保护套羽毛爬山篮球女",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 25,
+          "tao_id": "5dxO80cxtywG9a2XBiQemSMtV-eQ9mM0QIGVGG6Gantj",
+          "_id": "6b0b8c3396ed83d0ebeb8073",
+          "title": "李宁跑步护膝专用男士运动膝盖损伤关节护具保护套羽毛爬山篮球女"
+        }
+      ],
+      "minPrice": 25,
+      "maxPrice": 25,
       "diff": 0
     },
     {
@@ -1801,8 +2662,8 @@
       "diff": 0
     },
     {
-      "key": "练己air髌骨带登山护膝专业保护膝盖半月板越野跑步户外徒步运动",
-      "label": "练己Air髌骨带登山护膝专业保护膝盖半月板越野跑步户外徒步运动",
+      "key": "联想拯救者y7000r9000p4060电竞本二学生电竞游戏笔记本电脑高配",
+      "label": "联想拯救者y7000R9000P4060电竞本二学生电竞游戏笔记本电脑高配",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1811,14 +2672,35 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 125,
-          "tao_id": "gPPJ2Bz2h3t2Oy7PXKJIYqKHatr-Q0w6kp0s937Xz8jdCP",
-          "_id": "6b0a64ec54a3e5bfd9b94a78",
-          "title": "练己Air髌骨带登山护膝专业保护膝盖半月板越野跑步户外徒步运动"
+          "price": 1799,
+          "tao_id": "ANKXODOKIzt4XK56Vw4F87BFvtn-GKQ6O5Kfq6Km95g5TX",
+          "_id": "6b0b8ef696ed83d0ebeb86b0",
+          "title": "联想拯救者y7000R9000P4060电竞本二学生电竞游戏笔记本电脑高配"
         }
       ],
-      "minPrice": 125,
-      "maxPrice": 125,
+      "minPrice": 1799,
+      "maxPrice": 1799,
+      "diff": 0
+    },
+    {
+      "key": "量贩装即食零食炒熟东北特产炒货",
+      "label": "【三只松鼠_香酥盐炒黑豆500g】量贩装即食零食炒熟东北特产炒货",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 13.9,
+          "tao_id": "nR5mGmGcMt3jW7RK3bCA0KI0tP-NO46KBOfnvRPWb09Hy",
+          "_id": "6b0b9a4896ed83d0ebebadbd",
+          "title": "【三只松鼠_香酥盐炒黑豆500g】量贩装即食零食炒熟东北特产炒货"
+        }
+      ],
+      "minPrice": 13.9,
+      "maxPrice": 13.9,
       "diff": 0
     },
     {
@@ -1843,8 +2725,8 @@
       "diff": 0
     },
     {
-      "key": "零食防潮封口夹干果食品零食塑料袋封口夹",
-      "label": "【3个】零食防潮封口夹 干果食品零食塑料袋封口夹",
+      "key": "龙膜汽车窗玻璃贴膜太阳防晒隔热膜防爆防紫外线霹雳龙全车陶瓷膜",
+      "label": "龙膜汽车窗玻璃贴膜太阳防晒隔热膜防爆防紫外线霹雳龙全车陶瓷膜",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1853,98 +2735,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 3.55,
-          "tao_id": "wo45w6wdFgtDX5knOyGS3dBubtd-xnam6Zns6Y0MDqGOiJe",
-          "_id": "6b0a437754a3e5bfd9b8cf87",
-          "title": "【3个】零食防潮封口夹 干果食品零食塑料袋封口夹"
+          "price": 1668,
+          "tao_id": "zjjbK0mFetaVQg8VN7IzkgTdt4-gPVmqnPhpPvXrr9Aie",
+          "_id": "6b0a7bc954a3e5bfd9b99ddf",
+          "title": "龙膜汽车窗玻璃贴膜太阳防晒隔热膜防爆防紫外线霹雳龙全车陶瓷膜"
         }
       ],
-      "minPrice": 3.55,
-      "maxPrice": 3.55,
-      "diff": 0
-    },
-    {
-      "key": "零食封口机迷你密封神器封口夹封口神器家用小型密封工具磁吸手持",
-      "label": "零食封口机迷你密封神器封口夹封口神器家用小型密封工具磁吸手持",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 22.37,
-          "tao_id": "odBOPWaCrtK9x8QBvAt5eySntN-oKjmO7KfeW0658rWuJd",
-          "_id": "6b0a439954a3e5bfd9b8d3c9",
-          "title": "零食封口机迷你密封神器封口夹封口神器家用小型密封工具磁吸手持"
-        }
-      ],
-      "minPrice": 22.37,
-      "maxPrice": 22.37,
-      "diff": 0
-    },
-    {
-      "key": "零食封口机小型迷你塑封机包装家用塑料袋食品保鲜抽真空封口神器",
-      "label": "零食封口机小型迷你塑封机包装家用塑料袋食品保鲜抽真空封口神器",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 4.9,
-          "tao_id": "AoMoW3Mszt4XKdaGbdi8jMSvtn-y3awR23h6ooQOB38s7",
-          "_id": "6b0a43a454a3e5bfd9b8d731",
-          "title": "零食封口机小型迷你塑封机包装家用塑料袋食品保鲜抽真空封口神器"
-        }
-      ],
-      "minPrice": 4.9,
-      "maxPrice": 4.9,
-      "diff": 0
-    },
-    {
-      "key": "零食封口夹食物防潮夹力强塑料袋夹袋子密封夹厨房神器零食夹大号",
-      "label": "零食封口夹食物防潮夹力强塑料袋夹袋子密封夹厨房神器零食夹大号",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 3.9,
-          "tao_id": "bXYWOP7gsgtoRk760qZCzjbUQt6-Rge63NguVoReGbvMcO",
-          "_id": "6b0a439954a3e5bfd9b8d42f",
-          "title": "零食封口夹食物防潮夹力强塑料袋夹袋子密封夹厨房神器零食夹大号"
-        }
-      ],
-      "minPrice": 3.9,
-      "maxPrice": 3.9,
-      "diff": 0
-    },
-    {
-      "key": "罗宾汉八防石墨烯蓄热中长款男女羽绒服时尚加厚2026冬季外套",
-      "label": "罗宾汉八防石墨烯蓄热中长款男女同款羽绒服时尚加厚2026冬季外套",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 399.9,
-          "tao_id": "9Onzg33cBtOD9M2ywRHZKJuQt6-6RebxvRs69Bm774auK",
-          "_id": "6b0a51a254a3e5bfd9b905df",
-          "title": "罗宾汉八防石墨烯蓄热中长款男女同款羽绒服时尚加厚2026冬季外套"
-        }
-      ],
-      "minPrice": 399.9,
-      "maxPrice": 399.9,
+      "minPrice": 1668,
+      "maxPrice": 1668,
       "diff": 0
     },
     {
@@ -1959,8 +2757,8 @@
         {
           "platform": "taobao",
           "price": 338,
-          "tao_id": "Z2vAnO7C6tPD3o30OqiJ38CVt6-Zr56pNrFRexMOzq4HR",
-          "_id": "6b0a519254a3e5bfd9b9034b",
+          "tao_id": "6Ka9DDqT8tGRJnm9A6hV3bSot3-Zr56pNrFRexMOzq4HR",
+          "_id": "6b0a97e16b97bbb1bb36817d",
           "title": "【明星同款】 【90%白鸭绒】罗宾汉新国标 情侣羽绒服"
         }
       ],
@@ -1980,8 +2778,8 @@
         {
           "platform": "taobao",
           "price": 338,
-          "tao_id": "Z2vAn0eu6tPD3o30OqiJz2CVt6-0vGpwkvh5MVmdrXwUxq",
-          "_id": "6b0a519254a3e5bfd9b90320",
+          "tao_id": "vD9VnOKcZt673ZnzjBT9bxC0te-0vGpwkvh5MVmdrXwUxq",
+          "_id": "6b0a97e16b97bbb1bb368151",
           "title": "【明星同款】 【90%白鸭绒】罗宾汉新国标 情侣羽绒服a"
         }
       ],
@@ -2001,8 +2799,8 @@
         {
           "platform": "taobao",
           "price": 338,
-          "tao_id": "j8mnxkWf0tJ7G5Gvw5FND4iJte-bXJm73XUvKBmy29wFg",
-          "_id": "6b0a518754a3e5bfd9b902e8",
+          "tao_id": "erYW9xyUDtdJxW4QXOi63WHzt0-bXJm73XUvKBmy29wFg",
+          "_id": "6b0a97e16b97bbb1bb368136",
           "title": "【明星同款】 【90%白鸭绒】罗宾汉新国标 情侣羽绒服b"
         }
       ],
@@ -2022,8 +2820,8 @@
         {
           "platform": "taobao",
           "price": 338,
-          "tao_id": "V2nkMPRI6tw5kek7zpfvKeFvtV-Q0w6kp0s9rM0VAY3UKn",
-          "_id": "6b0a519254a3e5bfd9b90313",
+          "tao_id": "qOoJaQ2h2t4OKmvBaycDJKuWt0-Q0w6kp0s9rM0VAY3UKn",
+          "_id": "6b0a97e16b97bbb1bb368147",
           "title": "【明星同款】 【90%白鸭绒】罗宾汉新国标 情侣羽绒服C"
         }
       ],
@@ -2043,8 +2841,8 @@
         {
           "platform": "taobao",
           "price": 338,
-          "tao_id": "3preOv9CAtYeNGNZj5tXegC9tJ-mPamBQPhjPY23dgMTYb",
-          "_id": "6b0a519254a3e5bfd9b9038d",
+          "tao_id": "VJdjax2u6tw5k3dnM9HveAIvtV-mPamBQPhjPY23dgMTYb",
+          "_id": "6b0a97e16b97bbb1bb3681c7",
           "title": "【明星同款】 【90%白鸭绒】罗宾汉新国标 情侣羽绒服FY"
         }
       ],
@@ -2064,8 +2862,8 @@
         {
           "platform": "taobao",
           "price": 338,
-          "tao_id": "k3VQRw4QIYtaYVozMJwcB0jUPtJ-eQ9mM0QIzvr7jBrbfD",
-          "_id": "6b092a546b024e6753c24972",
+          "tao_id": "7ew2kByH4t53G2KmKyi68ViMtV-eQ9mM0QIzvr7jBrbfD",
+          "_id": "6b0a97ec6b97bbb1bb36837f",
           "title": "【明星同款】 【90%白鸭绒】罗宾汉新国标 情侣羽绒服TX1"
         }
       ],
@@ -2095,8 +2893,8 @@
       "diff": 0
     },
     {
-      "key": "罗宾汉羽绒服",
-      "label": "【杜邦特氟龙八防面料 90%白鸭绒 杨超越同款】罗宾汉羽绒服",
+      "key": "骆驼女装短款冲锋衣小个子女户外三合一外套夹克防风防水登山服",
+      "label": "骆驼女装短款冲锋衣小个子女户外三合一外套夹克防风防水登山服",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2105,19 +2903,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 549.9,
-          "tao_id": "eJyW7YZHDtdJOpGzwYS63JIzt0-6RebxvRs6dN9VMDjUKd",
-          "_id": "6af3d5b166c4a7f707cf03fd",
-          "title": "【杜邦特氟龙八防面料 90%白鸭绒 杨超越同款】罗宾汉羽绒服"
+          "price": 314,
+          "tao_id": "q6ZX3jzu2t4OKKdgzaSDJ7fWt0-VrW6v9rFkAVqk8rehgy",
+          "_id": "6b0a93756b97bbb1bb36788a",
+          "title": "骆驼女装短款冲锋衣小个子女户外三合一外套夹克防风防水登山服"
         }
       ],
-      "minPrice": 549.9,
-      "maxPrice": 549.9,
+      "minPrice": 314,
+      "maxPrice": 314,
       "diff": 0
     },
     {
-      "key": "骆驼女装鹅绒服2026冬季抗寒保暖轻薄连帽短款排骨羽绒服外套女",
-      "label": "骆驼女装鹅绒服2026冬季抗寒保暖轻薄连帽短款排骨羽绒服外套女",
+      "key": "骆驼女装短款羽绒服冬季202690绒防风御寒保暖连帽面包服外套",
+      "label": "骆驼女装短款羽绒服冬季2026新款90绒防风御寒保暖连帽面包服外套",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2126,19 +2924,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 599,
-          "tao_id": "8rnbqXjSnt9N04Z3Z0tOy2Cbt8-Q0w6kp0s9bgJxvpmUbr",
-          "_id": "6b0925d36b024e6753c23f63",
-          "title": "骆驼女装鹅绒服2026冬季抗寒保暖轻薄连帽短款排骨羽绒服外套女"
+          "price": 439,
+          "tao_id": "xqMQddoCktqaVO0YJoFR4NIAt9-jG4oQqGidBaMNbXdtwy",
+          "_id": "6b0a93916b97bbb1bb367c75",
+          "title": "骆驼女装短款羽绒服冬季2026新款90绒防风御寒保暖连帽面包服外套"
         }
       ],
-      "minPrice": 599,
-      "maxPrice": 599,
+      "minPrice": 439,
+      "maxPrice": 439,
       "diff": 0
     },
     {
-      "key": "骆驼女装三防短款羽绒服2026冬季防风保暖加厚面包服羽绒外套",
-      "label": "骆驼女装三防短款羽绒服2026冬季新款防风保暖加厚面包服羽绒外套",
+      "key": "骆驼女装派克羽绒服中长款冬季蓄热保暖加厚毛领工装羽绒外套男",
+      "label": "骆驼女装派克羽绒服中长款冬季蓄热保暖加厚毛领工装羽绒外套男",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2147,19 +2945,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 564,
-          "tao_id": "k5D94yPhYtaYOPpVAwcBD3TPtJ-pBam27BC2DxmQWA5ij6",
-          "_id": "6b0a4d2354a3e5bfd9b8f844",
-          "title": "骆驼女装三防短款羽绒服2026冬季新款防风保暖加厚面包服羽绒外套"
+          "price": 684.05,
+          "tao_id": "8dAa0bDCnt9Npp3oM2COyRSbt8-nJamVPJHj7amvBNNSBN",
+          "_id": "6b0a93746b97bbb1bb3677ae",
+          "title": "骆驼女装派克羽绒服中长款冬季蓄热保暖加厚毛领工装羽绒外套男"
         }
       ],
-      "minPrice": 564,
-      "maxPrice": 564,
+      "minPrice": 684.05,
+      "maxPrice": 684.05,
       "diff": 0
     },
     {
-      "key": "骆驼女装三防羽绒服2026冬季户外保暖面包服杏色轻薄短款羽绒外套",
-      "label": "骆驼女装三防羽绒服2026冬季户外保暖面包服杏色轻薄短款羽绒外套",
+      "key": "骆驼女装小太阳羽绒服粉色冬季短款保暖加厚防风面包服羽绒外套",
+      "label": "骆驼女装小太阳羽绒服粉色冬季短款保暖加厚防风面包服羽绒外套",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2168,19 +2966,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 699,
-          "tao_id": "nrNnJ68TMt3jdRBdgYUA0qu0tP-ANPdJqNCDG7rJx49cY3",
-          "_id": "6b0925f66b024e6753c242f6",
-          "title": "骆驼女装三防羽绒服2026冬季户外保暖面包服杏色轻薄短款羽绒外套"
+          "price": 509,
+          "tao_id": "76RrOgQi4t53GGyqwrC680fMtV-k3mDd03h83oB7NXYI56",
+          "_id": "6b0a93636b97bbb1bb36772a",
+          "title": "骆驼女装小太阳羽绒服粉色冬季短款保暖加厚防风面包服羽绒外套"
         }
       ],
-      "minPrice": 699,
-      "maxPrice": 699,
+      "minPrice": 509,
+      "maxPrice": 509,
       "diff": 0
     },
     {
-      "key": "骆驼女装抓绒衣女立领防风加热保暖抗静电冲锋衣内胆摇粒绒外套男",
-      "label": "骆驼女装抓绒衣女立领防风加热保暖抗静电冲锋衣内胆摇粒绒外套男",
+      "key": "骆驼女装羽绒服马甲2026秋冬白色轻薄短款外穿保暖加厚背心外套女",
+      "label": "骆驼女装羽绒服马甲2026秋冬白色轻薄短款外穿保暖加厚背心外套女",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2189,14 +2987,56 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 99,
-          "tao_id": "5KYJMJytxtyw3dN3mnCQArUMtV-ANPdJqNCD4mwK5k3CY",
-          "_id": "6b0925f66b024e6753c24393",
-          "title": "骆驼女装抓绒衣女立领防风加热保暖抗静电冲锋衣内胆摇粒绒外套男"
+          "price": 294,
+          "tao_id": "dwne5azFZt3vjjKYRXi2yOIet3-aR065jRsd0BeApqehgo",
+          "_id": "6b0a93636b97bbb1bb367594",
+          "title": "骆驼女装羽绒服马甲2026秋冬白色轻薄短款外穿保暖加厚背心外套女"
         }
       ],
-      "minPrice": 99,
-      "maxPrice": 99,
+      "minPrice": 294,
+      "maxPrice": 294,
+      "diff": 0
+    },
+    {
+      "key": "骆驼雨神女装冲锋衣三合一秋冬旅行夹克防风防水休闲外套",
+      "label": "骆驼雨神女装冲锋衣三合一秋冬新款旅行夹克防风防水休闲外套",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 414,
+          "tao_id": "AMzOGYBizt4XKKGkrPu87OIvtn-9zAr5VzCORK7D9mdir",
+          "_id": "6b0a93636b97bbb1bb36758f",
+          "title": "骆驼雨神女装冲锋衣三合一秋冬新款旅行夹克防风防水休闲外套"
+        }
+      ],
+      "minPrice": 414,
+      "maxPrice": 414,
+      "diff": 0
+    },
+    {
+      "key": "马来西亚beryls原装进口tiramisu扁桃坚仁黑巧克力零食",
+      "label": "马来西亚同款beryls原装进口Tiramisu扁桃坚仁黑巧克力300g零食",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 79.9,
+          "tao_id": "zyDaWOpSetaVQYkND0uzkAudt4-GKQ6O5KfqYVrVgX3Uo",
+          "_id": "6b0b9a4896ed83d0ebebad66",
+          "title": "马来西亚同款beryls原装进口Tiramisu扁桃坚仁黑巧克力300g零食"
+        }
+      ],
+      "minPrice": 79.9,
+      "maxPrice": 79.9,
       "diff": 0
     },
     {
@@ -2242,69 +3082,6 @@
       "diff": 0
     },
     {
-      "key": "麦吉丽贵妇美颜膏保湿抗皱紧致淡纹提亮素颜霜面霜",
-      "label": "麦吉丽贵妇美颜膏保湿抗皱紧致淡纹提亮素颜霜面霜旗舰店官方正品",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 90.28,
-          "tao_id": "7OGKymvs4t53GB24Vvi6NwTMtV-xnam6Zns5wPdoO6pHJX",
-          "_id": "6b0a605154a3e5bfd9b93bee",
-          "title": "麦吉丽贵妇美颜膏保湿抗皱紧致淡纹提亮素颜霜面霜旗舰店官方正品"
-        }
-      ],
-      "minPrice": 90.28,
-      "maxPrice": 90.28,
-      "diff": 0
-    },
-    {
-      "key": "麦瑞克小白犀ultra护膝跑步机小型折叠减肥静音大坡度爬坡机家用",
-      "label": "麦瑞克小白犀Ultra护膝跑步机小型折叠减肥静音大坡度爬坡机家用",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 2279,
-          "tao_id": "ZnRpVRGs6tPD3ZWVnVtJXMhVt6-eQ9mM0QIG0VAZq6ZU9O",
-          "_id": "6b0a64cb54a3e5bfd9b9452f",
-          "title": "麦瑞克小白犀Ultra护膝跑步机小型折叠减肥静音大坡度爬坡机家用"
-        }
-      ],
-      "minPrice": 2279,
-      "maxPrice": 2279,
-      "diff": 0
-    },
-    {
-      "key": "曼龙幻想家儿童帐篷室内印第安家用宝宝公主房子男女孩玩具游戏屋",
-      "label": "曼龙幻想家儿童帐篷室内印第安家用宝宝公主房子男女孩玩具游戏屋",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 314,
-          "tao_id": "mZJmVAOtktJ7QR7AzwCrDofot3-aR065jRsj9k677Z0tgM",
-          "_id": "6b0a364554a3e5bfd9b8a96a",
-          "title": "曼龙幻想家儿童帐篷室内印第安家用宝宝公主房子男女孩玩具游戏屋"
-        }
-      ],
-      "minPrice": 314,
-      "maxPrice": 314,
-      "diff": 0
-    },
-    {
       "key": "猫粮勺子宠物粮食勺喂猫狗猫咪喂食勺带封口夹小量勺猫咪用品密封",
       "label": "猫粮勺子宠物粮食勺喂猫狗猫咪喂食勺带封口夹小量勺猫咪用品密封",
       "platformCount": 1,
@@ -2326,8 +3103,8 @@
       "diff": 0
     },
     {
-      "key": "猫爪硅胶零食小夹子不脏手神器多功能食品夹薯片食物夹柠檬夹冰夹",
-      "label": "猫爪硅胶零食小夹子不脏手神器多功能食品夹薯片食物夹柠檬夹冰夹",
+      "key": "美的电饭煲蒸笼升电饭锅蒸笼蒸架蒸格圆灶釜蒸屉隔层",
+      "label": "美的电饭煲蒸笼3L/4L/5L/升电饭锅蒸笼/蒸架/蒸格/圆灶釜蒸屉隔层",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2336,19 +3113,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 6.71,
-          "tao_id": "bYV7k8pugtoRk76Gg3Tzj9uQt6-BAM9QKAsZvpYmK7nsDx",
-          "_id": "6b0a438954a3e5bfd9b8d36a",
-          "title": "猫爪硅胶零食小夹子不脏手神器多功能食品夹薯片食物夹柠檬夹冰夹"
+          "price": 6.46,
+          "tao_id": "QWYyXDAUQtB0ZZ45MghW39IatQ-Zr56pNrFAb2gjPeWUM",
+          "_id": "6b07f4e1660193607577c524",
+          "title": "美的电饭煲蒸笼3L/4L/5L/升电饭锅蒸笼/蒸架/蒸格/圆灶釜蒸屉隔层"
         }
       ],
-      "minPrice": 6.71,
-      "maxPrice": 6.71,
+      "minPrice": 6.46,
+      "maxPrice": 6.46,
       "diff": 0
     },
     {
-      "key": "美高熊魔法游戏围栏婴儿防护栏客厅地上儿童室内宝宝爬爬行垫乐园",
-      "label": "美高熊魔法游戏围栏婴儿防护栏客厅地上儿童室内宝宝爬爬行垫乐园",
+      "key": "美力城26秋冬鹅绒羽绒服男女款外套131135",
+      "label": "【屿你艺起同款】美力城26秋冬新款鹅绒羽绒服男女款外套131/135",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2357,35 +3134,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 365,
-          "tao_id": "9N70ArHBtOD9NDmVOhZKzhQt6-OqmzjwqU0xxZb7ogiX",
-          "_id": "6b0a361b54a3e5bfd9b8a5a3",
-          "title": "美高熊魔法游戏围栏婴儿防护栏客厅地上儿童室内宝宝爬爬行垫乐园"
+          "price": 624,
+          "tao_id": "mP7VNx4RSktJ7QMdbqmcrVjSot3-MP2RaWPhAWy7arMJHRW",
+          "_id": "6b0a93896b97bbb1bb367af5",
+          "title": "【屿你艺起同款】美力城26秋冬新款鹅绒羽绒服男女款外套131/135"
         }
       ],
-      "minPrice": 365,
-      "maxPrice": 365,
-      "diff": 0
-    },
-    {
-      "key": "美力城暖天鹅冬季鹅绒羽绒服中长款外套女110",
-      "label": "【孟子义同款】美力城暖天鹅冬季新款鹅绒羽绒服中长款外套女110",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 1111,
-          "tao_id": "zYopwpQcetaVQ4K2vkHzknidt4-Rge63NguVoyQy2xwh6p",
-          "_id": "6b0a4d3354a3e5bfd9b8faa6",
-          "title": "【孟子义同款】美力城暖天鹅冬季新款鹅绒羽绒服中长款外套女110"
-        }
-      ],
-      "minPrice": 1111,
-      "maxPrice": 1111,
+      "minPrice": 624,
+      "maxPrice": 624,
       "diff": 0
     },
     {
@@ -2407,27 +3163,6 @@
       ],
       "minPrice": 2.88,
       "maxPrice": 2.88,
-      "diff": 0
-    },
-    {
-      "key": "妙可蓝多汪汪队高钙常温宝宝儿童零食奶酪棒原味水果味",
-      "label": "妙可蓝多汪汪队高钙常温宝宝儿童零食奶酪棒252g原味+水果味252g",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 53.2,
-          "tao_id": "pPv88zwfxt6pZaeXbmc5Mwcptm-NO46KBOfnrgvRzmAhpW",
-          "_id": "6b0a48c554a3e5bfd9b8ed69",
-          "title": "妙可蓝多汪汪队高钙常温宝宝儿童零食奶酪棒252g原味+水果味252g"
-        }
-      ],
-      "minPrice": 53.2,
-      "maxPrice": 53.2,
       "diff": 0
     },
     {
@@ -2473,8 +3208,8 @@
       "diff": 0
     },
     {
-      "key": "内蒙古无添加剂纯牛奶贝含生牛乳高蛋白儿童孕妇干吃奶片零食",
-      "label": "内蒙古无添加剂纯牛奶贝180g含生牛乳高蛋白儿童孕妇干吃奶片零食",
+      "key": "年货零食猴头菇饼干早餐整箱点心休闲好吃健康粗粮",
+      "label": "年货零食猴头菇饼干早餐2500g/5斤500g整箱点心休闲好吃健康粗粮",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2483,14 +3218,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 19.25,
-          "tao_id": "80QRJDGCnt9NpGB0mvHOynibt8-4VGxArVH8Pa8GbZohpz",
-          "_id": "6b0a48c454a3e5bfd9b8ece4",
-          "title": "内蒙古无添加剂纯牛奶贝180g含生牛乳高蛋白儿童孕妇干吃奶片零食"
+          "price": 5,
+          "tao_id": "D638BQDHDt5Qr3WVn8FR56fjtn-GKQ6O5Kfq09QkRRKunP",
+          "_id": "6b0b9a4896ed83d0ebebad50",
+          "title": "年货零食猴头菇饼干早餐2500g/5斤500g整箱点心休闲好吃健康粗粮"
         }
       ],
-      "minPrice": 19.25,
-      "maxPrice": 19.25,
+      "minPrice": 5,
+      "maxPrice": 5,
       "diff": 0
     },
     {
@@ -2515,8 +3250,8 @@
       "diff": 0
     },
     {
-      "key": "品胜磁吸手机散热器背夹游戏直播专用半导体制冷适用苹果安卓ipad电竞iphone18静音17超薄降温神器",
-      "label": "【AI控温】品胜磁吸手机散热器背夹游戏直播专用半导体制冷适用苹果安卓ipad电竞iPhone18静音17超薄降温神器",
+      "key": "跑步防磨黛魅儿白凡士林倍护膏马拉松裤裆腋下大腿防摩胖子人运动",
+      "label": "跑步防磨黛魅儿白凡士林倍护膏马拉松裤裆腋下大腿防摩胖子人运动",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2525,14 +3260,56 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 69,
-          "tao_id": "OqB2vn4gizt6nGaZjeptVoJsMtJ-MP2RaWPhABMmYveMTR9",
-          "_id": "6b0a693354a3e5bfd9b9559e",
-          "title": "【AI控温】品胜磁吸手机散热器背夹游戏直播专用半导体制冷适用苹果安卓ipad电竞iPhone18静音17超薄降温神器"
+          "price": 5.98,
+          "tao_id": "XqNwzBdXSGtXae74QOYU02VuBtg-bXJm73XUveyOwewQFWO",
+          "_id": "6b0b8c3d96ed83d0ebeb838d",
+          "title": "跑步防磨黛魅儿白凡士林倍护膏马拉松裤裆腋下大腿防摩胖子人运动"
         }
       ],
-      "minPrice": 69,
-      "maxPrice": 69,
+      "minPrice": 5.98,
+      "maxPrice": 5.98,
+      "diff": 0
+    },
+    {
+      "key": "皮安诺游戏围栏配件三通管件等替换",
+      "label": "【围栏配件】皮安诺游戏围栏配件 三通管件等替换",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 14.9,
+          "tao_id": "v6z9W3GrUZt673vXkM3H98zf0te-Xq83weqU0Krn70OvTwx",
+          "_id": "6b0ba3e096ed83d0ebebc9bf",
+          "title": "【围栏配件】皮安诺游戏围栏配件 三通管件等替换"
+        }
+      ],
+      "minPrice": 14.9,
+      "maxPrice": 14.9,
+      "diff": 0
+    },
+    {
+      "key": "拼豆瓶收纳瓶分装透明盒子塑料拼豆工具手工diy材料空展示瓶",
+      "label": "拼豆瓶收纳瓶分装透明盒子30ml塑料拼豆工具手工diy材料空展示瓶",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 3.85,
+          "tao_id": "RxYqWQkHZtjJ3PRGGztkDAfMt6-6RebxvRs6aYxd54yTq",
+          "_id": "6b0b9eb896ed83d0ebebb4d7",
+          "title": "拼豆瓶收纳瓶分装透明盒子30ml塑料拼豆工具手工diy材料空展示瓶"
+        }
+      ],
+      "minPrice": 3.85,
+      "maxPrice": 3.85,
       "diff": 0
     },
     {
@@ -2547,8 +3324,8 @@
         {
           "platform": "taobao",
           "price": 19.9,
-          "tao_id": "6YkpRP4T8tGRJZGZ8eIVy7Hot3-J5B6mP5hQ6KgZX3bHVq",
-          "_id": "6b0a695a54a3e5bfd9b9589f",
+          "tao_id": "VbAxK4JF6tw5kmZMyYtvKmHvtV-J5B6mP5hQ6KgZX3bHVq",
+          "_id": "6b0b90b196ed83d0ebeb9240",
           "title": "品胜耳机转换头Typec转接头lightning转3.5mm圆孔接口转换器有线耳机音频线适用苹果18/17华为手机iPhone1413"
         }
       ],
@@ -2599,48 +3376,6 @@
       "diff": 0
     },
     {
-      "key": "珀莱雅面霜水动力盈润霜保湿补水滋润秋冬皮肤干燥",
-      "label": "珀莱雅面霜水动力盈润霜保湿补水滋润秋冬皮肤干燥官方旗舰店正品",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 49,
-          "tao_id": "jaRVboh0tJ7AkNw68tNDViJte-9zAr5VzC7Zg4gQOGurQ",
-          "_id": "6b0939166b024e6753c27d21",
-          "title": "珀莱雅面霜水动力盈润霜保湿补水滋润秋冬皮肤干燥官方旗舰店正品"
-        }
-      ],
-      "minPrice": 49,
-      "maxPrice": 49,
-      "diff": 0
-    },
-    {
-      "key": "朴驼内蒙骆驼乳新国标75%含量调制驼乳粉富硒高钙配方a01",
-      "label": "朴驼内蒙骆驼乳新国标75%含量调制驼乳粉富硒高钙配方礼盒A01",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 799,
-          "tao_id": "rko23pBcOtVe36wRv8tKYOcqtZ-jG4oQqGid6pJ4rjDHzJ",
-          "_id": "6b0a48a154a3e5bfd9b8e7d4",
-          "title": "朴驼内蒙骆驼乳新国标75%含量调制驼乳粉富硒高钙配方礼盒A01"
-        }
-      ],
-      "minPrice": 799,
-      "maxPrice": 799,
-      "diff": 0
-    },
-    {
       "key": "企鹅女装雪泡芙羽绒服2026冬季加厚户外保暖面包服情侣羽绒女外套",
       "label": "企鹅女装雪泡芙羽绒服2026冬季加厚户外保暖面包服情侣羽绒女外套",
       "platformCount": 1,
@@ -2651,14 +3386,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 499,
-          "tao_id": "38bvbj3sAtYeDKRjgjFXNBT9tJ-OqmzjwqU0xvm8zn3cX",
-          "_id": "6b0925ec6b024e6753c2409d",
+          "price": 439,
+          "tao_id": "MA0NqBnSKtXe556gB4SdAeTQtA-OqmzjwqU0xvm8zn3cX",
+          "_id": "6b0a93756b97bbb1bb36786b",
           "title": "企鹅女装雪泡芙羽绒服2026冬季加厚户外保暖面包服情侣羽绒女外套"
         }
       ],
-      "minPrice": 499,
-      "maxPrice": 499,
+      "minPrice": 439,
+      "maxPrice": 439,
       "diff": 0
     },
     {
@@ -2683,8 +3418,8 @@
       "diff": 0
     },
     {
-      "key": "乔舟运男鞋运动单鞋男2026秋冬季皮面防水软底男士黑色跑步鞋",
-      "label": "乔舟运男鞋运动单鞋男2026秋冬季新款皮面防水软底男士黑色跑步鞋",
+      "key": "签入扣签游戏棒动手类叠叠乐重力平衡多成人亲子益智儿童桌面玩具",
+      "label": "签入扣签游戏棒动手类叠叠乐重力平衡多成人亲子益智儿童桌面玩具",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2693,14 +3428,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 79,
-          "tao_id": "AYwjnAgCzt4XK2MGqjs87oFvtn-GKQ6O5Kfbm9akV72hnO",
-          "_id": "6b0a5b4154a3e5bfd9b92dd1",
-          "title": "乔舟运男鞋运动单鞋男2026秋冬季新款皮面防水软底男士黑色跑步鞋"
+          "price": 16.5,
+          "tao_id": "mP2bM3JmsktJ7QAandRUrVxIot3-k3mDd03hg345xz6zi3",
+          "_id": "6b0ba3e096ed83d0ebebca2c",
+          "title": "签入扣签游戏棒动手类叠叠乐重力平衡多成人亲子益智儿童桌面玩具"
         }
       ],
-      "minPrice": 79,
-      "maxPrice": 79,
+      "minPrice": 16.5,
+      "maxPrice": 16.5,
       "diff": 0
     },
     {
@@ -2725,8 +3460,8 @@
       "diff": 0
     },
     {
-      "key": "青蛙王子面霜保湿霜补水滋润宝宝霜四季婴儿润肤乳擦脸霜",
-      "label": "青蛙王子面霜保湿霜补水滋润宝宝霜四季婴儿润肤乳擦脸霜官方正品",
+      "key": "全新i7独显金属酷睿超薄折叠平板手提笔记本电脑轻薄便携办公游戏",
+      "label": "全新i7独显金属酷睿超薄折叠平板手提笔记本电脑轻薄便携办公游戏",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2735,19 +3470,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 14.67,
-          "tao_id": "XqNMk7QQhGtXaeojVPNu02GsBtg-KqV6okqUngYrwWZOf5",
-          "_id": "6b0a604b54a3e5bfd9b93a83",
-          "title": "青蛙王子面霜保湿霜补水滋润宝宝霜四季婴儿润肤乳擦脸霜官方正品"
+          "price": 1182.32,
+          "tao_id": "5nN6vGvmhxtywGA6eKyIQAoIMtV-Zr56pNrFGboY0Ak7FO",
+          "_id": "6b0b8ef696ed83d0ebeb86bc",
+          "title": "全新i7独显金属酷睿超薄折叠平板手提笔记本电脑轻薄便携办公游戏"
         }
       ],
-      "minPrice": 14.67,
-      "maxPrice": 14.67,
+      "minPrice": 1182.32,
+      "maxPrice": 1182.32,
       "diff": 0
     },
     {
-      "key": "全10册儿童逆商培养绘本36岁245幼儿园小班中大班老师宝宝睡前故事书幼儿启蒙早教亲子阅读读物",
-      "label": "全10册儿童逆商培养绘本3-6岁2—4-5幼儿园小班中大班老师推荐宝宝睡前故事书幼儿启蒙早教亲子阅读读物",
+      "key": "仁和三七鸡内金保健油宝宝推拿按摩油脾胃调理按摩精油健脾精油",
+      "label": "仁和三七鸡内金保健油宝宝推拿按摩油脾胃调理按摩精油健脾精油",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2756,35 +3491,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 17.5,
-          "tao_id": "n3Q8AvycMt3jWxdQNQHAw4f0tP-9zAr5VzCOgQkzvMBSXQ",
-          "_id": "6b0a6e8454a3e5bfd9b96a7c",
-          "title": "全10册儿童逆商培养绘本3-6岁2—4-5幼儿园小班中大班老师推荐宝宝睡前故事书幼儿启蒙早教亲子阅读读物"
+          "price": 27.55,
+          "tao_id": "yrmb8dZfRt2KOMkMagcr3nFvtA-djdYPBjh0p92X9XGuP",
+          "_id": "6b0a80fe54a3e5bfd9b9cb0a",
+          "title": "仁和三七鸡内金保健油宝宝推拿按摩油脾胃调理按摩精油健脾精油"
         }
       ],
-      "minPrice": 17.5,
-      "maxPrice": 17.5,
-      "diff": 0
-    },
-    {
-      "key": "仁和钙维生素d咀嚼片橙子味儿童青少年成人补钙补充维生素d",
-      "label": "仁和钙维生素D咀嚼片橙子味儿童青少年成人补钙补充维生素D 60片*3瓶 【家庭装】",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "jd"
-      ],
-      "offers": [
-        {
-          "platform": "jd",
-          "price": 29.9,
-          "tao_id": "",
-          "_id": "6ae2f5e415f26d3db899a6b2",
-          "title": "仁和钙维生素D咀嚼片橙子味儿童青少年成人补钙补充维生素D 60片*3瓶 【家庭装】"
-        }
-      ],
-      "minPrice": 29.9,
-      "maxPrice": 29.9,
+      "minPrice": 27.55,
+      "maxPrice": 27.55,
       "diff": 0
     },
     {
@@ -2830,8 +3544,8 @@
       "diff": 0
     },
     {
-      "key": "如喜折叠麻将机全自动家用餐桌可电动麻将桌",
-      "label": "如喜【专利超柔声6.0】折叠麻将机全自动家用餐桌可电动麻将桌",
+      "key": "瑞士莲软心精选巧克力进口休闲零食糖果婚庆多种口味",
+      "label": "瑞士莲软心精选巧克力进口休闲零食糖果婚庆多种口味",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2840,19 +3554,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 1669,
-          "tao_id": "5nBMrMBqixtyw3gxXpjTQN7HMtV-nJamVPJHQgjaRNrOIBD",
-          "_id": "6b093d966b024e6753c2887d",
-          "title": "如喜【专利超柔声6.0】折叠麻将机全自动家用餐桌可电动麻将桌"
+          "price": 145.35,
+          "tao_id": "NWa68bZf5tG60NP5GzTYPbfRtB-eQ9mM0QIzxpg9DOGfzo",
+          "_id": "6b0b9a4896ed83d0ebebade1",
+          "title": "瑞士莲软心精选巧克力进口休闲零食糖果婚庆多种口味"
         }
       ],
-      "minPrice": 1669,
-      "maxPrice": 1669,
+      "minPrice": 145.35,
+      "maxPrice": 145.35,
       "diff": 0
     },
     {
-      "key": "如运通达小型传送带输送带传送带注塑机流水线传送带接驳台转弯机",
-      "label": "如运通达小型传送带输送带传送带注塑机流水线传送带接驳台转弯机",
+      "key": "三禾北京稻香村枣花酥枣泥枣糕早餐点心特产传统糕点零食散装",
+      "label": "三禾北京稻香村枣花酥枣泥枣糕早餐点心特产传统糕点零食散装",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2861,19 +3575,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 602,
-          "tao_id": "MOqQmobsKtXeNpzRXYSdnRiQtA-Wqx6XwqUQbepJ5jafP",
-          "_id": "6b0940646b024e6753c28fe4",
-          "title": "如运通达小型传送带输送带传送带注塑机流水线传送带接驳台转弯机"
+          "price": 28.9,
+          "tao_id": "bX3R3pmzsgtoRkzV3M8szjKIQt6-NO46KBOf2ZJrYVxZC2",
+          "_id": "6b0b9a4896ed83d0ebebae43",
+          "title": "三禾北京稻香村枣花酥枣泥枣糕早餐点心特产传统糕点零食散装"
         }
       ],
-      "minPrice": 602,
-      "maxPrice": 602,
+      "minPrice": 28.9,
+      "maxPrice": 28.9,
       "diff": 0
     },
     {
-      "key": "乳中情干噎酸奶球经典酸奶味内蒙古奶疙瘩儿童零食配料干净",
-      "label": "乳中情干噎酸奶球经典酸奶味258g内蒙古奶疙瘩儿童零食配料干净",
+      "key": "三只松鼠新疆灰枣大果免洗红枣零食大枣干货枣子奶枣袋装",
+      "label": "三只松鼠新疆灰枣大果500g免洗红枣零食大枣干货枣子奶枣袋装",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2882,35 +3596,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 18.91,
-          "tao_id": "9dOxY29tBtOD9axjenhZN0CQt6-D3qV9R3h6R6xznXjT6y",
-          "_id": "6b0a48c054a3e5bfd9b8eb76",
-          "title": "乳中情干噎酸奶球经典酸奶味258g内蒙古奶疙瘩儿童零食配料干净"
+          "price": 9.9,
+          "tao_id": "zDn7nwV7TetaVQYkN4ASzkxhdt4-NO46KBOfnOQwdOjgCp7",
+          "_id": "6b0b9a4896ed83d0ebebae0a",
+          "title": "三只松鼠新疆灰枣大果500g免洗红枣零食大枣干货枣子奶枣袋装"
         }
       ],
-      "minPrice": 18.91,
-      "maxPrice": 18.91,
-      "diff": 0
-    },
-    {
-      "key": "赛鲸k7床上小桌子可折叠升降阅读书桌飘窗写字学生宿舍电脑桌懒人家用笔记本支架办公桌儿童小桌板床上学习桌",
-      "label": "赛鲸K7床上小桌子可折叠升降阅读书桌飘窗写字学生宿舍电脑桌懒人家用笔记本支架办公桌儿童小桌板床上学习桌",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 179.9,
-          "tao_id": "wXDJKvnSgtDX0rxwymu3Pjubtd-ANPdJqNCG6o5d8nwuYM",
-          "_id": "6b03d74c70863d92e499ed38",
-          "title": "赛鲸K7床上小桌子可折叠升降阅读书桌飘窗写字学生宿舍电脑桌懒人家用笔记本支架办公桌儿童小桌板床上学习桌"
-        }
-      ],
-      "minPrice": 179.9,
-      "maxPrice": 179.9,
+      "minPrice": 9.9,
+      "maxPrice": 9.9,
       "diff": 0
     },
     {
@@ -2932,6 +3625,27 @@
       ],
       "minPrice": 149.9,
       "maxPrice": 149.9,
+      "diff": 0
+    },
+    {
+      "key": "山西特产零食纯碱烤馍小花卷干馍馍食品早餐经典抗饿原味饼干",
+      "label": "山西特产零食纯碱烤馍小花卷500g干馍馍食品早餐经典抗饿原味饼干",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 9.5,
+          "tao_id": "MnP4KAjCKtXe5kAxKOCdnxsQtA-zDke3nDhBkrX9AGQTD",
+          "_id": "6b0b9a4896ed83d0ebebad52",
+          "title": "山西特产零食纯碱烤馍小花卷500g干馍馍食品早餐经典抗饿原味饼干"
+        }
+      ],
+      "minPrice": 9.5,
+      "maxPrice": 9.5,
       "diff": 0
     },
     {
@@ -2977,8 +3691,8 @@
       "diff": 0
     },
     {
-      "key": "收纳箱车用后备箱可折叠汽车整理箱大容量车载储物盒卡通车内装饰",
-      "label": "收纳箱车用后备箱可折叠汽车整理箱大容量车载储物盒卡通车内装饰",
+      "key": "山楂片干零食蓝莓桑葚正宗无添加糖精儿童健康营养食品",
+      "label": "山楂片干零食蓝莓桑葚正宗旗舰店无添加糖精儿童健康营养食品官方",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2987,40 +3701,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 73,
-          "tao_id": "40o6ORtgtNRjMkjrNCnB4sNtg-zDke3nDhoNZb27KPUJp",
-          "_id": "6b055200281f75dcc3d63326",
-          "title": "收纳箱车用后备箱可折叠汽车整理箱大容量车载储物盒卡通车内装饰"
+          "price": 20.2,
+          "tao_id": "Ooqa6XnIzt6nGyRxZ5sVoJsMtJ-rXaYmPXUMDj3YkK0cJ",
+          "_id": "6b0b9a4896ed83d0ebebad7e",
+          "title": "山楂片干零食蓝莓桑葚正宗旗舰店无添加糖精儿童健康营养食品官方"
         }
       ],
-      "minPrice": 73,
-      "maxPrice": 73,
+      "minPrice": 20.2,
+      "maxPrice": 20.2,
       "diff": 0
     },
     {
-      "key": "收纳小包配手腕绳零钱包蓝牙耳机包钥匙包卡包驾驶证拉链包",
-      "label": "收纳小包配手腕绳零钱包蓝牙耳机包钥匙包新款卡包驾驶证拉链包",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 8.01,
-          "tao_id": "woezxpXKUgtDXMOppert3Pohbtd-v6nmKo6I8qXeYBx8iz",
-          "_id": "6af4205c504b91a0cf4e205f",
-          "title": "收纳小包配手腕绳零钱包蓝牙耳机包钥匙包新款卡包驾驶证拉链包"
-        }
-      ],
-      "minPrice": 8.01,
-      "maxPrice": 8.01,
-      "diff": 0
-    },
-    {
-      "key": "收纳智慧眼笔槽适用步步高家教机a8保护套a2a6x7x6x5a7x2x2ps5s5c防护皮套学生平板防摔外套全包壳",
-      "label": "收纳智慧眼笔槽适用步步高家教机A8保护套A2 A6 X7 X6 X5 A7 X2/X2P S5/S5C防护皮套学生平板防摔外套全包壳",
+      "key": "上鲜魔法罐子蛋糕慕斯盒子蛋糕芋泥巧克力麻薯动物奶油甜品零食",
+      "label": "上鲜魔法罐子蛋糕慕斯盒子蛋糕芋泥巧克力麻薯动物奶油甜品零食",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -3030,9 +3723,9 @@
         {
           "platform": "taobao",
           "price": 39.9,
-          "tao_id": "POgNb8ZVS3t6akw7keDSxXjcPt6-zDke3nDhobMJP7zquz9",
-          "_id": "6af525815b1c5293a0a21641",
-          "title": "收纳智慧眼笔槽适用步步高家教机A8保护套A2 A6 X7 X6 X5 A7 X2/X2P S5/S5C防护皮套学生平板防摔外套全包壳"
+          "tao_id": "rzRYGYeUOtVe3wQbVxHKYzhqtZ-wo3mjnoHQqWWB7n3Ud6",
+          "_id": "6b0b9a4896ed83d0ebebadb6",
+          "title": "上鲜魔法罐子蛋糕慕斯盒子蛋糕芋泥巧克力麻薯动物奶油甜品零食"
         }
       ],
       "minPrice": 39.9,
@@ -3040,8 +3733,8 @@
       "diff": 0
     },
     {
-      "key": "手机补光灯迷你便携式拍照神器豆腐灯夹室内主播专用柔光相机摄影",
-      "label": "手机补光灯迷你便携式拍照神器豆腐灯夹室内主播专用柔光相机摄影",
+      "key": "蛇棋游戏飞行棋多功能棋蛇梯棋儿童小学生游戏棋跳棋亲子益智玩具",
+      "label": "蛇棋游戏飞行棋多功能棋蛇梯棋儿童小学生游戏棋跳棋亲子益智玩具",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -3050,14 +3743,161 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 18.9,
-          "tao_id": "3rWBvk2SAtYeDG3daViXNxU9tJ-zDke3nDhoZQ2K2wZfJ9",
-          "_id": "6b07d4632aa728c509d7a7b2",
-          "title": "手机补光灯迷你便携式拍照神器豆腐灯夹室内主播专用柔光相机摄影"
+          "price": 8.62,
+          "tao_id": "NXdkN68f5tG6034Bb3cYjkFRtB-YJb6epJHBRWKbwvvCa",
+          "_id": "6b0b8c3396ed83d0ebeb81ae",
+          "title": "蛇棋游戏飞行棋多功能棋蛇梯棋儿童小学生游戏棋跳棋亲子益智玩具"
         }
       ],
-      "minPrice": 18.9,
-      "maxPrice": 18.9,
+      "minPrice": 8.62,
+      "maxPrice": 8.62,
+      "diff": 0
+    },
+    {
+      "key": "十月结晶小萌鸡婴儿绵柔巾宝宝擦屁屁干湿两用非棉柔巾加厚洗脸巾",
+      "label": "十月结晶小萌鸡婴儿绵柔巾宝宝擦屁屁干湿两用非棉柔巾加厚洗脸巾",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 21,
+          "tao_id": "XdbONy8SGtXaeGkA2Bu02BUBtg-xnam6ZnsOBAOgRp7CJY",
+          "_id": "6b0ba85096ed83d0ebebd5a8",
+          "title": "十月结晶小萌鸡婴儿绵柔巾宝宝擦屁屁干湿两用非棉柔巾加厚洗脸巾"
+        }
+      ],
+      "minPrice": 21,
+      "maxPrice": 21,
+      "diff": 0
+    },
+    {
+      "key": "十月结晶云柔巾婴儿抽纸宝宝手口专用婴儿乳霜纸新生儿柔润纸面巾",
+      "label": "十月结晶云柔巾婴儿抽纸宝宝手口专用婴儿乳霜纸新生儿柔润纸面巾",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 26.9,
+          "tao_id": "MbjrwN5sKtXe5mkpjZudAqfQtA-gPVmqnPh2jDzzoyvIG2",
+          "_id": "6b0ba85096ed83d0ebebd5b1",
+          "title": "十月结晶云柔巾婴儿抽纸宝宝手口专用婴儿乳霜纸新生儿柔润纸面巾"
+        }
+      ],
+      "minPrice": 26.9,
+      "maxPrice": 26.9,
+      "diff": 0
+    },
+    {
+      "key": "时尚羽绒服潮冬季外套年前大促004",
+      "label": "时尚羽绒服潮冬季新款外套年前大促-004",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 99,
+          "tao_id": "XnRy4aecGtXaee4JmKS02bCBtg-pBam27BC27jD8zQKijA",
+          "_id": "6b0a93756b97bbb1bb3678b4",
+          "title": "时尚羽绒服潮冬季新款外套年前大促-004"
+        }
+      ],
+      "minPrice": 99,
+      "maxPrice": 99,
+      "diff": 0
+    },
+    {
+      "key": "室内高尔夫推杆练习器家庭模拟器游戏道具家用玩具儿童球杆果岭毯",
+      "label": "室内高尔夫推杆练习器家庭模拟器游戏道具家用玩具儿童球杆果岭毯",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 115,
+          "tao_id": "0J9VAPkt7t8bYWepwNC6rPS2t6-26GApP6IMAzK7o9Ij",
+          "_id": "6b0b8c3d96ed83d0ebeb82d5",
+          "title": "室内高尔夫推杆练习器家庭模拟器游戏道具家用玩具儿童球杆果岭毯"
+        }
+      ],
+      "minPrice": 115,
+      "maxPrice": 115,
+      "diff": 0
+    },
+    {
+      "key": "手表收纳盒家用手表盒单只便携出差旅行皮质腕表机械表收纳包装盒",
+      "label": "手表收纳盒家用手表盒单只便携出差旅行皮质腕表机械表收纳包装盒",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 57.2,
+          "tao_id": "or4pMXwhrtK9xNdVVAu569cntN-KqV6okqUjyrnbJVpc6",
+          "_id": "6b0b9eb896ed83d0ebebb4d9",
+          "title": "手表收纳盒家用手表盒单只便携出差旅行皮质腕表机械表收纳包装盒"
+        }
+      ],
+      "minPrice": 57.2,
+      "maxPrice": 57.2,
+      "diff": 0
+    },
+    {
+      "key": "手工串珠收纳盒透明分格小珠子散珠米珠配件配饰水晶文玩diy材料",
+      "label": "手工串珠收纳盒透明分格小珠子散珠米珠配件配饰水晶文玩diy材料",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 5.1,
+          "tao_id": "pmNG42ZHxt6pZb7BxZC5X2iptm-wo3mjnoHQq546487fy",
+          "_id": "6b0b9eb896ed83d0ebebb54e",
+          "title": "手工串珠收纳盒透明分格小珠子散珠米珠配件配饰水晶文玩diy材料"
+        }
+      ],
+      "minPrice": 5.1,
+      "maxPrice": 5.1,
+      "diff": 0
+    },
+    {
+      "key": "手机电视同屏线typec转hdmi笔记本加长高清线4k投屏适用苹果1516",
+      "label": "手机电视同屏线typec转hdmi笔记本加长高清线4K投屏适用苹果15/16",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 24.8,
+          "tao_id": "M6KjBw6FKtXe5kymVYfdnBuQtA-YJb6epJHB5kAbDQ7sR3",
+          "_id": "6b0b90b196ed83d0ebeb921e",
+          "title": "手机电视同屏线typec转hdmi笔记本加长高清线4K投屏适用苹果15/16"
+        }
+      ],
+      "minPrice": 24.8,
+      "maxPrice": 24.8,
       "diff": 0
     },
     {
@@ -3100,27 +3940,6 @@
       ],
       "minPrice": 22.8,
       "maxPrice": 22.8,
-      "diff": 0
-    },
-    {
-      "key": "手机挂绳液态硅胶手绳彩色弹力软手机链u盘水杯绳子短款男女通用",
-      "label": "手机挂绳液态硅胶手绳彩色弹力软手机链U盘水杯绳子短款男女通用",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 1.9,
-          "tao_id": "DwKGmJmhDt5QwvZMdpCRXXcjtn-qkam4qkTr8wv5PgOIoN",
-          "_id": "6b07d46f2aa728c509d7a80d",
-          "title": "手机挂绳液态硅胶手绳彩色弹力软手机链U盘水杯绳子短款男女通用"
-        }
-      ],
-      "minPrice": 1.9,
-      "maxPrice": 1.9,
       "diff": 0
     },
     {
@@ -3187,6 +4006,27 @@
       "diff": 0
     },
     {
+      "key": "手机蓝牙遥控器隔空刷短视频拍照远程录像神器可充电看小说翻页多功能懒人自拍杆拍摄控制器苹果安卓通用",
+      "label": "手机蓝牙遥控器隔空刷短视频抖音拍照远程录像神器可充电看小说翻页多功能懒人自拍杆拍摄控制器苹果安卓通用",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 19.8,
+          "tao_id": "gW9287gh3t2Oybayz5iYq5fatr-Wqx6XwqUQzn84grecmv",
+          "_id": "6b0b909196ed83d0ebeb8d67",
+          "title": "手机蓝牙遥控器隔空刷短视频抖音拍照远程录像神器可充电看小说翻页多功能懒人自拍杆拍摄控制器苹果安卓通用"
+        }
+      ],
+      "minPrice": 19.8,
+      "maxPrice": 19.8,
+      "diff": 0
+    },
+    {
       "key": "手机蓝牙遥控器拍照刷红果短视频小说翻页神器自拍变焦适用苹果鸿蒙平板通用多功能戒指环懒人屏幕控制器",
       "label": "手机蓝牙遥控器拍照刷抖音红果短视频小说翻页神器自拍变焦适用苹果鸿蒙平板通用多功能戒指环懒人屏幕控制器",
       "platformCount": 1,
@@ -3198,13 +4038,34 @@
         {
           "platform": "taobao",
           "price": 24.6,
-          "tao_id": "rpYKARmcOtVeOKaD6MiKYoIqtZ-eQ9mM0QIzoPrz9Q3T9Q",
-          "_id": "6b07d4632aa728c509d7a7da",
+          "tao_id": "BOMyWVRf6t85wYJYPoId3ehrte-eQ9mM0QIzoPrz9Q3T9Q",
+          "_id": "6b0b90a796ed83d0ebeb904e",
           "title": "手机蓝牙遥控器拍照刷抖音红果短视频小说翻页神器自拍变焦适用苹果鸿蒙平板通用多功能戒指环懒人屏幕控制器"
         }
       ],
       "minPrice": 24.6,
       "maxPrice": 24.6,
+      "diff": 0
+    },
+    {
+      "key": "手机平板屏幕疏油层修复液液镀膜钢化膜修补纳米疏水层涂层免烤指纹油ipad屏幕防尘抗指纹划痕防护喷雾清洁剂",
+      "label": "手机平板屏幕疏油层修复液液镀膜钢化膜修补纳米疏水层涂层免烤指纹油iPad屏幕防尘抗指纹划痕防护喷雾清洁剂",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 4.7,
+          "tao_id": "y3neR977tRt2KONqNNaFrDZivtA-zDke3nDhoVJW9orrfz",
+          "_id": "6b0b90b096ed83d0ebeb9182",
+          "title": "手机平板屏幕疏油层修复液液镀膜钢化膜修补纳米疏水层涂层免烤指纹油iPad屏幕防尘抗指纹划痕防护喷雾清洁剂"
+        }
+      ],
+      "minPrice": 4.7,
+      "maxPrice": 4.7,
       "diff": 0
     },
     {
@@ -3240,8 +4101,8 @@
         {
           "platform": "taobao",
           "price": 3.9,
-          "tao_id": "7qn9Mobi4t53GA7ywrI6NwTMtV-88N7bv8FYgwzmwRoIq",
-          "_id": "6b0a694554a3e5bfd9b957b5",
+          "tao_id": "6q4bpw7t8tGRJ0X09bCVyvHot3-88N7bv8FYgwzmwRoIq",
+          "_id": "6b0b90a796ed83d0ebeb8ec0",
           "title": "手机屏幕清洁神器 便携清理擦去污电脑平板喷雾擦一体萤屏清洗液"
         }
       ],
@@ -3355,6 +4216,48 @@
       "diff": 0
     },
     {
+      "key": "手镯收纳盒15位翡翠玉镯拉链锁咖色家用手提箱多位首饰收纳箱便携",
+      "label": "手镯收纳盒15位翡翠玉镯拉链锁咖色家用手提箱多位首饰收纳箱便携",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 18.47,
+          "tao_id": "pB3exavYFxt6pZb7B6at5XXCptm-Zr56pNrFRaJeD02ecO",
+          "_id": "6b0b9eb896ed83d0ebebb465",
+          "title": "手镯收纳盒15位翡翠玉镯拉链锁咖色家用手提箱多位首饰收纳箱便携"
+        }
+      ],
+      "minPrice": 18.47,
+      "maxPrice": 18.47,
+      "diff": 0
+    },
+    {
+      "key": "首饰收纳盒防氧化透明手镯项链专用首饰盒便携密封袋水晶手链盒子",
+      "label": "首饰收纳盒防氧化透明手镯项链专用首饰盒便携密封袋水晶手链盒子",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 6.95,
+          "tao_id": "pwmg9BgSxt6pZb7BZdI5M4Sptm-xnam6ZnsOvkwdvwZTJq",
+          "_id": "6b0b9ec096ed83d0ebebb614",
+          "title": "首饰收纳盒防氧化透明手镯项链专用首饰盒便携密封袋水晶手链盒子"
+        }
+      ],
+      "minPrice": 6.95,
+      "maxPrice": 6.95,
+      "diff": 0
+    },
+    {
       "key": "舒华跑步机a9pro家用减震静音可折叠爬坡小型室内健身房专用9119",
       "label": "舒华跑步机A9pro家用减震静音可折叠爬坡小型室内健身房专用9119",
       "platformCount": 1,
@@ -3366,8 +4269,8 @@
         {
           "platform": "taobao",
           "price": 2169,
-          "tao_id": "8dOvGVdint9Npa8w53FOYgUbt8-bXJm73XUbQZ9MmvtZ",
-          "_id": "6b0a64cb54a3e5bfd9b94596",
+          "tao_id": "gPvaBDWaC3t2OykjMrkTYMoFatr-bXJm73XUbQZ9MmvtZ",
+          "_id": "6b0b8c1e96ed83d0ebeb7e77",
           "title": "舒华跑步机A9pro家用减震静音可折叠爬坡小型室内健身房专用9119"
         }
       ],
@@ -3418,27 +4321,6 @@
       "diff": 0
     },
     {
-      "key": "双肩包女旅游轻便2025小型女生高颜值旅行背包女士外出小书包",
-      "label": "双肩包女旅游轻便2025新款小型女生高颜值旅行背包女士外出小书包",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 40.41,
-          "tao_id": "Pyd8ezns3t6aAQXn2QHxZdhPt6-D3qV9R3hP3MdQB4yI6",
-          "_id": "6b03c8f1e5dca31abf247343",
-          "title": "双肩包女旅游轻便2025新款小型女生高颜值旅行背包女士外出小书包"
-        }
-      ],
-      "minPrice": 40.41,
-      "maxPrice": 40.41,
-      "diff": 0
-    },
-    {
       "key": "双肩包女士2026防水牛津布小背包女式旅游轻便高颜值旅行包包",
       "label": "双肩包女士2026新款防水牛津布小背包女式旅游轻便高颜值旅行包包",
       "platformCount": 1,
@@ -3457,6 +4339,27 @@
       ],
       "minPrice": 69,
       "maxPrice": 69,
+      "diff": 0
+    },
+    {
+      "key": "双灶304不锈钢灶炉用柴火灶家用烧木柴大锅台农村无烟移动土灶台",
+      "label": "双灶304不锈钢灶炉用柴火灶家用烧木柴大锅台农村无烟移动土灶台",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 899,
+          "tao_id": "oK5kPAPYHrtK9xDVkwKu565hntN-wo3mjnoHQq42PrMGUdx",
+          "_id": "6b0b8ef696ed83d0ebeb86c0",
+          "title": "双灶304不锈钢灶炉用柴火灶家用烧木柴大锅台农村无烟移动土灶台"
+        }
+      ],
+      "minPrice": 899,
+      "maxPrice": 899,
       "diff": 0
     },
     {
@@ -3544,6 +4447,27 @@
       "diff": 0
     },
     {
+      "key": "苏泊尔电饭煲蒸笼蒸格蒸架蒸菜蒸包子电饭锅通用食品级蒸屉",
+      "label": "苏泊尔电饭煲蒸笼4L5L3L蒸格蒸架蒸菜蒸包子电饭锅通用食品级蒸屉",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 9.8,
+          "tao_id": "X2Q5rAxFGtXayrDOBYC04WsBtg-D3qV9R3h6OYWwqmqT6A",
+          "_id": "6b07ae902aa728c509d73099",
+          "title": "苏泊尔电饭煲蒸笼4L5L3L蒸格蒸架蒸菜蒸包子电饭锅通用食品级蒸屉"
+        }
+      ],
+      "minPrice": 9.8,
+      "maxPrice": 9.8,
+      "diff": 0
+    },
+    {
       "key": "苏泊尔面桶家用密封面粉食品级收纳装米面专用桶防潮虫猫粮储存罐",
       "label": "苏泊尔面桶家用密封面粉食品级收纳装米面专用桶防潮虫猫粮储存罐",
       "platformCount": 1,
@@ -3565,8 +4489,8 @@
       "diff": 0
     },
     {
-      "key": "淘嘟嘟儿童玩具益智闯关大冒险男孩轨道赛车游戏机3到6岁圣诞礼物",
-      "label": "淘嘟嘟儿童玩具益智闯关大冒险男孩轨道赛车游戏机3到6岁圣诞礼物",
+      "key": "索菲尔吉利星愿专用后备箱储物箱隔板储物盒填平改装内饰收纳盒",
+      "label": "索菲尔 吉利星愿专用后备箱储物箱隔板储物盒填平改装内饰收纳盒",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -3575,14 +4499,35 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 63,
-          "tao_id": "dj88MxK7TZt3vjOv6rOS2y4set3-4VGxArVH8WpopMrwc2",
-          "_id": "6b0a361b54a3e5bfd9b8a4c5",
-          "title": "淘嘟嘟儿童玩具益智闯关大冒险男孩轨道赛车游戏机3到6岁圣诞礼物"
+          "price": 121,
+          "tao_id": "VJbx2yvT6tw5kM4wPVTvenCvtV-26GApP6IMj5pjXqxFo",
+          "_id": "6b0ba31a96ed83d0ebebbc34",
+          "title": "索菲尔 吉利星愿专用后备箱储物箱隔板储物盒填平改装内饰收纳盒"
         }
       ],
-      "minPrice": 63,
-      "maxPrice": 63,
+      "minPrice": 121,
+      "maxPrice": 121,
+      "diff": 0
+    },
+    {
+      "key": "泰兰尼斯秋季儿童网布透气运动鞋中大童校园跑步鞋男童训练鞋",
+      "label": "泰兰尼斯秋季新款儿童网布透气运动鞋中大童校园跑步鞋男童训练鞋",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 175,
+          "tao_id": "rjYKnxOFOtVe3wyxX8fKY3SqtZ-djdYPBjh0jZg8yWKIW3",
+          "_id": "6b0b8f1a96ed83d0ebeb8900",
+          "title": "泰兰尼斯秋季新款儿童网布透气运动鞋中大童校园跑步鞋男童训练鞋"
+        }
+      ],
+      "minPrice": 175,
+      "maxPrice": 175,
       "diff": 0
     },
     {
@@ -3607,6 +4552,48 @@
       "diff": 0
     },
     {
+      "key": "甜甜乐星球杯糖果巧克力饼干x儿童休闲零食网红甜甜乐",
+      "label": "甜甜乐星球杯糖果巧克力饼干1KGX1罐儿童休闲零食网红甜甜乐",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 26.6,
+          "tao_id": "8MQ7YAGfnt9NpB4o9XtOyQUbt8-D3qV9R3hpkb3aXekuM",
+          "_id": "6b0b9a4896ed83d0ebebad88",
+          "title": "甜甜乐星球杯糖果巧克力饼干1KGX1罐儿童休闲零食网红甜甜乐"
+        }
+      ],
+      "minPrice": 26.6,
+      "maxPrice": 26.6,
+      "diff": 0
+    },
+    {
+      "key": "通用电饭煲内蒸笼电饭锅蒸格加厚食品级蒸架蒸屉配件",
+      "label": "通用电饭煲内蒸笼3L4L5L电饭锅蒸格加厚食品级蒸架2L蒸屉配件",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 10.21,
+          "tao_id": "Np5bOn6H5tG60rX8zjTYj2URtB-26GApP6I6WxD6eX6t3n",
+          "_id": "6b0a437754a3e5bfd9b8d057",
+          "title": "通用电饭煲内蒸笼3L4L5L电饭锅蒸格加厚食品级蒸架2L蒸屉配件"
+        }
+      ],
+      "minPrice": 10.21,
+      "maxPrice": 10.21,
+      "diff": 0
+    },
+    {
       "key": "童年有诗2027年童诗日历每日一首童诗小学生美文摘抄作文提升书桌台历一日一诗给孩子打开想象的世界xt",
       "label": "【央视网】童年有诗 2027年童诗日历礼盒 每日一首童诗 小学生美文摘抄作文提升书桌台历 一日一诗给孩子打开想象的世界XT",
       "platformCount": 1,
@@ -3628,8 +4615,8 @@
       "diff": 0
     },
     {
-      "key": "头带运动跑步发带女户外骑行男女止汗带有氧健身瑜伽加宽吸汗头巾",
-      "label": "头带运动跑步发带女户外骑行男女止汗带有氧健身瑜伽加宽吸汗头巾",
+      "key": "万代拓麻歌子欢乐园宇宙电子宠物机游戏",
+      "label": "【重磅新款现货】万代拓麻歌子欢乐园宇宙电子宠物机游戏",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -3638,35 +4625,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 11.16,
-          "tao_id": "9bwWP3yHBtOD9mzdv8CZKNuQt6-nJamVPJHxbQwaeJQSBZ",
-          "_id": "6b0a64ec54a3e5bfd9b949ff",
-          "title": "头带运动跑步发带女户外骑行男女止汗带有氧健身瑜伽加宽吸汗头巾"
+          "price": 339,
+          "tao_id": "gAXRGnZc3t2Oy6NYpMUY82tatr-YJb6epJHjMaPvJM0HRz",
+          "_id": "6b0ba3bb96ed83d0ebebc4da",
+          "title": "【重磅新款现货】万代拓麻歌子欢乐园宇宙电子宠物机游戏"
         }
       ],
-      "minPrice": 11.16,
-      "maxPrice": 11.16,
-      "diff": 0
-    },
-    {
-      "key": "驼冠力富硒高钙乳铁蛋白驼奶粉益生菌新疆原产10",
-      "label": "驼冠力富硒高钙乳铁蛋白驼奶粉益生菌新疆原产10",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 169.9,
-          "tao_id": "qMk0PAwI2t4OPJ2JMzhDvmTWt0-eQ9mM0QIzvGAzO6DS9D",
-          "_id": "6b09216b6b024e6753c2362c",
-          "title": "驼冠力富硒高钙乳铁蛋白驼奶粉益生菌新疆原产10"
-        }
-      ],
-      "minPrice": 169.9,
-      "maxPrice": 169.9,
+      "minPrice": 339,
+      "maxPrice": 339,
       "diff": 0
     },
     {
@@ -3688,27 +4654,6 @@
       ],
       "minPrice": 70.38,
       "maxPrice": 70.38,
-      "diff": 0
-    },
-    {
-      "key": "旺旺旺仔牛奶小火车小朋友生日礼物零食儿童解馋糖果组合",
-      "label": "旺旺旺仔牛奶小火车礼盒小朋友生日礼物零食礼盒儿童解馋糖果组合",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 29.9,
-          "tao_id": "Ka5d9ywT3toVJbaPmyUOw6hJtW-qkam4qkTXa6aNw6XhoW",
-          "_id": "6b0a48a154a3e5bfd9b8e7ae",
-          "title": "旺旺旺仔牛奶小火车礼盒小朋友生日礼物零食礼盒儿童解馋糖果组合"
-        }
-      ],
-      "minPrice": 29.9,
-      "maxPrice": 29.9,
       "diff": 0
     },
     {
@@ -3775,6 +4720,27 @@
       "diff": 0
     },
     {
+      "key": "沃隆坚果星球混合果仁罐装开心果碧根果腰果每日休闲营养零食",
+      "label": "沃隆坚果星球800g混合果仁罐装开心果碧根果腰果每日休闲营养零食",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 79,
+          "tao_id": "RgN2NPxdCZtjJ35D7NesknVsMt6-gPVmqnPhAgjdXpdahv",
+          "_id": "6b0b9a4896ed83d0ebebae0d",
+          "title": "沃隆坚果星球800g混合果仁罐装开心果碧根果腰果每日休闲营养零食"
+        }
+      ],
+      "minPrice": 79,
+      "maxPrice": 79,
+      "diff": 0
+    },
+    {
       "key": "无穷盐焗鸡蛋鹌鹑蛋香卤鸡蛋即食爆汁卤蛋零食早餐办公室休闲零食盐焗爆鸡蛋盐焗鸡蛋",
       "label": "无穷盐焗鸡蛋鹌鹑蛋香卤鸡蛋 即食爆汁卤蛋 零食早餐 办公室休闲零食 盐焗爆鸡蛋/12只+盐焗鸡蛋/4只",
       "platformCount": 1,
@@ -3793,6 +4759,27 @@
       ],
       "minPrice": 15.9,
       "maxPrice": 15.9,
+      "diff": 0
+    },
+    {
+      "key": "无线耳机防丢绳防掉神器蓝牙耳机防丢链挂绳苹果airpods5pro3挂链耳机链眼镜防脱落固定器",
+      "label": "无线耳机防丢绳防掉神器蓝牙耳机防丢链挂绳苹果airpods5pro3挂链耳机链眼镜防脱落固定器",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 16.9,
+          "tao_id": "k6ybwydcYtaYOgRgQrIBDWuPtJ-D3qV9R3h6wO8k0WYi6K",
+          "_id": "6b0b90b196ed83d0ebeb91cf",
+          "title": "无线耳机防丢绳防掉神器蓝牙耳机防丢链挂绳苹果airpods5pro3挂链耳机链眼镜防脱落固定器"
+        }
+      ],
+      "minPrice": 16.9,
+      "maxPrice": 16.9,
       "diff": 0
     },
     {
@@ -3838,6 +4825,48 @@
       "diff": 0
     },
     {
+      "key": "无线蓝牙耳机防掉神器耳挂钩防丢链防丢绳防滑套挂绳耳骨夹防止掉",
+      "label": "无线蓝牙耳机防掉神器耳挂钩防丢链防丢绳防滑套挂绳耳骨夹防止掉",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 2.9,
+          "tao_id": "peKYVypuxt6pZeWb7oc5Mgcptm-0vGpwkvhBP78xzGeFn9",
+          "_id": "6b0b90b196ed83d0ebeb9237",
+          "title": "无线蓝牙耳机防掉神器耳挂钩防丢链防丢绳防滑套挂绳耳骨夹防止掉"
+        }
+      ],
+      "minPrice": 2.9,
+      "maxPrice": 2.9,
+      "diff": 0
+    },
+    {
+      "key": "洗车机高压水枪家用220v强力洗地神器增压水泵便携式大功率清洗机",
+      "label": "洗车机高压水枪家用220v强力洗地神器增压水泵便携式大功率清洗机",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 528,
+          "tao_id": "jG3VJWgxi0tJ7GA5eV7INoksJte-NO46KBOfzprbredpup7",
+          "_id": "6b0a7be154a3e5bfd9b9a1d0",
+          "title": "洗车机高压水枪家用220v强力洗地神器增压水泵便携式大功率清洗机"
+        }
+      ],
+      "minPrice": 528,
+      "maxPrice": 528,
+      "diff": 0
+    },
+    {
       "key": "喜临门呼呼系列乳胶气囊电动智能ai床垫h300智慧t1床架1.8",
       "label": "喜临门呼呼系列乳胶气囊电动智能AI床垫 H300+智慧T1床架 1.8*2米",
       "platformCount": 1,
@@ -3859,27 +4888,6 @@
       "diff": 0
     },
     {
-      "key": "夏日柑橘车载香薰2026汽车用内香氛膏持久留香男女士专用摆件",
-      "label": "夏日柑橘车载香薰2026新款汽车用内香氛膏持久留香男女士专用摆件",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 42.58,
-          "tao_id": "jBmzWdc0tJ7Geng0gSNDGFJte-qkam4qkTX3aBQwBQu8",
-          "_id": "6b095498350cc1247544afbc",
-          "title": "夏日柑橘车载香薰2026新款汽车用内香氛膏持久留香男女士专用摆件"
-        }
-      ],
-      "minPrice": 42.58,
-      "maxPrice": 42.58,
-      "diff": 0
-    },
-    {
       "key": "鲜朗低温烘焙猫粮天然无谷幼猫成猫蓝猫全阶段专用试吃装",
       "label": "鲜朗低温烘焙猫粮天然无谷幼猫成猫蓝猫全阶段专用试吃装",
       "platformCount": 1,
@@ -3891,8 +4899,8 @@
         {
           "platform": "taobao",
           "price": 5.8,
-          "tao_id": "dV6GgqKhZt3vjp3YOOS2AMcet3-MP2RaWPhV4RGxMm7URJ",
-          "_id": "6b0a3d8754a3e5bfd9b8b9a9",
+          "tao_id": "WgZXBDjFot2BXXV7vWTX65IQta-MP2RaWPhV4RGxMm7URJ",
+          "_id": "6b0a91d96b97bbb1bb367045",
           "title": "鲜朗低温烘焙猫粮天然无谷幼猫成猫蓝猫全阶段专用试吃装"
         }
       ],
@@ -3901,8 +4909,8 @@
       "diff": 0
     },
     {
-      "key": "乡巴佬鸡脚筋老卤香辣泡椒味鸡爪筋鸡脆骨卤味解馋零食追剧下酒菜",
-      "label": "乡巴佬鸡脚筋老卤香辣泡椒味鸡爪筋鸡脆骨卤味解馋零食追剧下酒菜",
+      "key": "香港冻裂膏母婴孕妇均可使用n3",
+      "label": "【官方正品旗舰店】香港冻裂膏母婴孕妇均可使用N3",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -3911,14 +4919,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 15.9,
-          "tao_id": "mno2GqoFktJ7xjazXVIrVvhot3-wo3mjnoHM3W8kW3jtd6",
-          "_id": "6b094ba8350cc12475449caf",
-          "title": "乡巴佬鸡脚筋老卤香辣泡椒味鸡爪筋鸡脆骨卤味解馋零食追剧下酒菜"
+          "price": 19.9,
+          "tao_id": "B4jxmRjs6t85wmYBq6td4gtrte-gPVmqnPhA7NdXbY7ca",
+          "_id": "6b0ba85096ed83d0ebebd5a9",
+          "title": "【官方正品旗舰店】香港冻裂膏母婴孕妇均可使用N3"
         }
       ],
-      "minPrice": 15.9,
-      "maxPrice": 15.9,
+      "minPrice": 19.9,
+      "maxPrice": 19.9,
       "diff": 0
     },
     {
@@ -3943,8 +4951,8 @@
       "diff": 0
     },
     {
-      "key": "小树芽ins儿童帐篷室内游戏屋印第安帐篷男女孩宝宝玩具屋小房子",
-      "label": "小树芽ins儿童帐篷室内游戏屋印第安帐篷男女孩宝宝玩具屋小房子",
+      "key": "徐福记酥心糖喜糖果落花生味休闲零食散装批发",
+      "label": "徐福记酥心糖502g喜糖果落花生味休闲零食散装批发",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -3953,19 +4961,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 191,
-          "tao_id": "won0NQBXFgtDX5oXPzKT3dPIbtd-Xq83weqU0GZa3V7BIB6",
-          "_id": "6b0a365254a3e5bfd9b8ab4d",
-          "title": "小树芽ins儿童帐篷室内游戏屋印第安帐篷男女孩宝宝玩具屋小房子"
+          "price": 18.91,
+          "tao_id": "ZnD6d6PI6tPD3BXaP2hJXQUVt6-VrW6v9rFQBp8Vo2Vcz",
+          "_id": "6b0b9a4896ed83d0ebebadb8",
+          "title": "徐福记酥心糖502g喜糖果落花生味休闲零食散装批发"
         }
       ],
-      "minPrice": 191,
-      "maxPrice": 191,
+      "minPrice": 18.91,
+      "maxPrice": 18.91,
       "diff": 0
     },
     {
-      "key": "欣格蒙氏早教忙碌板多功能婴儿六面体宝宝益智玩具因果关系游戏桌",
-      "label": "欣格蒙氏早教忙碌板多功能婴儿六面体宝宝益智玩具因果关系游戏桌",
+      "key": "摇表器机械表家用自摆器转表器自动摇摆器转动上链表盒手表收纳盒",
+      "label": "摇表器机械表家用自摆器转表器自动摇摆器转动上链表盒手表收纳盒",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -3974,19 +4982,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 204,
-          "tao_id": "BW49OdDH6t85wb5mNnId4Nsrte-nJamVPJHjd3gPwdBFP",
-          "_id": "6b0a364554a3e5bfd9b8a925",
-          "title": "欣格蒙氏早教忙碌板多功能婴儿六面体宝宝益智玩具因果关系游戏桌"
+          "price": 77.4,
+          "tao_id": "kDnZje6HYtaYOQqvyOSB0ecPtJ-Wqx6XwqUQpgjWq73smD",
+          "_id": "6b0b9eb896ed83d0ebebb52a",
+          "title": "摇表器机械表家用自摆器转表器自动摇摆器转动上链表盒手表收纳盒"
         }
       ],
-      "minPrice": 204,
-      "maxPrice": 204,
+      "minPrice": 77.4,
+      "maxPrice": 77.4,
       "diff": 0
     },
     {
-      "key": "新国标骆驼奶粉新疆奶源真骆驼粉调制驼乳粉正宗驼乳粉6",
-      "label": "新国标骆驼奶粉 新疆奶源真骆驼粉调制驼乳粉正宗驼乳粉6",
+      "key": "摇表器机械表自摆器家用自动转表器上弦摇摆器转动上链手表收纳盒",
+      "label": "摇表器机械表自摆器家用自动转表器上弦摇摆器转动上链手表收纳盒",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -3995,56 +5003,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 149.9,
-          "tao_id": "z5jynytetaVQ8YDMYtzDacdt4-Wqx6XwqUXJOdzDaWTmN",
-          "_id": "6b0a48a954a3e5bfd9b8e89a",
-          "title": "新国标骆驼奶粉 新疆奶源真骆驼粉调制驼乳粉正宗驼乳粉6"
+          "price": 77.4,
+          "tao_id": "zmO5RPJietaVQd9R2XHzk3Hdt4-jG4oQqGiXq6oA7QBCzX",
+          "_id": "6b0b9ec096ed83d0ebebb752",
+          "title": "摇表器机械表自摆器家用自动转表器上弦摇摆器转动上链手表收纳盒"
         }
       ],
-      "minPrice": 149.9,
-      "maxPrice": 149.9,
-      "diff": 0
-    },
-    {
-      "key": "新疆驼奶粉高钙营养驼乳粉罐装成人中老年学生营养品",
-      "label": "新疆驼奶粉高钙营养驼乳粉罐装300g成人中老年学生营养品",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 129.9,
-          "tao_id": "GNjMNVRh8tYk6A54rYt6ZVfQtJ-36GWN76IXaxXYB53Sn",
-          "_id": "6b0a48c054a3e5bfd9b8ea70",
-          "title": "新疆驼奶粉高钙营养驼乳粉罐装300g成人中老年学生营养品"
-        }
-      ],
-      "minPrice": 129.9,
-      "maxPrice": 129.9,
-      "diff": 0
-    },
-    {
-      "key": "血糖仪收纳盒适用三诺罗氏鱼跃专用测糖仪收纳包胰岛素旅行便携",
-      "label": "血糖仪收纳盒适用三诺/罗氏/鱼跃专用测糖仪收纳包胰岛素旅行便携",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 21,
-          "tao_id": "7n3w8GroI4t53GA5Y7qu68OHMtV-YJb6epJHja0Nk67esZ",
-          "_id": "6b0a696454a3e5bfd9b95b3d",
-          "title": "血糖仪收纳盒适用三诺/罗氏/鱼跃专用测糖仪收纳包胰岛素旅行便携"
-        }
-      ],
-      "minPrice": 21,
-      "maxPrice": 21,
+      "minPrice": 77.4,
+      "maxPrice": 77.4,
       "diff": 0
     },
     {
@@ -4069,8 +5035,8 @@
       "diff": 0
     },
     {
-      "key": "婴儿围栏宝宝防护栏室内家用客厅地上儿童爬行垫加厚学步游戏一体",
-      "label": "婴儿围栏宝宝防护栏室内家用客厅地上儿童爬行垫加厚学步游戏一体",
+      "key": "婴儿纯棉三角巾宝宝口水巾围嘴新生儿围兜超柔双层防吐奶围脖四季",
+      "label": "婴儿纯棉三角巾宝宝口水巾围嘴新生儿围兜超柔双层防吐奶围脖四季",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -4079,14 +5045,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 79,
-          "tao_id": "GK5Yy7aBs8tYk6QkWomT6ZpsQtJ-4VGxArVH9Mopq6wKhO8",
-          "_id": "6b0a365254a3e5bfd9b8ab21",
-          "title": "婴儿围栏宝宝防护栏室内家用客厅地上儿童爬行垫加厚学步游戏一体"
+          "price": 17.5,
+          "tao_id": "6KZA3B6i8tGRJA0jZBcVXNfot3-zDke3nDhoY4kbdjZfJ",
+          "_id": "6b0ba85096ed83d0ebebd5ae",
+          "title": "婴儿纯棉三角巾宝宝口水巾围嘴新生儿围兜超柔双层防吐奶围脖四季"
         }
       ],
-      "minPrice": 79,
-      "maxPrice": 79,
+      "minPrice": 17.5,
+      "maxPrice": 17.5,
       "diff": 0
     },
     {
@@ -4111,8 +5077,8 @@
       "diff": 0
     },
     {
-      "key": "游戏大陆庄码dealer德州扑克全押allin筹码压牌片庄家位庄牌庄片",
-      "label": "游戏大陆庄码DEALER德州扑克全押ALL IN筹码压牌片庄家位庄牌庄片",
+      "key": "游戏指套电竞王者荣耀护指防手汗职业专用透气灵敏小五防滑吃鸡九方哥哥拇指和平精英手游手机触屏不断触顺滑",
+      "label": "游戏指套电竞王者荣耀护指防手汗职业专用透气灵敏小五防滑吃鸡九方哥哥拇指和平精英手游手机触屏不断触顺滑",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -4121,35 +5087,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 14,
-          "tao_id": "G6D6Y7C8tYk6Vg3zRS6RzUQtJ-D3qV9R3hpeez932PTM",
-          "_id": "6b0a64ec54a3e5bfd9b94a96",
-          "title": "游戏大陆庄码DEALER德州扑克全押ALL IN筹码压牌片庄家位庄牌庄片"
+          "price": 6.49,
+          "tao_id": "3pxdkr9HAtYeN49NN9SXeDC9tJ-oKjmO7KfekwoXy0GhJj",
+          "_id": "6b0b909196ed83d0ebeb8e26",
+          "title": "游戏指套电竞王者荣耀护指防手汗职业专用透气灵敏小五防滑吃鸡九方哥哥拇指和平精英手游手机触屏不断触顺滑"
         }
       ],
-      "minPrice": 14,
-      "maxPrice": 14,
-      "diff": 0
-    },
-    {
-      "key": "幼小衔接儿童数字练字帖描红点阵控笔训练小学生拼音临摹练习幼儿园初学者幼儿写字入门中班大班练习册全套3岁一年级同步书写笔画",
-      "label": "幼小衔接儿童数字练字帖描红点阵控笔训练小学生拼音临摹练习幼儿园初学者幼儿写字入门中班大班练习册全套3岁一年级同步书写笔画",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 4.08,
-          "tao_id": "KMdDab2s3toVJrz9Z9COKztJtW-Zr56pNrFAzNbZ3kruy",
-          "_id": "6b0a6e8454a3e5bfd9b96b26",
-          "title": "幼小衔接儿童数字练字帖描红点阵控笔训练小学生拼音临摹练习幼儿园初学者幼儿写字入门中班大班练习册全套3岁一年级同步书写笔画"
-        }
-      ],
-      "minPrice": 4.08,
-      "maxPrice": 4.08,
+      "minPrice": 6.49,
+      "maxPrice": 6.49,
       "diff": 0
     },
     {
@@ -4164,8 +5109,8 @@
         {
           "platform": "taobao",
           "price": 539,
-          "tao_id": "BgRKjwPC6t85wKjyeZhd4kSrte-mPamBQPh7dWyKJ7qTY",
-          "_id": "6b0a64cb54a3e5bfd9b945c6",
+          "tao_id": "36bQAvRGcAtYeNr3dKrcXNvS9tJ-mPamBQPh7dWyKJ7qTY",
+          "_id": "6b0b8c1e96ed83d0ebeb7e96",
           "title": "佑美椭圆机家用健身小型椭圆仪太空漫步机商用跑步踏步机登山机"
         }
       ],
@@ -4174,8 +5119,8 @@
       "diff": 0
     },
     {
-      "key": "佑美m6跑步机家用款爬坡机减肥走超静音折叠健身房专用2026",
-      "label": "佑美M6跑步机家用款爬坡机减肥走超静音折叠健身房专用2026新款",
+      "key": "羽绒服女商务轻简通勤长款保暖加厚鹅绒服",
+      "label": "[波司登丝绒拿铁]新款羽绒服女商务轻简通勤长款保暖加厚鹅绒服",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -4184,14 +5129,35 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 2449,
-          "tao_id": "Yn3eB35FptX4D06KmKSKe8i2t6-qkam4qkTnqb6z7MDCz",
-          "_id": "6b0a64cb54a3e5bfd9b94525",
-          "title": "佑美M6跑步机家用款爬坡机减肥走超静音折叠健身房专用2026新款"
+          "price": 1449,
+          "tao_id": "GNWYNG0t8tYk6d3jwQh6R4tQtJ-NO46KBOfzzJOv5wzupV",
+          "_id": "6b0a93916b97bbb1bb367c09",
+          "title": "[波司登丝绒拿铁]新款羽绒服女商务轻简通勤长款保暖加厚鹅绒服"
         }
       ],
-      "minPrice": 2449,
-      "maxPrice": 2449,
+      "minPrice": 1449,
+      "maxPrice": 1449,
+      "diff": 0
+    },
+    {
+      "key": "原地超慢跑跳跳板室内跑步垫专用静音减震零重力辅助减肥健身器材",
+      "label": "原地超慢跑跳跳板室内跑步垫专用静音减震零重力辅助减肥健身器材",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 88,
+          "tao_id": "PrwMBNdh3t6aRNwqRruxpbuPt6-bXJm73XUv9QKBpPpHWy",
+          "_id": "6b0b8c3396ed83d0ebeb8149",
+          "title": "原地超慢跑跳跳板室内跑步垫专用静音减震零重力辅助减肥健身器材"
+        }
+      ],
+      "minPrice": 88,
+      "maxPrice": 88,
       "diff": 0
     },
     {
@@ -4206,34 +5172,13 @@
         {
           "platform": "taobao",
           "price": 2399.52,
-          "tao_id": "nJMWXKJ0tMt3jWpgOg8HA26C0tP-BAM9QKAsZj4xqpMVSDp",
-          "_id": "6b0a3f0254a3e5bfd9b8bd57",
+          "tao_id": "gvDmr7zC3t2OyyGy8DIYDxhatr-BAM9QKAsZj4xqpMVSDp",
+          "_id": "6b0a855254a3e5bfd9b9d3e2",
           "title": "原装雅马哈巧格100cc整车正品踏板车代步燃油男女装摩托车二手车"
         }
       ],
       "minPrice": 2399.52,
       "maxPrice": 2399.52,
-      "diff": 0
-    },
-    {
-      "key": "悦鲜活牛奶兑换卡月卡12季度卡",
-      "label": "【下单前充购物金更划算】悦鲜活牛奶兑换卡 月卡*12/季度卡*3张",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 2017.8,
-          "tao_id": "N7zo7gmH5tG60rNYqGHYy7TRtB-qkam4qkTn0O24ozvio",
-          "_id": "6b0a48c054a3e5bfd9b8ea9c",
-          "title": "【下单前充购物金更划算】悦鲜活牛奶兑换卡 月卡*12/季度卡*3张"
-        }
-      ],
-      "minPrice": 2017.8,
-      "maxPrice": 2017.8,
       "diff": 0
     },
     {
@@ -4247,35 +5192,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 18.9,
-          "tao_id": "aRyDynQySotMJKo24ZKFx0QUjty-BAM9QKAsZADrpmjnCDr",
-          "_id": "6b04f028c6521e529a6e4658",
+          "price": 16,
+          "tao_id": "a8RxKD5iotMJ09o5Vmux0QUjty-BAM9QKAsZADrpmjnCDr",
+          "_id": "6b0aa6086b97bbb1bb36aab0",
           "title": "运动鞋带扣旋转纽扣懒人免系神器儿童鞋扣固定器卡扣白适用于李宁"
         }
       ],
-      "minPrice": 18.9,
-      "maxPrice": 18.9,
-      "diff": 0
-    },
-    {
-      "key": "运动鞋垫加厚高弹气垫减震足弓支撑男女款久站不累超软防痛",
-      "label": "运动鞋垫加厚高弹气垫减震足弓支撑男女款久站不累超软防痛",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 4.21,
-          "tao_id": "9OnpZQwHBtODm6WRQnTZWPcQt6-MP2RaWPhAXKGgny7IRa",
-          "_id": "6b03d1e3038b68abf3d1c918",
-          "title": "运动鞋垫加厚高弹气垫减震足弓支撑男女款久站不累超软防痛"
-        }
-      ],
-      "minPrice": 4.21,
-      "maxPrice": 4.21,
+      "minPrice": 16,
+      "maxPrice": 16,
       "diff": 0
     },
     {
@@ -4311,8 +5235,8 @@
         {
           "platform": "taobao",
           "price": 33.4,
-          "tao_id": "XR0zYrQfGtXaeoydJkF0zzsBtg-6RebxvRsvrZqjaYyhKm",
-          "_id": "6b0a5faf54a3e5bfd9b934d3",
+          "tao_id": "7xXb3yF4t53GzDZyvT6NNsMtV-6RebxvRsvrZqjaYyhKm",
+          "_id": "6b0aa6086b97bbb1bb36a9a3",
           "title": "运动鞋垫男减震吸汗防臭透气poron加厚高弹篮球缓震aj1气垫超软女"
         }
       ],
@@ -4353,8 +5277,8 @@
         {
           "platform": "taobao",
           "price": 9.8,
-          "tao_id": "GmgObqOC8tYk6V4amxS6ZWuQtJ-ANPdJqNCK0dAR3BAiDz",
-          "_id": "6b0a5fb654a3e5bfd9b937e3",
+          "tao_id": "YrDqepghptX4DGj6ymSKVMu2t6-ANPdJqNCK0dAR3BAiDz",
+          "_id": "6b0aa6136b97bbb1bb36acb2",
           "title": "运动鞋后跟磨损修复破洞修补防磨贴脚后垫内自粘补丁布内衬补鞋贴"
         }
       ],
@@ -4374,8 +5298,8 @@
         {
           "platform": "taobao",
           "price": 9.8,
-          "tao_id": "rbX0YagUOtVe3MORoXcKgbhqtZ-GKQ6O5KfrVAyGwomU9",
-          "_id": "6b0a5f9754a3e5bfd9b93157",
+          "tao_id": "xpMB22uktqaVwezGGtRMmTAt9-GKQ6O5KfrVAyGwomU9",
+          "_id": "6b0aa5e76b97bbb1bb36a645",
           "title": "运动鞋后跟磨损修复破洞修补防磨贴内衬补鞋贴脚后垫跟内自粘补丁"
         }
       ],
@@ -4395,8 +5319,8 @@
         {
           "platform": "taobao",
           "price": 48.4,
-          "tao_id": "p6P9XRYFxt6pZxAJpGs5dkiptm-gPVmqnPhpRy60mdWUGq",
-          "_id": "6b0a5b3a54a3e5bfd9b92cc0",
+          "tao_id": "POg5JNvVI3t6aRqm7M2Sxp7CPt6-gPVmqnPhpRy60mdWUGq",
+          "_id": "6b0aa18a6b97bbb1bb36a10c",
           "title": "运动鞋男缓震老爹鞋男款秋冬季2024新款男鞋防水皮面软底休闲鞋子"
         }
       ],
@@ -4447,6 +5371,27 @@
       "diff": 0
     },
     {
+      "key": "运动腰带跑步篮球锻炼伸蹲训练束腰收腹男女运动专业护腰防寒保暖",
+      "label": "运动腰带跑步篮球锻炼伸蹲训练束腰收腹男女运动专业护腰防寒保暖",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 12.7,
+          "tao_id": "nkANybeTMt3jWJV95vUAwYU0tP-djdYPBjhn7vXqpGXsW8",
+          "_id": "6b0b8c3d96ed83d0ebeb82fb",
+          "title": "运动腰带跑步篮球锻炼伸蹲训练束腰收腹男女运动专业护腰防寒保暖"
+        }
+      ],
+      "minPrice": 12.7,
+      "maxPrice": 12.7,
+      "diff": 0
+    },
+    {
       "key": "张小米低gi敖汉小米锅巴短保健康零食麻辣五香原味",
       "label": "张小米旗舰店 低GI敖汉小米锅巴短保健康零食200g2袋麻辣五香原味",
       "platformCount": 1,
@@ -4489,6 +5434,27 @@
       "diff": 0
     },
     {
+      "key": "折板柴火灶烧木柴家用农村大铁锅无烟不锈钢可移动灶台",
+      "label": "304双折板柴火灶烧木柴家用农村大铁锅无烟不锈钢新款可移动灶台",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 384,
+          "tao_id": "Q0OoXaXgtQtB0WgP8mBsWO9FatQ-aR065jRsdAne2Qm3hgw",
+          "_id": "6b0b8ef696ed83d0ebeb86b9",
+          "title": "304双折板柴火灶烧木柴家用农村大铁锅无烟不锈钢新款可移动灶台"
+        }
+      ],
+      "minPrice": 384,
+      "maxPrice": 384,
+      "diff": 0
+    },
+    {
       "key": "正版一汤一方家庭新手家常汤谱食疗方大全养生保健家有汤方如有药箱一书在手n健康不愁老祖宗的祛病滋补食补三餐中医饮食科学免疫",
       "label": "正版一汤一方家庭新手家常汤谱食疗方大全养生保健家有汤方如有药箱一书在手N健康不愁老祖宗的祛病滋补食补三餐中医饮食科学免疫",
       "platformCount": 1,
@@ -4521,8 +5487,8 @@
         {
           "platform": "taobao",
           "price": 15.9,
-          "tao_id": "MPPqo2mRhKtXe5YbXOPtdnRiQtA-36GWN76IXDrexdVqfR",
-          "_id": "6b095467350cc1247544a8a7",
+          "tao_id": "RgWzQ066fZtjJ3PyOMvSknvuMt6-36GWN76IXDrexdVqfR",
+          "_id": "6b0ba30796ed83d0ebebb959",
           "title": "植护内衣洗衣液专洗内裤除菌99%去黄去血渍清洗剂官方旗舰店正品"
         }
       ],
@@ -4563,8 +5529,8 @@
         {
           "platform": "taobao",
           "price": 2880,
-          "tao_id": "NOx9GQpAS5tG6eZZ2RXtYjWHRtB-k3mDd03hRQrmQZGaS3",
-          "_id": "6b050bb0a0341a4315b60c55",
+          "tao_id": "OrRoBnAUzt6nGm0vr3hVXdSMtJ-k3mDd03hRQrmQZGaS3",
+          "_id": "6b0ba33596ed83d0ebebbfbd",
           "title": "智画高压管道疏通机220V电动汽油柴油水老鼠工业物业养殖场清洗机"
         }
       ],
@@ -4573,8 +5539,8 @@
       "diff": 0
     },
     {
-      "key": "中国地图儿童版2026新版超大尺寸少儿地理百科知识早教启蒙地图儿童房墙面装饰画墙贴高清挂图小学生初中地理学习专用地图",
-      "label": "中国地图儿童版2026新版 超大尺寸少儿地理百科知识早教启蒙地图 儿童房墙面装饰画墙贴高清挂图 小学生初中地理学习专用地图",
+      "key": "珠宝收纳盒戒面裸石钻石宝石盒子不锈钢玻璃港式透明彩宝盒展示盒",
+      "label": "珠宝收纳盒戒面裸石钻石宝石盒子不锈钢玻璃港式透明彩宝盒展示盒",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -4583,14 +5549,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 17.86,
-          "tao_id": "Bb4ovj6S6t85wq7BGBtd9rFrte-ANPdJqNCKgodaOyOcYx",
-          "_id": "6b0a6e8454a3e5bfd9b96a68",
-          "title": "中国地图儿童版2026新版 超大尺寸少儿地理百科知识早教启蒙地图 儿童房墙面装饰画墙贴高清挂图 小学生初中地理学习专用地图"
+          "price": 13.08,
+          "tao_id": "0pOYQwPt7t8bY76qrYH6r3T2t6-nJamVPJHQGBOe5NzhBA",
+          "_id": "6b0b9eb896ed83d0ebebb549",
+          "title": "珠宝收纳盒戒面裸石钻石宝石盒子不锈钢玻璃港式透明彩宝盒展示盒"
         }
       ],
-      "minPrice": 17.86,
-      "maxPrice": 17.86,
+      "minPrice": 13.08,
+      "maxPrice": 13.08,
       "diff": 0
     },
     {
@@ -4605,8 +5571,8 @@
         {
           "platform": "taobao",
           "price": 63.9,
-          "tao_id": "82m8MXrUnt9Npa8wnXsOyJHbt8-gPVmqnPhAgZDO9qxFGn",
-          "_id": "6b0a64cb54a3e5bfd9b9468f",
+          "tao_id": "aoa9MZGsotMJ0R6zWgfxm2fjty-gPVmqnPhAgZDO9qxFGn",
+          "_id": "6b0b8c1e96ed83d0ebeb7f34",
           "title": "准者天甲2代儿童护膝运动透气短款专用足球篮球学生跑步膝盖护具"
         }
       ],
@@ -4657,8 +5623,8 @@
       "diff": 0
     },
     {
-      "key": "adidas阿迪达斯负重沙袋绑腿跑步增肌抗阻训练隐形绑手腕脚踝沙包",
-      "label": "Adidas阿迪达斯负重沙袋绑腿跑步增肌抗阻训练隐形绑手腕脚踝沙包",
+      "key": "akoko小花曲奇饼干进口黄油休闲零食小吃装下午茶点心品",
+      "label": "AKOKO小花曲奇饼干160g进口黄油休闲零食小吃礼盒装下午茶点心品",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -4667,14 +5633,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 129,
-          "tao_id": "nmNm67HMt3jW06oVvUAw2U0tP-NO46KBOfznmvjZOBIpa",
-          "_id": "6b0a64ec54a3e5bfd9b94ac9",
-          "title": "Adidas阿迪达斯负重沙袋绑腿跑步增肌抗阻训练隐形绑手腕脚踝沙包"
+          "price": 43,
+          "tao_id": "VmrwANrf6tw5kmKVJ9uve4SvtV-y3awR23h64bPPbMbUQ",
+          "_id": "6b0b9a4896ed83d0ebebad62",
+          "title": "AKOKO小花曲奇饼干160g进口黄油休闲零食小吃礼盒装下午茶点心品"
         }
       ],
-      "minPrice": 129,
-      "maxPrice": 129,
+      "minPrice": 43,
+      "maxPrice": 43,
       "diff": 0
     },
     {
@@ -4720,8 +5686,8 @@
       "diff": 0
     },
     {
-      "key": "b5面霜高保湿滋润补水晒后修复保湿乳液霜修护烟酰胺男女士",
-      "label": "b5面霜高保湿滋润补水晒后修复保湿乳液霜修护烟酰胺男女士",
+      "key": "babygo星月围栏婴儿防护栏家用爬爬垫围栏一体游戏地垫宝宝爬行垫",
+      "label": "BABYGO星月围栏婴儿防护栏家用爬爬垫围栏一体游戏地垫宝宝爬行垫",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -4730,19 +5696,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 49,
-          "tao_id": "2d3yGYRuotgV8PW3OGT6GdSDtD-aR065jRsjkg3Xz83UNw",
-          "_id": "6b0939166b024e6753c27ccf",
-          "title": "b5面霜高保湿滋润补水晒后修复保湿乳液霜修护烟酰胺男女士"
+          "price": 479,
+          "tao_id": "Wqq0QyQruot2BX95orGIXPVFQta-aR065jRsdzj2xvKPCg",
+          "_id": "6b0ba3c296ed83d0ebebc65e",
+          "title": "BABYGO星月围栏婴儿防护栏家用爬爬垫围栏一体游戏地垫宝宝爬行垫"
         }
       ],
-      "minPrice": 49,
-      "maxPrice": 49,
+      "minPrice": 479,
+      "maxPrice": 479,
       "diff": 0
     },
     {
-      "key": "borghese泥膜贝佳斯涂抹面膜2绿泥面膜清洁毛孔去黑头绿泥",
-      "label": "Borghese泥膜贝佳斯涂抹面膜212g*2绿泥面膜清洁毛孔去黑头绿泥",
+      "key": "babygo野餐垫户外防潮草坪露营地垫折叠便携收纳",
+      "label": "【下拉领优惠】BABYGO野餐垫户外防潮草坪露营地垫折叠便携收纳",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -4751,35 +5717,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 348,
-          "tao_id": "qeYVeORt2t4OP5R7nOhDJjHWt0-xnam6ZnsOe2eKNBuJN",
-          "_id": "6b09391f6b024e6753c27f32",
-          "title": "Borghese泥膜贝佳斯涂抹面膜212g*2绿泥面膜清洁毛孔去黑头绿泥"
+          "price": 56.05,
+          "tao_id": "jy3vAVi0tJ7GPgqOxiNDxhJte-NO46KBOfnzGVd2Bbtp",
+          "_id": "6b0ba3e096ed83d0ebebca74",
+          "title": "【下拉领优惠】BABYGO野餐垫户外防潮草坪露营地垫折叠便携收纳"
         }
       ],
-      "minPrice": 348,
-      "maxPrice": 348,
-      "diff": 0
-    },
-    {
-      "key": "coogi单肩包包女款时尚通勤斜挎包轻奢链条手提女包送生日礼物",
-      "label": "COOGI单肩包包女款时尚通勤斜挎包轻奢链条手提女包送生日礼物",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 980,
-          "tao_id": "89Z7AvmInt9NPrjpo9UOyzUbt8-oKjmO7KfBVxX7XVDUJj",
-          "_id": "6affcacdca160240d5ca31ae",
-          "title": "COOGI单肩包包女款时尚通勤斜挎包轻奢链条手提女包送生日礼物"
-        }
-      ],
-      "minPrice": 980,
-      "maxPrice": 980,
+      "minPrice": 56.05,
+      "maxPrice": 56.05,
       "diff": 0
     },
     {
@@ -4794,8 +5739,8 @@
         {
           "platform": "taobao",
           "price": 1690,
-          "tao_id": "GXGWJRrh8tYk4WA4mgU6Z9hQtJ-oKjmO7KfeemK9O5DHJA",
-          "_id": "6b092af26b024e6753c25098",
+          "tao_id": "YJ7OOYVVtptX4DnJjOauKVDh2t6-oKjmO7KfeemK9O5DHJA",
+          "_id": "6b0a98916b97bbb1bb368a3b",
           "title": "Cuisee/崔氏老花系列微笑包旅行包手提大容量无性别通勤斜跨包包"
         }
       ],
@@ -4846,27 +5791,6 @@
       "diff": 0
     },
     {
-      "key": "ecco爱步男鞋26黑武士系带休闲运动鞋舒适跑步健步800464",
-      "label": "ECCO爱步男鞋 26新款黑武士系带休闲运动鞋舒适跑步健步800464",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 542,
-          "tao_id": "wzJ2aRfgtDX50Nm0dH3PYCbtd-gPVmqnPhAG0kRXVgUGq",
-          "_id": "6b0a5b2d54a3e5bfd9b92aa4",
-          "title": "ECCO爱步男鞋 26新款黑武士系带休闲运动鞋舒适跑步健步800464"
-        }
-      ],
-      "minPrice": 542,
-      "maxPrice": 542,
-      "diff": 0
-    },
-    {
       "key": "evidensdebeauté伊菲丹第二代rich面霜3",
       "label": "【顺买】EviDenS de Beauté伊菲丹第二代rich面霜*2ml*3",
       "platformCount": 1,
@@ -4878,8 +5802,8 @@
         {
           "platform": "taobao",
           "price": 9749,
-          "tao_id": "WDp8B0Yfot2BXe4omJCX66tQta-pBam27BC2xyPGKAXcjA",
-          "_id": "6b0a605154a3e5bfd9b93c77",
+          "tao_id": "zzVDzWrhetaVQmM0QzHzDDFdt4-pBam27BC2xyPGKAXcjA",
+          "_id": "6b0b87a796ed83d0ebeb74c3",
           "title": "【顺买】EviDenS de Beauté伊菲丹第二代rich面霜*2ml*3"
         }
       ],
@@ -4888,8 +5812,8 @@
       "diff": 0
     },
     {
-      "key": "hm女装毛针织衫2026长袖针织汗布圆领休闲极简上衣1343919",
-      "label": "HM女装毛针织衫2026新款长袖针织汗布圆领休闲极简上衣1343919",
+      "key": "evorie爱得利儿童吸管杯1一2岁以上婴儿宝宝奶瓶喝水杯牛奶直饮杯",
+      "label": "evorie爱得利儿童吸管杯1一2岁以上婴儿宝宝奶瓶喝水杯牛奶直饮杯",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -4898,19 +5822,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 69.5,
-          "tao_id": "PrwMPzZi3t6aRpYoknUxZ3cPt6-4VGxArVH9YO52XNBIY",
-          "_id": "6b0a4d3f54a3e5bfd9b8fc8f",
-          "title": "HM女装毛针织衫2026新款长袖针织汗布圆领休闲极简上衣1343919"
+          "price": 88.35,
+          "tao_id": "Y957Aq8iptX4DdYqwauKV5f2t6-26GApP6IMpe9bNjMTZY",
+          "_id": "6b0ba85096ed83d0ebebd5af",
+          "title": "evorie爱得利儿童吸管杯1一2岁以上婴儿宝宝奶瓶喝水杯牛奶直饮杯"
         }
       ],
-      "minPrice": 69.5,
-      "maxPrice": 69.5,
+      "minPrice": 88.35,
+      "maxPrice": 88.35,
       "diff": 0
     },
     {
-      "key": "hm女装毛针织衫高领罗纹圆领内搭毛衣套衫堆堆领打底衫1176748",
-      "label": "HM女装毛针织衫高领罗纹圆领内搭毛衣套衫堆堆领打底衫1176748",
+      "key": "giiker计客密码机益智能玩具逻辑推理思维游戏机儿童圣诞礼物",
+      "label": "GiiKER计客超级密码机益智能玩具逻辑推理思维游戏机儿童圣诞礼物",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -4919,166 +5843,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 113,
-          "tao_id": "exJn3kmsDtdJxba5ORT639czt0-GKQ6O5Kfb8DPoe7Gu9",
-          "_id": "6b0a4d3f54a3e5bfd9b8fd0a",
-          "title": "HM女装毛针织衫高领罗纹圆领内搭毛衣套衫堆堆领打底衫1176748"
+          "price": 160.55,
+          "tao_id": "eRZ66jmCDtdJxVeqMGf62Gszt0-GKQ6O5KfbrBqKQAgCnB",
+          "_id": "6b0ba3bb96ed83d0ebebc534",
+          "title": "GiiKER计客超级密码机益智能玩具逻辑推理思维游戏机儿童圣诞礼物"
         }
       ],
-      "minPrice": 113,
-      "maxPrice": 113,
+      "minPrice": 160.55,
+      "maxPrice": 160.55,
       "diff": 0
     },
     {
-      "key": "hm女装毛针织衫气质长袖宽松休闲长开衫长款上衣毛衣外套0863595",
-      "label": "HM女装毛针织衫气质长袖宽松休闲长开衫长款上衣毛衣外套0863595",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 179,
-          "tao_id": "bqoxYp3sgtoReVWeyXHz24fQt6-GKQ6O5KfbGXbXA6nFX",
-          "_id": "6b0925f66b024e6753c24285",
-          "title": "HM女装毛针织衫气质长袖宽松休闲长开衫长款上衣毛衣外套0863595"
-        }
-      ],
-      "minPrice": 179,
-      "maxPrice": 179,
-      "diff": 0
-    },
-    {
-      "key": "hm女装棉衣冬季菱格纹棉服单排扣灯芯绒夹克巴恩风外套1282393",
-      "label": "HM女装棉衣冬季菱格纹棉服单排扣灯芯绒夹克巴恩风外套1282393",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 296,
-          "tao_id": "rJxOGZzIOtVeOQkNeKsKnKsqtZ-0vGpwkvh5NWAnbymUx6",
-          "_id": "6b0925ec6b024e6753c24058",
-          "title": "HM女装棉衣冬季菱格纹棉服单排扣灯芯绒夹克巴恩风外套1282393"
-        }
-      ],
-      "minPrice": 296,
-      "maxPrice": 296,
-      "diff": 0
-    },
-    {
-      "key": "hm女装棉衣冬季棉服保暖立领毛绒翻领外套1282366",
-      "label": "HM女装棉衣冬季棉服保暖立领毛绒翻领外套1282366",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 326,
-          "tao_id": "g4eNAD5u3t2OyZ5dW7SYq9Iatr-POon6eOfOK9mN9Qbs2",
-          "_id": "6b0a4d3f54a3e5bfd9b8fdd8",
-          "title": "HM女装棉衣冬季棉服保暖立领毛绒翻领外套1282366"
-        }
-      ],
-      "minPrice": 326,
-      "maxPrice": 326,
-      "diff": 0
-    },
-    {
-      "key": "hm女装棉衣冬季棉服保暖通勤时尚尼龙夹棉轻薄排骨外套1294649",
-      "label": "HM女装棉衣冬季棉服保暖通勤时尚尼龙夹棉轻薄排骨外套1294649",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 220,
-          "tao_id": "65Qpd98S8tGRJ7z4xwfVygCot3-pBam27BC2R08OenyTj",
-          "_id": "6b0a4d3f54a3e5bfd9b8fde7",
-          "title": "HM女装棉衣冬季棉服保暖通勤时尚尼龙夹棉轻薄排骨外套1294649"
-        }
-      ],
-      "minPrice": 220,
-      "maxPrice": 220,
-      "diff": 0
-    },
-    {
-      "key": "hm女装卫裤秋季时约松紧腰时尚宽松休闲直筒运动裤1281439",
-      "label": "HM女装卫裤秋季时约松紧腰时尚宽松休闲直筒运动裤1281439",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 65.4,
-          "tao_id": "PbKd8ZvT3t6axZGxDNTxgYCPt6-YJb6epJHBNabVnVDFRX",
-          "_id": "6b0925f66b024e6753c24379",
-          "title": "HM女装卫裤秋季时约松紧腰时尚宽松休闲直筒运动裤1281439"
-        }
-      ],
-      "minPrice": 65.4,
-      "maxPrice": 65.4,
-      "diff": 0
-    },
-    {
-      "key": "hm女装卫裤秋季松紧腰宽松中腰户外出游直筒舒适运动长裤1222211",
-      "label": "HM女装卫裤秋季松紧腰宽松中腰户外出游直筒舒适运动长裤1222211",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 70.4,
-          "tao_id": "ONxXG4RUzt6nWR2gmOuVRAfMtJ-pBam27BCRMWmVM2bTj4",
-          "_id": "6b0925d36b024e6753c23f1e",
-          "title": "HM女装卫裤秋季松紧腰宽松中腰户外出游直筒舒适运动长裤1222211"
-        }
-      ],
-      "minPrice": 70.4,
-      "maxPrice": 70.4,
-      "diff": 0
-    },
-    {
-      "key": "hm女装卫裤运动跑步健身户外直筒松紧腰加拉绒收脚裤子0932722",
-      "label": "HM女装卫裤运动跑步健身户外直筒松紧腰加拉绒收脚裤子0932722",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 143,
-          "tao_id": "Z8dBZaJu6tPDYXRYQyCJXmsVt6-D3qV9R3hPXA6dyzWc6K",
-          "_id": "6b0925f66b024e6753c242af",
-          "title": "HM女装卫裤运动跑步健身户外直筒松紧腰加拉绒收脚裤子0932722"
-        }
-      ],
-      "minPrice": 143,
-      "maxPrice": 143,
-      "diff": 0
-    },
-    {
-      "key": "hm女装卫衣2026圆领拉绒内里极简风套头上衣1243667",
-      "label": "HM女装卫衣2026圆领拉绒内里极简风套头上衣1243667",
+      "key": "hm女装卫裤休闲裤直筒加绒运动友裤松紧长裤拉绒内里裤子1193602",
+      "label": "HM女装卫裤休闲裤直筒加绒运动友裤松紧长裤拉绒内里裤子1193602",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -5088,76 +5865,13 @@
         {
           "platform": "taobao",
           "price": 139,
-          "tao_id": "064aZ9rH7t8bYmjPMqs6rGF2t6-POon6eOfOVqeyPMkc2X",
-          "_id": "6b0a4d3354a3e5bfd9b8fa47",
-          "title": "HM女装卫衣2026圆领拉绒内里极简风套头上衣1243667"
+          "tao_id": "qkK2QzP0T2t4OKm8MRDuDJNhWt0-36GWN76I0O9Ge82BT0",
+          "_id": "6b0a93916b97bbb1bb367d60",
+          "title": "HM女装卫裤休闲裤直筒加绒运动友裤松紧长裤拉绒内里裤子1193602"
         }
       ],
       "minPrice": 139,
       "maxPrice": 139,
-      "diff": 0
-    },
-    {
-      "key": "hm女装t恤2026秋季高领正肩t高翻领围巾领汗布上衣1307934",
-      "label": "HM女装T恤2026秋季新款高领正肩t高翻领围巾领汗布上衣1307934",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 87.1,
-          "tao_id": "y7dBODniRt2KO5VYRBSrOyuvtA-Q0w6kp0s9WGnzXdqFKn",
-          "_id": "6b0a4d3f54a3e5bfd9b8fd9a",
-          "title": "HM女装T恤2026秋季新款高领正肩t高翻领围巾领汗布上衣1307934"
-        }
-      ],
-      "minPrice": 87.1,
-      "maxPrice": 87.1,
-      "diff": 0
-    },
-    {
-      "key": "hm女装t恤秋季修身美式圆领休闲内搭长袖简约风打底上衣1254718",
-      "label": "HM女装T恤秋季修身美式圆领休闲内搭长袖简约风打底上衣1254718",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 87.1,
-          "tao_id": "nGjm8geTMt3jWqO6QdtA0Nt0tP-J5B6mP5haP9Vbj2Rcv2",
-          "_id": "6b0a4d3354a3e5bfd9b8fb88",
-          "title": "HM女装T恤秋季修身美式圆领休闲内搭长袖简约风打底上衣1254718"
-        }
-      ],
-      "minPrice": 87.1,
-      "maxPrice": 87.1,
-      "diff": 0
-    },
-    {
-      "key": "hm女装t恤秋季修身显瘦洋气圆领长袖内搭简约风打底上衣1254718",
-      "label": "HM女装T恤秋季修身显瘦洋气圆领长袖内搭简约风打底上衣1254718",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 89.1,
-          "tao_id": "joX3zYJi0tJ7AjzZjguNvdTJte-7np58WnswrVkNvqACVD",
-          "_id": "6b0925ec6b024e6753c241d5",
-          "title": "HM女装T恤秋季修身显瘦洋气圆领长袖内搭简约风打底上衣1254718"
-        }
-      ],
-      "minPrice": 89.1,
-      "maxPrice": 89.1,
       "diff": 0
     },
     {
@@ -5182,27 +5896,6 @@
       "diff": 0
     },
     {
-      "key": "jvce28a耳夹式蓝牙耳机2026ai开放气骨传导智能降噪运动耳机",
-      "label": "JVC E28A耳夹式蓝牙耳机2026新款AI开放气骨传导智能降噪运动耳机",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 209,
-          "tao_id": "mPQ6Mjj6IktJ7xk3oKvsrDNIot3-qkam4qkTXPkAWPv5Co4",
-          "_id": "6b09409f350cc12475446f9b",
-          "title": "JVC E28A耳夹式蓝牙耳机2026新款AI开放气骨传导智能降噪运动耳机"
-        }
-      ],
-      "minPrice": 209,
-      "maxPrice": 209,
-      "diff": 0
-    },
-    {
       "key": "la白色圆领长袖t恤男女宽松落肩重磅卫衣潮流上衣11.6",
       "label": "LA白色圆领长袖T恤男女宽松落肩重磅卫衣潮流上衣11.6",
       "platformCount": 1,
@@ -5214,13 +5907,34 @@
         {
           "platform": "taobao",
           "price": 29.9,
-          "tao_id": "4b3z9rougtNRPaQK7aUn3VuNtg-wo3mjnoHMK6raOdatdd",
-          "_id": "6b092a366b024e6753c24655",
+          "tao_id": "3Jy62yKUAtYeNzJ7kkSXN8t9tJ-wo3mjnoHMK6raOdatdd",
+          "_id": "6b0a97d76b97bbb1bb368042",
           "title": "LA白色圆领长袖T恤男女宽松落肩重磅卫衣潮流上衣11.6"
         }
       ],
       "minPrice": 29.9,
       "maxPrice": 29.9,
+      "diff": 0
+    },
+    {
+      "key": "lenovo联想小新air14轻薄便携学生商务办公游戏笔记本电脑",
+      "label": "Lenovo/联想 小新 Air14轻薄便携学生商务办公游戏笔记本电脑",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 1876,
+          "tao_id": "0v2KMVMBh7t8bYoqP38U6ref2t6-mPamBQPhWgwAjXn8tYv",
+          "_id": "6b0b8ef696ed83d0ebeb86b6",
+          "title": "Lenovo/联想 小新 Air14轻薄便携学生商务办公游戏笔记本电脑"
+        }
+      ],
+      "minPrice": 1876,
+      "maxPrice": 1876,
       "diff": 0
     },
     {
@@ -5277,13 +5991,34 @@
         {
           "platform": "taobao",
           "price": 1239,
-          "tao_id": "8zAJWWBCnt9NpG9RjyuOyZfbt8-KqV6okqUjZgq96DmH5",
-          "_id": "6b0a3d9554a3e5bfd9b8baa8",
+          "tao_id": "grqWbNmH3t2OyybAPocY8zuatr-KqV6okqUjZgq96DmH5",
+          "_id": "6b0a91fb6b97bbb1bb367222",
           "title": "MIKIHOUSE日本制学步鞋男童女宝宝稳步鞋刺绣爆炸头小黑鞋DoubleB"
         }
       ],
       "minPrice": 1239,
       "maxPrice": 1239,
+      "diff": 0
+    },
+    {
+      "key": "mshr高奢三防黑金户外男女羽绒服可拆卸连帽2026年新冬季保暖外套",
+      "label": "MSHR高奢三防黑金户外男女羽绒服可拆卸连帽2026年新冬季保暖外套",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 249,
+          "tao_id": "k3bVGAMrTYtaYO4eByzhB0dCPtJ-xnam6ZnsOmDn0K9aFJD",
+          "_id": "6b0a93896b97bbb1bb367ab1",
+          "title": "MSHR高奢三防黑金户外男女羽绒服可拆卸连帽2026年新冬季保暖外套"
+        }
+      ],
+      "minPrice": 249,
+      "maxPrice": 249,
       "diff": 0
     },
     {
@@ -5308,48 +6043,6 @@
       "diff": 0
     },
     {
-      "key": "pardus瑞豹2026极2代supersport碳纤维公路车移动大沙发2.0电变",
-      "label": "PARDUS瑞豹2026极2代SUPER SPORT碳纤维公路车移动大沙发2.0电变",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 4999,
-          "tao_id": "4DAaaBBHgtNRdmV9z3sn38TNtg-aR065jRsjwwAo2DjIgw",
-          "_id": "6afe5ffffa155355991ac579",
-          "title": "PARDUS瑞豹2026极2代SUPER SPORT碳纤维公路车移动大沙发2.0电变"
-        }
-      ],
-      "minPrice": 4999,
-      "maxPrice": 4999,
-      "diff": 0
-    },
-    {
-      "key": "piva派威gs3pro平板转接器typec转接口4合1转换器耳机60w快充吃鸡游戏适用于苹果17ipadpro手机转换头",
-      "label": "Piva派威GS3pro平板转接器typec转接口4合1转换器3.5mm耳机60W快充吃鸡游戏适用于苹果17ipadpro手机转换头",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 108,
-          "tao_id": "rX0BmOQvUOtVe3NVORbsKnyUqtZ-rXaYmPXUM7OnJV3Js9",
-          "_id": "6b0a696454a3e5bfd9b95b33",
-          "title": "Piva派威GS3pro平板转接器typec转接口4合1转换器3.5mm耳机60W快充吃鸡游戏适用于苹果17ipadpro手机转换头"
-        }
-      ],
-      "minPrice": 108,
-      "maxPrice": 108,
-      "diff": 0
-    },
-    {
       "key": "ponchioe半高领德绒打底衫男秋季长袖t恤高级感美式卫衣",
       "label": "[两件装]ponchioe半高领德绒打底衫男秋季长袖t恤高级感美式卫衣",
       "platformCount": 1,
@@ -5361,8 +6054,8 @@
         {
           "platform": "taobao",
           "price": 79,
-          "tao_id": "9z9YvwGyFBtOD9M9w9GuZW8uQt6-7np58WnsOarA4Xg8hV4",
-          "_id": "6b0a519254a3e5bfd9b90486",
+          "tao_id": "Pv2aOdYt3t6aRq7PkPHxZktPt6-7np58WnsOarA4Xg8hV4",
+          "_id": "6b0a97e16b97bbb1bb3682ce",
           "title": "[两件装]ponchioe半高领德绒打底衫男秋季长袖t恤高级感美式卫衣"
         }
       ],
@@ -5382,8 +6075,8 @@
         {
           "platform": "taobao",
           "price": 99,
-          "tao_id": "44mGOnVUgtNRPaQx8mcn3PFNtg-OqmzjwqU0GoZAoXKiN7",
-          "_id": "6b092a546b024e6753c24a30",
+          "tao_id": "Q0gjN0w6HQtB0WqrR53HW3mTatQ-OqmzjwqU0GoZAoXKiN7",
+          "_id": "6b0a97ec6b97bbb1bb36846a",
           "title": "ponchioe冲锋夹克男女三合一可拆卸外套秋冬季户外防风防水登山服"
         }
       ],
@@ -5392,8 +6085,8 @@
       "diff": 0
     },
     {
-      "key": "seanlee跳跳板家用室内原地跑步超慢跑垫家用减震指压板健身器材",
-      "label": "SEANLEE跳跳板家用室内原地跑步超慢跑垫家用减震指压板健身器材",
+      "key": "stoll斯托尔髌骨带护膝女专业级运动膝盖损伤徒步羽毛球跑步男士",
+      "label": "stoll斯托尔髌骨带护膝女专业级运动膝盖损伤徒步羽毛球跑步男士",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -5402,19 +6095,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 398,
-          "tao_id": "Rg5vWkGOCZtjJ34Zap2ukD9HMt6-gPVmqnPhAGjAekaZIGz",
-          "_id": "6b0a64bf54a3e5bfd9b9449b",
-          "title": "SEANLEE跳跳板家用室内原地跑步超慢跑垫家用减震指压板健身器材"
+          "price": 139,
+          "tao_id": "j8rv57JS0tJ7Gx94MxiND9HJte-rXaYmPXUbRDPVOaVIkV",
+          "_id": "6b0b8c3396ed83d0ebeb81d2",
+          "title": "stoll斯托尔髌骨带护膝女专业级运动膝盖损伤徒步羽毛球跑步男士"
         }
       ],
-      "minPrice": 398,
-      "maxPrice": 398,
+      "minPrice": 139,
+      "maxPrice": 139,
       "diff": 0
     },
     {
-      "key": "senma森马超迁皮透气百搭防滑跑步小白潮男鞋厚底增高板鞋",
-      "label": "SENMA/森马超迁皮透气百搭防滑跑步小白潮男鞋厚底增高爆款板鞋",
+      "key": "toi图益我的第一套桌游儿童思维训练数独桌面游戏猪玩具吃饭智能",
+      "label": "toi图益我的第一套桌游儿童思维训练数独桌面游戏猪玩具吃饭智能",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -5423,14 +6116,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 189,
-          "tao_id": "djjPR2AQsZt3vj6dKzvs2AjCet3-v6nmKo6I82VXonw0Id6",
-          "_id": "6b0a5b3a54a3e5bfd9b92c2d",
-          "title": "SENMA/森马超迁皮透气百搭防滑跑步小白潮男鞋厚底增高爆款板鞋"
+          "price": 54.8,
+          "tao_id": "KqaJYkqKS3toVJDB7mvsON2sJtW-qkam4qkTXxVpep2bs7",
+          "_id": "6b0ba3e096ed83d0ebebcb15",
+          "title": "toi图益我的第一套桌游儿童思维训练数独桌面游戏猪玩具吃饭智能"
         }
       ],
-      "minPrice": 189,
-      "maxPrice": 189,
+      "minPrice": 54.8,
+      "maxPrice": 54.8,
       "diff": 0
     },
     {

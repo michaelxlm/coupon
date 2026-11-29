@@ -40,7 +40,7 @@ const SITES = [
     tagline: '纯静态、免登录的在线小工具集合', group: 'tool', type: 'tool',
     brand: '#6366f1', icp: '京ICP备18062653号-23', adQuota: 1,
     about: '/about.html', privacy: '/about.html#privacy', sitemap: '/sitemap.xml',
-    source: '工具在浏览器本地运算，除统计外不上传输入内容。',
+    source: '文本工具在浏览器本地运算；IP 查询会请求中台及其数据提供方。',
     update: '工具按需增补，修复后直接发布新版本。',
   },
   {

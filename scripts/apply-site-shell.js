@@ -121,7 +121,7 @@ const EN_SITE_COPY = {
   },
   'fangkelianmeng.com': {
     name: 'Visitor Toolbox', tagline: 'A static collection of browser tools with no login',
-    source: 'Tools run locally in the browser; input is not uploaded except for anonymous analytics.',
+    source: 'Text tools run locally; IP lookups send the requested address to the API and its data providers.',
     update: 'Tools are added as needed and published directly after fixes.',
   },
   'img.fangkelianmeng.com': {
@@ -317,9 +317,13 @@ function renderAbout(site, lang) {
     { ico: '🔄', zh: '内容与更新', en: 'Content & updates', val: site.update },
     { ico: '📚', zh: '数据来源', en: 'Data sources', val: site.source },
     { ico: '🍪', zh: '隐私与 Cookie', en: 'Privacy & cookies',
-      val: isEn
-        ? 'No account required. Only local storage is used for theme and favourites; anonymous analytics measure traffic.'
-        : '本站不要求注册、不收集账号信息；仅使用本地存储保存主题与收藏偏好，统计用于了解访问量。' },
+      val: site.key === 'visitor'
+        ? (isEn
+          ? 'No account is required and the tool does not build a lookup history. Theme and favourites use local storage; IP results use page memory, session storage and short-lived server-side caching. Anonymous analytics measure traffic.'
+          : '本站不要求注册、不建立查询历史；主题与收藏偏好使用本地存储，IP 结果使用页面内存、会话存储和服务端短期缓存，统计用于了解访问量。')
+        : (isEn
+          ? 'No account required. Only local storage is used for theme and favourites; anonymous analytics measure traffic.'
+          : '本站不要求注册、不收集账号信息；仅使用本地存储保存主题与收藏偏好，统计用于了解访问量。') },
     { ico: '⚠️', zh: '免责声明', en: 'Disclaimer',
       val: site.disclaimer || (isEn
         ? 'Content is for reference only. Third-party data and prices are subject to the source page.'

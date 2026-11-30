@@ -49,6 +49,7 @@ const SITE_KEY = arg('site') || path.basename(ROOT);
 const SITE = R.get(SITE_KEY);
 
 const CSS_FILE = path.join(ROOT, 'assets', 'css', 'site-shell.css');
+const UI_CSS_FILE = path.join(ROOT, 'assets', 'css', 'ui-baseline.css');
 const JS_FILE = path.join(ROOT, 'assets', 'js', 'site-shell.js');
 const HUB_FILE = path.join(ROOT, 'sites.html');
 const SITEMAP_FILE = path.join(ROOT, 'sitemap.xml');
@@ -89,6 +90,17 @@ function hashOf(files) {
   const h = crypto.createHash('sha256');
   files.forEach(f => { if (fs.existsSync(f)) h.update(fs.readFileSync(f)); });
   return h.digest('hex').slice(0, 10);
+}
+
+// WO-358：共享展示层资源也使用文件名内容哈希，不再下发 ?v= 查询串。
+function fingerprintAsset(file) {
+  const buf = fs.readFileSync(file);
+  const hash = crypto.createHash('sha256').update(buf).digest('base64url').slice(0, 10);
+  const ext = path.extname(file);
+  const stem = ext ? path.basename(file, ext) : path.basename(file);
+  const dest = path.join(path.dirname(file), stem + '.' + hash + (ext || ''));
+  if (!CHECK && !DRY && (!fs.existsSync(dest) || !fs.readFileSync(dest).equals(buf))) fs.copyFileSync(file, dest);
+  return '/' + path.relative(ROOT, dest).replace(/\\/g, '/');
 }
 
 function htmlFiles(dir) {
@@ -195,16 +207,17 @@ function sisterView(item, lang) {
   return { url: item.url, label: view.name + ' · ' + view.domain };
 }
 
-function renderCss(v) {
-  return block('css', '<link rel="stylesheet" href="/assets/css/site-shell.css?v=' + v + '" data-site-shell="css">');
+function renderCss(refs) {
+  return block('css', '<link rel="stylesheet" href="' + refs.css + '" data-site-shell="css">\n' +
+    '<link rel="stylesheet" href="' + refs.ui + '" data-ui-baseline="css">');
 }
-function renderRuntime(cfg, v, lang) {
+function renderRuntime(cfg, refs, lang) {
   const json = JSON.stringify(cfg).replace(/</g, '\\u003c');
   const cfgTag = '<script id="site-shell-config" type="application/json">' + json + '</' + 'script>';
   // 小程序码配置与 Site Shell 同源，避免完整构建重生成 HTML 后丢失；英文页按 WO-140 不加载。
   const mpCfg = lang === 'en' ? '' : '<script>window.MpSlotConfig={site:' + JSON.stringify(cfg.mpSite) + '};</script>\n';
   return block('runtime', cfgTag + '\n' + mpCfg +
-    '<script src="/assets/js/site-shell.js?v=' + v + '" data-site-shell="js" defer></' + 'script>');
+    '<script src="' + refs.js + '" data-site-shell="js" defer></' + 'script>');
 }
 
 function legacyNav(legacy, site, lang) {
@@ -395,7 +408,7 @@ function renderHubMpRuntime(existingHub) {
   return hit ? hit[0] : '<script src="/assets/js/mp-slot.js" defer></script>';
 }
 
-function renderHub(site, cfg, v, hasEnHub, existingHub) {
+function renderHub(site, cfg, refs, hasEnHub, existingHub) {
   const themeLegacy = {
     aiWeb: ['theme', 'cs-color-tool:theme'],
     'color-tool': ['theme', 'cs-color-tool:theme'],
@@ -424,7 +437,7 @@ function renderHub(site, cfg, v, hasEnHub, existingHub) {
     '<title>全部站点 · 站群导航</title>\n' +
     '<meta name="description" content="九站站群导航：工具、内容、画廊与选车站点一览。">\n' +
     '<link rel="canonical" href="' + canonical + '">' + (alternates ? '\n' + alternates : '') + '\n' +
-    renderCss(v) + '\n' + navSeamless + '\n' +
+    renderCss(refs) + '\n' + navSeamless + '\n' +
     '</head>\n<body class="ss-hub" data-site-shell-hub="1">\n' +
     '<main class="ss-hub-main">\n  <header class="ss-hub-head">' +
     '<a class="ss-hub-back" href="/">← 返回 ' + esc(site.name) + '</a>' +
@@ -432,7 +445,7 @@ function renderHub(site, cfg, v, hasEnHub, existingHub) {
     '  <ul class="ss-hub-grid">\n' + cards + '\n  </ul>\n' +
     '  <p class="ss-hub-foot">© ' + new Date().getFullYear() + ' ' + esc(site.name) +
     ' · <a href="' + esc(site.about) + '">关于</a> · <a href="' + esc(site.sitemap) + '">站点地图</a></p>\n' +
-    '</main>\n' + renderRuntime(cfg, v, 'zh') + '\n' + mpRuntime + '\n</body>\n</html>\n';
+    '</main>\n' + renderRuntime(cfg, refs, 'zh') + '\n' + mpRuntime + '\n</body>\n</html>\n';
 }
 
 function replaceOrInsert(html, kind, body, anchorRe) {
@@ -492,26 +505,103 @@ function injectAbout(html, site, lang) {
   return html.replace(/<\/body>/i, mm => body + '\n' + mm);
 }
 
+function normalizeViewport(html) {
+  const tag = '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">';
+  const re = /<meta\b[^>]*\bname\s*=\s*["']viewport["'][^>]*>/i;
+  if (re.test(html)) return html.replace(re, tag);
+  if (/<meta\b[^>]*charset[^>]*>/i.test(html)) return html.replace(/<meta\b[^>]*charset[^>]*>/i, m => m + '\n' + tag);
+  return html.replace(/<head[^>]*>/i, m => m + '\n' + tag);
+}
+
+function renderErrorPage(site, cfg, refs, status, sourceDigest) {
+  const copy = status === 404
+    ? ['页面不存在', '您访问的页面不存在或已迁移，请返回首页继续浏览。']
+    : ['服务暂时不可用', '服务暂时无法完成请求，请稍后重试或返回首页。'];
+  const tokens = site.key === 'color-tool' ? '/tokens.css' : '/assets/css/tokens.css';
+  return '<!doctype html>\n<html lang="zh-CN" data-theme-default="light">\n<head>\n' +
+    '<meta charset="utf-8">\n' + normalizeViewport('<head>\n</head>').replace(/<\/?head>/g, '') + '\n' +
+    PARTIALS.renderThemeBoot({ legacy: [ '__theme', 'theme' ] }) + '\n' +
+    '<title>' + status + ' · ' + esc(copy[0]) + ' | ' + esc(site.name) + '</title>\n' +
+    '<meta name="robots" content="noindex,follow">\n' +
+    '<meta name="description" content="' + esc(copy[1]) + '">\n' +
+    (sourceDigest ? '<meta name="xuyiheng-source-digest" content="' + esc(sourceDigest) + '">\n' : '') +
+    '<link rel="stylesheet" href="' + tokens + '">\n' + renderCss(refs) + '\n</head>\n<body data-page="' + status + '">\n' +
+    '<main id="main" class="section"><div class="container">\n' +
+    '<h1>' + status + ' · ' + esc(copy[0]) + '</h1>\n<p>' + esc(copy[1]) + '</p>\n' +
+    '<p><a class="btn" href="/">返回首页</a> <a class="btn btn-ghost" href="' + esc(site.sitemap) + '">查看站点地图</a></p>\n' +
+    '</div></main>\n' + renderRuntime(cfg, refs, 'zh') + '\n</body>\n</html>\n';
+}
+
+function ensureErrorPage(site, cfg, refs, status) {
+  const file = path.join(ROOT, status + '.html');
+  // 404 必须覆盖 prerender 的完整业务页，避免错误页加载 tracker / 广告 / 工具内核。
+  // 50x 仍只在缺失时生成，保留合法的手写覆盖。
+  let sourceDigest = '';
+  if (status === 404 && fs.existsSync(file)) {
+    const current = fs.readFileSync(file, 'utf8');
+    const match = current.match(/name=["']xuyiheng-source-digest["'][^>]*content=["']([^"']+)["']/i);
+    if (match) sourceDigest = match[1];
+  }
+  const shouldWrite = !CHECK && !DRY && (status === 404 || !fs.existsSync(file));
+  if (shouldWrite) fs.writeFileSync(file, renderErrorPage(site, cfg, refs, status, sourceDigest), 'utf8');
+  return file;
+}
+
 function injectHtml(html, ctx) {
-  let out = html;
-  out = replaceOrInsert(out, 'css', renderCss(ctx.v), /<\/head>/i);
-  out = replaceOrInsert(out, 'runtime', renderRuntime(ctx.cfg, ctx.v, ctx.lang), /<\/body>/i);
-  if (!ctx.isHub) {
+  let out = normalizeViewport(html);
+  if (ctx.isError) out = out.replace(/<body(\s[^>]*)?>/i, tag => /data-site-shell-error=/.test(tag) ? tag : tag.replace(/>$/, ' data-site-shell-error="1">'));
+  out = replaceOrInsert(out, 'css', renderCss(ctx.refs), /<\/head>/i);
+  out = replaceOrInsert(out, 'runtime', renderRuntime(ctx.cfg, ctx.refs, ctx.lang), /<\/body>/i);
+  if (!ctx.isHub && !ctx.isError) {
     out = injectFooter(out, ctx.site, ctx.cfg, ctx.lang);
     if (ctx.isAbout) out = injectAbout(out, ctx.site, ctx.lang);
   }
   return out;
 }
 
+function sitemapLoc(entry) {
+  const match = /<loc>\s*([^<]+?)\s*<\/loc>/i.exec(entry);
+  return match ? match[1].replace(/&amp;/g, '&') : '';
+}
+
+function ensureSitemapLastmod(entry, value) {
+  const re = /<lastmod\b[^>]*>[\s\S]*?<\/lastmod>/i;
+  const match = re.exec(entry);
+  if (match && /^\s*\d{4}-\d{2}-\d{2}/.test(match[0].replace(/<[^>]+>/g, ''))) return entry;
+  if (match) return entry.replace(re, '<lastmod>' + value + '</lastmod>');
+  return entry.replace(/(<loc>\s*[^<]+?\s*<\/loc>)/i, '$1\n    <lastmod>' + value + '</lastmod>');
+}
+
 function injectSitemap(site) {
   if (!fs.existsSync(SITEMAP_FILE)) return false;
   const raw = fs.readFileSync(SITEMAP_FILE, 'utf8');
-  const entry = block('sitemap',
-    '<url><loc>https://' + site.domain + R.HUB_PATH + '</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>');
-  let out;
-  if (mkRe('sitemap').test(raw)) out = raw.replace(mkRe('sitemap'), () => entry);
-  else if (/<\/urlset>/i.test(raw)) out = raw.replace(/<\/urlset>/i, mm => entry + '\n' + mm);
-  else return false;
+  if (!/<\/urlset>/i.test(raw)) return false;
+  const target = 'https://' + site.domain + R.HUB_PATH;
+  const fallbackDate = fs.existsSync(HUB_FILE)
+    ? fs.statSync(HUB_FILE).mtime.toISOString().slice(0, 10)
+    : new Date().toISOString().slice(0, 10);
+  // 先展开旧标记块，再按 loc 全局去重，避免 SITE-SHELL 追加造成重复 URL。
+  let out = raw.replace(/<!-- SITE-SHELL:SITEMAP:START -->[\s\S]*?<!-- SITE-SHELL:SITEMAP:END -->/gi,
+    match => match.replace(M.sitemap[0], '').replace(M.sitemap[1], ''));
+  const seen = new Set();
+  let hubEntry = '';
+  out = out.replace(/<url\b[\s\S]*?<\/url>/gi, (entry) => {
+    const loc = sitemapLoc(entry);
+    if (!loc) return entry;
+    if (loc === target) {
+      if (hubEntry) return '';
+      hubEntry = ensureSitemapLastmod(entry, fallbackDate);
+      return '';
+    }
+    if (seen.has(loc)) return '';
+    seen.add(loc);
+    return entry;
+  });
+  if (!hubEntry) {
+    hubEntry = '<url><loc>' + target + '</loc><lastmod>' + fallbackDate
+      + '</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>';
+  }
+  out = out.replace(/<\/urlset>/i, block('sitemap', hubEntry) + '\n</urlset>');
   if (out === raw) return false;
   if (!DRY) fs.writeFileSync(SITEMAP_FILE, out, 'utf8');
   return true;
@@ -524,12 +614,16 @@ function main() {
     process.exit(2);
   }
   const cfg = R.configFor(SITE.key);
-  const missing = [CSS_FILE, JS_FILE].filter(f => !fs.existsSync(f));
+  const missing = [CSS_FILE, UI_CSS_FILE, JS_FILE].filter(f => !fs.existsSync(f));
   if (missing.length) {
     console.error('✗ 缺少共享资源：' + missing.map(f => path.relative(ROOT, f)).join(', ') + '（先跑 sync-shell.js）');
     process.exit(2);
   }
-  const v = hashOf([CSS_FILE, JS_FILE]);
+  const refs = { css: fingerprintAsset(CSS_FILE), ui: fingerprintAsset(UI_CSS_FILE), js: fingerprintAsset(JS_FILE) };
+  const errorFiles = [
+      ensureErrorPage(SITE, cfg, refs, 404),
+      ensureErrorPage(SITE, cfg, refs, 500),
+    ];
   const files = htmlFiles(ROOT);
   const problems = [];
   let changed = 0, skipped = 0;
@@ -539,16 +633,18 @@ function main() {
     const raw = fs.readFileSync(file, 'utf8');
     if (!isFullDocument(raw)) { skipped++; continue; }
     const ctx = {
-      site: SITE, cfg: cfg, v: v, lang: langOf(raw),
-      isHub: isHubPage(rel), isAbout: isAboutPage(rel),
+      site: SITE, cfg: cfg, refs, lang: langOf(raw),
+      isHub: isHubPage(rel), isAbout: isAboutPage(rel), isError: /^(?:404|500)\.html$/.test(rel),
     };
 
     if (CHECK) {
-      const need = ctx.isHub ? ['css', 'runtime'] : ['css', 'runtime', 'footer'];
-      if (!ctx.isHub && ctx.isAbout) need.push('about');
+      const need = ctx.isHub || ctx.isError ? ['css', 'runtime'] : ['css', 'runtime', 'footer'];
+      if (!ctx.isHub && !ctx.isError && ctx.isAbout) need.push('about');
       need.forEach(k => { if (!mkRe(k).test(raw)) problems.push(rel + ' 缺 ' + k + ' 标记块'); });
       const cssHits = raw.split(M.css[0]).length - 1;
       if (cssHits > 1) problems.push(rel + ' CSS 标记重复');
+      if (!/name=["']viewport["'][^>]*viewport-fit=cover/i.test(raw)) problems.push(rel + ' viewport 缺 viewport-fit=cover');
+      if (!raw.includes('data-ui-baseline="css"')) problems.push(rel + ' 缺共享 UI 基线');
       continue;
     }
 
@@ -562,11 +658,19 @@ function main() {
 
   if (CHECK) {
     if (!fs.existsSync(HUB_FILE)) problems.push('缺站群页 sites.html');
+    if (errorFiles.some(file => !fs.existsSync(file))) problems.push('缺共享 404/500 品牌错误页');
     if (fs.existsSync(SITEMAP_FILE)) {
       const sm = fs.readFileSync(SITEMAP_FILE, 'utf8');
       // sitemapindex / 非 urlset 结构不写入，也不视为违规
-      if (sm.indexOf('/urlset') !== -1 && !mkRe('sitemap').test(sm)) {
-        problems.push('sitemap.xml 缺 SITE-SHELL:SITEMAP 条目');
+      if (sm.indexOf('/urlset') !== -1) {
+        if (!mkRe('sitemap').test(sm)) problems.push('sitemap.xml 缺 SITE-SHELL:SITEMAP 条目');
+        const entries = sm.match(/<url\b[\s\S]*?<\/url>/gi) || [];
+        const locs = entries.map(sitemapLoc).filter(Boolean);
+        if (new Set(locs).size !== locs.length) problems.push('sitemap.xml 存在重复 loc');
+        const target = 'https://' + SITE.domain + R.HUB_PATH;
+        const hub = entries.filter(entry => sitemapLoc(entry) === target);
+        if (hub.length !== 1) problems.push('sitemap.xml /sites.html 必须恰好 1 条');
+        else if (!/<lastmod\b[^>]*>\d{4}-\d{2}-\d{2}/i.test(hub[0])) problems.push('sitemap.xml /sites.html 缺有效 lastmod');
       }
     }
     if (problems.length) {
@@ -580,7 +684,7 @@ function main() {
   }
 
   const existingHub = fs.existsSync(HUB_FILE) ? fs.readFileSync(HUB_FILE, 'utf8') : '';
-  const hubHtml = renderHub(SITE, cfg, v, fs.existsSync(path.join(ROOT, 'en', 'sites.html')), existingHub);
+  const hubHtml = renderHub(SITE, cfg, refs, fs.existsSync(path.join(ROOT, 'en', 'sites.html')), existingHub);
   const hubChanged = existingHub !== hubHtml;
   if (hubChanged && !DRY) fs.writeFileSync(HUB_FILE, hubHtml, 'utf8');
   const smChanged = DRY ? false : injectSitemap(SITE);
@@ -588,8 +692,8 @@ function main() {
   console.log('[' + (DRY ? 'dry' : 'done') + '] ' + SITE_KEY +
     ' · HTML ' + (files.length - skipped) + ' 页（改写 ' + changed + '）· 跳过非完整文档 ' + skipped +
     ' · sites.html ' + (hubChanged ? '写入' : '未变') + ' · sitemap ' + (smChanged ? '写入' : '未变') +
-    ' · 资源版本 ' + v);
+    ' · 资源版本 ' + hashOf([CSS_FILE, UI_CSS_FILE, JS_FILE]));
 }
 
 if (require.main === module) main();
-module.exports = { run: main, renderRuntime, renderHub };
+module.exports = { run: main, renderRuntime, renderHub, renderErrorPage, normalizeViewport };

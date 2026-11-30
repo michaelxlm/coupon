@@ -46,14 +46,14 @@ const ROOT = path.resolve(__dirname, '..');
 const CAT_DIR = path.join(ROOT, 'cat');
 const GUIDES_DIR = path.join(ROOT, 'guides');
 
-// M4 方案A（WO-227~230）：构建期读取中台下发的已采纳 SEO 增强建议（sites.coupon）。
+// M4 方案A（WO-227~230）：构建期读取中台下发的已采纳 SEO 增强建议（优先 sites.coupon，缺失回退 sites['*']）。
 // fail-soft：文件缺失/坏 JSON 返回空数组，不阻断构建（与本站整体 fail-soft 口径一致）。
 function readSeoEnhanceLd() {
   try {
     const full = path.join(ROOT, 'data', 'seo-enhance.json');
     if (!fs.existsSync(full)) return [];
     const json = JSON.parse(fs.readFileSync(full, 'utf8'));
-    const site = json && json.sites && json.sites.coupon;
+    const site = (json && json.sites && json.sites.coupon) || (json && json.sites && json.sites['*']);
     return (site && Array.isArray(site.ld)) ? site.ld : [];
   } catch (e) {
     return [];

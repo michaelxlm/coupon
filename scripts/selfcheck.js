@@ -5,7 +5,7 @@
  *   - 静态页 chrome 标记齐全（CHROME:HEADER/FOOTER 未丢，防 shared 同步断裂）
  *   - 兜底快照存在且为合法 JSON（运行时回退的数据源）
  *   - 指纹已生效（HTML 内不应残留手工 ?v=，应由 fingerprint 改写为哈希名）
- *   - 商家信息结构化数据「宁缺毋错」（check-jsonld：Product 缺 image / offers 缺有效 price 即阻断）
+ *   - 结构化数据「宁缺毋错」（check-jsonld：聚合站禁止 Product/Offer/MerchantListing）
  * 退出码：关键项失败 exit 1；仅警告项 exit 0（不阻断部署）。
  * 用法：node scripts/selfcheck.js
  * ========================================================================== */
@@ -111,7 +111,7 @@ if (pFiles.length) {
   ok('/p/* 详情页壳 ' + pFiles.length + ' 张，snapshot.detailIds=' + snapDetailIds.length
     + (stale > 0 ? '（历史残留 ' + stale + ' 张，不影响访问）' : ''));
   if (missing.length) {
-    warn('snapshot.detailIds 有 ' + missing.length + ' 个 id 缺详情页（应由 nginx /p/ 回退壳兑着）：'
+    warn('snapshot.detailIds 有 ' + missing.length + ' 个 id 缺静态详情页（nginx 可回退，但不得写入 sitemap）：'
       + missing.slice(0, 3).join(', ') + (missing.length > 3 ? ' 等' : ''));
   }
 } else {
@@ -261,11 +261,11 @@ function firstJsonLdValid(file) {
   else err('未发现 topic/* 场景导购页（WO-125 构建产物缺失）');
 }
 
-// 10) 商家信息结构化数据「宁缺毋错」门禁（Search Console 严重问题回归防线）
+// 10) 聚合站结构化数据门禁（禁止商品/报价节点，防止 Search Console 商家信息警告）
 {
   const problems = require('./check-jsonld')(); // 违例明细由 check-jsonld 自行打印
-  if (problems.length) err('商家信息结构化数据 ' + problems.length + ' 处违例（上游少字段时应整块不写 Product/offers，而非写残缺字段）');
-  else ok('商家信息结构化数据合规（Product 均有绝对 image，offers 均为正数 price + priceCurrency）');
+  if (problems.length) err('结构化数据 ' + problems.length + ' 处违例（聚合站不得输出 Product/Offer/MerchantListing）');
+  else ok('结构化数据合规（无商品商家节点）');
 }
 
 // 11) WO-261 首页脚本合并/次屏懒加载：bundle 必须存在、首页必须只引用 bundle（防散装脚本回潮）

@@ -34,7 +34,7 @@ const { COUPON_SITE } = require('./site-config'); // 站点导航单一源（bui
 const NAV = require('@xuyiheng/static-build-kit/shared-navigation'); // WO-93：原生导航无缝化（Speculation Rules 预取 + View Transitions）单一源（WO-164 ④ 私有包化）
 const { buildTopics } = require('./build-topics'); // WO-125：AI 场景导购 + 实时比价落地页（复用本次快照对象预渲染）
 const { buildCommercial } = require('./build-commercial'); // WO-121：高商业意图省钱攻略长尾页（复用 build-topics 同口径助手）
-const LD = require('./product-ld'); // 商家信息「宁缺毋错」：券 Product/Offer 节点的单一口径（Search Console 严重问题源头防护）
+const LD = require('./product-ld'); // 聚合站只输出列表项，并过滤远程建议中的 Product/MerchantListing
 const Q = require('../assets/js/coupon-quality.js'); // 券质量单一事实源：无券过滤 / 去重 / 过期 / 标题归一
 // WO-197：首屏主题 boot 改由 shared-partials 单源生成 —— 必须先把 auto 解析成 light/dark 再落 data-theme
 const THEME_BOOT = P.renderThemeBoot({ legacy: ['__theme'] });
@@ -54,7 +54,9 @@ function readSeoEnhanceLd() {
     if (!fs.existsSync(full)) return [];
     const json = JSON.parse(fs.readFileSync(full, 'utf8'));
     const site = (json && json.sites && json.sites.coupon) || (json && json.sites && json.sites['*']);
-    return (site && Array.isArray(site.ld)) ? site.ld : [];
+    return (site && Array.isArray(site.ld))
+      ? site.ld.map(LD.sanitizeSeoEnhanceLd).filter(Boolean)
+      : [];
   } catch (e) {
     return [];
   }
@@ -287,21 +289,8 @@ function renderGridHtml(list) {
 }
 
 function jsonLd(list, name, url) {
-  const items = list.slice(0, 20).map((c, i) => {
-    const link = cardLink(c) || url;
-    const product = LD.buildProductNode({
-      name: c.title || '优惠券',
-      image: c.pict_url,
-      price: c.price,
-      url: link,
-      description: (c.title ? c.title + '。' : '') + '京东/淘宝等平台联盟实时优惠，先领券再下单更省。',
-      availability: 'https://schema.org/InStock',
-    });
-    // 快照缺合法图片或真实到手价 → 不写残缺 Product（那是严重问题），ListItem 降级为只带 url + name
-    return product
-      ? { '@type': 'ListItem', position: i + 1, url: link, item: product }
-      : { '@type': 'ListItem', position: i + 1, name: c.title || '优惠券', url: link };
-  });
+  // 本站只聚合第三方优惠，不销售商品；声明 Product 会要求品牌、GTIN、配送与退货等商家事实。
+  const items = list.slice(0, 20).map((c, i) => LD.buildCouponListItem(c, i + 1, cardLink(c) || url));
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -690,20 +679,17 @@ function detailPageShell(c, related) {
   const title = `${c.title || '优惠券'}${off > 0 ? (' 满' + quota + '减' + off) : ''}${price > 0 ? (' 到手¥' + price) : ''} · 券详情 | 小满券仓`;
   const desc = `${c.title || '优惠券'}${off > 0 ? ('，当前券力度 满' + quota + '减' + off) : ''}${price > 0 ? ('，到手约 ¥' + price) : ''}。查看价格走势、订阅降价提醒，先领券再下单更省；最终优惠以商家活动页为准。`;
   const exLabel = expireLabel(c);
-  // 「宁缺毋错」：无合法图片则整块不写 Product（只留面包屑），无真实到手价则不写 offers；
-  // 旧写法 image: img || undefined / price: price || undefined 会留下「有节点无字段」的严重问题形态
-  const product = LD.buildProductNode({
-    context: 'https://schema.org',
+  // 优惠详情是联盟跳转导购页，不是本站销售的商品；不冒充卖家，也不输出缺字段的 Product。
+  const page = {
+    '@context': 'https://schema.org', '@type': 'CollectionPage',
     name: c.title || '优惠券',
-    image: img,
-    price: price,
-    url: url,
     description: desc,
-    availability: 'https://schema.org/InStock',
-    seller: { '@type': 'Organization', name: '小满券仓' },
-  });
+    url,
+    inLanguage: 'zh-CN',
+    isPartOf: { '@type': 'WebSite', name: '小满券仓', url: SITE_URL },
+  };
   const ld = JSON.stringify([
-    ...(product ? [product] : []),
+    page,
     {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [
@@ -1327,9 +1313,11 @@ function guidePageShell(a, others, detailIdMap) {
 
 function writeSitemap(slugs, detailIds, guideSlugs, topicSlugs, buySlugs) {
   const lm = todayIso();
+  const month = new Date(Date.now() + 8 * 3600 * 1000).getUTCMonth() + 1;
   const urls = [
     ['/', '1.0', 'daily'],
-    ['/double11.html', '0.95', 'daily'],
+    // 与 applyD11Archive 同源：非大促档期 noindex 的页面不得进入 sitemap。
+    ...(month === 10 || month === 11 ? [['/double11.html', '0.95', 'daily']] : []),
     ['/browse.html', '0.9', 'daily'],
     ['/rank.html', '0.9', 'daily'],
     ['/category.html', '0.8', 'weekly'],
@@ -1338,7 +1326,12 @@ function writeSitemap(slugs, detailIds, guideSlugs, topicSlugs, buySlugs) {
   for (const t of (topicSlugs || [])) urls.push(['/topic/' + t + '.html', '0.65', 'daily']);
   for (const b of (buySlugs || [])) urls.push(['/buy/' + b + '.html', '0.7', 'daily']);
   urls.push(['/drops.html', '0.9', 'daily']);
-  for (const id of (detailIds || [])) urls.push(['/p/' + id + '.html', '0.6', 'daily']);
+  // 只提交真实存在且可索引的静态详情页；动态回退壳始终 noindex，不能进 sitemap。
+  for (const id of (detailIds || [])) {
+    if (!/^[0-9a-fA-F]{24}$/.test(String(id))) continue;
+    if (!fs.existsSync(path.join(P_DIR, id + '.html'))) continue;
+    urls.push(['/p/' + id + '.html', '0.6', 'daily']);
+  }
   urls.push(['/guides.html', '0.5', 'weekly']);
   for (const g of (guideSlugs || [])) urls.push(['/guides/' + g + '.html', '0.5', 'weekly']);
   urls.push(['/guide.html', '0.6', 'monthly']);
@@ -1355,7 +1348,7 @@ function writeSitemap(slugs, detailIds, guideSlugs, topicSlugs, buySlugs) {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
   try {
     fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
-    console.log('[build] sitemap.xml 已刷新（' + urls.length + ' 条 URL，lastmod=' + lm + '）');
+    console.log('[build] sitemap.xml 已刷新（' + urls.length + ' 条 URL，静态详情 ' + urls.filter(u => u[0].startsWith('/p/')).length + ' 条，lastmod=' + lm + '）');
   } catch (e) { console.warn('[build] 写 sitemap.xml 失败（忽略）：', e.message); }
 }
 
@@ -1719,7 +1712,12 @@ async function run() {
   writeSitemap(categories.map(c => c.slug), detailIds, guideSlugs, topicSlugs, buySlugs);
 }
 
-run().catch(err => {
-  // 兜底：脚本任何未捕获异常都不影响部署
-  console.warn('[build] 预渲染异常（忽略，不阻断部署）：', err && err.message);
-});
+if (require.main === module) {
+  run().catch(err => {
+    // 兜底：脚本任何未捕获异常都不影响部署
+    console.warn('[build] 预渲染异常（忽略，不阻断部署）：', err && err.message);
+  });
+}
+
+// 仅导出纯渲染函数供回归测试复用；被 require 时不得触发构建或写盘。
+module.exports = { __helpers: { jsonLd, detailPageShell } };

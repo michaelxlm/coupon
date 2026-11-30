@@ -1,18 +1,14 @@
 #!/usr/bin/env node
 'use strict';
 /* ==========================================================================
-   check-jsonld.js · 商家信息结构化数据门禁（零依赖，Node 18+）
+   check-jsonld.js · 聚合站结构化数据门禁（零依赖，Node 18+）
    --------------------------------------------------------------------------
    与 scripts/product-ld.js 同一口径的**产物侧**校验，接入 selfcheck.js 作阻断项：
-   Search Console 对「字段存在但不完整」判**严重问题**（网页不显示商家信息），对
-   「字段整体缺失」只判非严重警告，所以门禁只禁两种形态，不要求字段齐全：
+   coupon.zangeng.com 是优惠聚合与跳转站，不是实际卖家，因此：
      1. 每个 ld+json 必须可解析（构建期 JSON.stringify 产物，解析失败＝模板污染）
-     2. Product 必须有 image，且至少一个 http(s) 绝对地址（站内相对地址 Google 不认）
-     3. offers 一旦出现就必须有 price 或 priceSpecification；带 price 时必须是可解析
-        正数（`price:"0"` 是本站 calculator 免费工具踩过的坑）且必须带 priceCurrency；
-        禁止只有 @type 的空壳 offers
-     4. offers 只能挂在商品语义节点上（Product/Service/Vehicle 族）：给 WebApplication /
-        Article / CollectionPage 等非商品节点挂 offers 会被整体按商家信息判定并判错
+     2. 禁止输出 Product / IndividualProduct / GroupProduct / SomeProducts / MerchantListing
+     3. 禁止输出 Offer / AggregateOffer；无真实商家事实时只保留 ListItem / CollectionPage
+     4. offers 只能挂在商品语义节点上，且必须含真实正价与币种，禁止空壳 offers
    不做的事：不要求 shippingDetails / hasMerchantReturnPolicy（缺省只是非严重提示，
    代填等于替商家编造配送与退换货政策）。
    用法：node scripts/check-jsonld.js        （独立跑，违例 exit 1）
@@ -21,7 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { absoluteImageUrl, positivePrice } = require('./product-ld'); // 与生成侧共用同一归一规则
+const { positivePrice } = require('./product-ld'); // 与生成侧共用同一价格归一规则
 
 const ROOT = path.resolve(__dirname, '..');
 const SKIP = new Set(['node_modules', '.git', '.github', 'scripts', 'data', 'templates', 'reports', 'deploy', 'archive']);
@@ -31,6 +27,10 @@ const LD_RE = /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script
 const OFFER_HOSTS = new Set([
   'Product', 'IndividualProduct', 'GroupProduct', 'SomeProducts',
   'Service', 'Vehicle', 'Car', 'Motorcycle', 'CargoVehicle', 'Bus',
+]);
+const FORBIDDEN_MERCHANT_TYPES = new Set([
+  'Product', 'IndividualProduct', 'GroupProduct', 'SomeProducts', 'MerchantListing',
+  'Offer', 'AggregateOffer',
 ]);
 
 function walk(dir, out) {
@@ -50,12 +50,6 @@ function walk(dir, out) {
 function typesOf(node) {
   const t = node['@type'];
   return Array.isArray(t) ? t.map(String) : (t == null ? [] : [String(t)]);
-}
-
-/** image 字段（字符串 / 数组 / 对象混合）→ 合法绝对地址列表（逐个走 product-ld 的归一规则） */
-function absoluteImages(image) {
-  const list = Array.isArray(image) ? image : [image];
-  return list.map((x) => absoluteImageUrl(x)).filter((u) => u !== '');
 }
 
 function checkOffers(offers, where, errs) {
@@ -82,7 +76,7 @@ function checkOffers(offers, where, errs) {
   });
 }
 
-/** 递归校验：Product 必有绝对 image；offers 必须完整且只能挂在商品语义节点上 */
+/** 递归校验：聚合站禁止商品/报价节点；offers 必须完整且只能挂在商品语义节点上 */
 function checkNode(node, where, errs) {
   if (Array.isArray(node)) {
     node.forEach((x, i) => checkNode(x, where + '[' + i + ']', errs));
@@ -91,8 +85,9 @@ function checkNode(node, where, errs) {
   if (!node || typeof node !== 'object') return;
 
   const types = typesOf(node);
-  if (types.indexOf('Product') !== -1 && !absoluteImages(node.image).length) {
-    errs.push(where + ' Product 缺合法 image（需 http(s) 绝对地址）→ 严重问题「未填写字段 image」');
+  if (types.some(t => FORBIDDEN_MERCHANT_TYPES.has(t))) {
+    errs.push(where + ' 聚合站不得输出 Product / Offer / MerchantListing（缺真实商家事实时只保留 ListItem / CollectionPage）');
+    return;
   }
   if (node.offers !== undefined && node.offers !== null) {
     const allowed = types.some((t) => OFFER_HOSTS.has(t));

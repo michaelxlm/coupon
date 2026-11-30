@@ -3,12 +3,12 @@
  * fingerprint.js · 内容哈希指纹（零依赖，Node 18+）· 双模式单源
  *
  * 背景（2026-11 改造）：此前各站各自存一份 fingerprint.js，已分叉为两种不兼容方案：
- *   - Gen-1（xuyiheng-tools）：生成 assets/manifest.json（path→token），
- *     prerender 引用资源时按 manifest 追加 ?v=<token>（查询串缓存失效）。
+ *   - Gen-1（xuyiheng-tools）：生成 assets/manifest.json（path→hashed URL），
+ *     prerender 引用资源时直接使用带内容哈希的文件名（WO-358 起不再追加查询串）。
  *   - Gen-2（其余 8 站）：把资源复制为 name.<hash>.ext 并改写 HTML/CSS 引用（文件名失效）。
- * 本文件为两者唯一事实源，由 site.json 的 build.fingerprintMode 选择，行为完全等价于原方案：
- *   - 'manifest'（默认无声明时不走此分支，避免误伤 8 站）：复刻 Gen-1；
- *   - 其余（默认）：复刻 Gen-2 文件名重命名。
+ * 本文件为两者唯一事实源，由 site.json 的 build.fingerprintMode 选择：
+ *   - 'manifest'：保留预渲染 manifest 消费方式，资源同样复制为 name.<hash>.ext；
+ *   - 其余（默认）：构建后直接改写 HTML/CSS 的文件名引用。
  *
  * 用法：
  *   node scripts/fingerprint.js            # 按 site.json 模式运行（CI 用）
@@ -114,15 +114,15 @@ function resolveMode() {
 }
 
 /* ==========================================================================
- * Gen-1 · manifest 模式：复刻原 xuyiheng-tools fingerprint.js
- *   扫描 assets 下 .min.css/.min.js，对每个取 sha256 前 10 位作为 token，
- *   生成 assets/manifest.json：{ "/assets/css/theme.min.css": "a1b2c3d4e5", ... }
- *   prerender 引用资源时按 manifest 追加 ?v=<token>。
+ * Gen-1 · manifest 模式：WO-358 起与 rename 模式统一为文件名内容哈希。
+ *   扫描 assets 下版本化资源，复制为 name.<hash>.ext，
+ *   生成 assets/manifest.json：{ "/assets/css/theme.min.css": "/assets/css/theme.min.<hash>.css", ... }
+ *   prerender 引用资源时直接使用 manifest URL，不再追加 ?v=<token>。
  *   返回 manifest 对象（供 build.js 取用）。
  * ========================================================================== */
 function runManifest() {
   const ASSETS = path.join(ROOT, 'assets');
-  const SEARCH_DIRS = ['css', 'js'].map((d) => path.join(ASSETS, d));
+  const SEARCH_DIRS = ['css', 'js', 'jsonld'].map((d) => path.join(ASSETS, d));
 
   function collect(dir, out = []) {
     if (!fs.existsSync(dir)) return out;
@@ -134,9 +134,15 @@ function runManifest() {
     return out;
   }
 
-  function hashFile(file) {
+  function register(file) {
     const buf = fs.readFileSync(file);
-    return crypto.createHash('sha256').update(buf).digest('hex').slice(0, 10);
+    const hash = contentHash(buf);
+    const ext = path.extname(file);
+    const stem = ext ? path.basename(file, ext) : path.basename(file);
+    const dest = path.join(path.dirname(file), stem + '.' + hash + (ext || ''));
+    if (!DRY && (!fs.existsSync(dest) || !fs.readFileSync(dest).equals(buf))) fs.copyFileSync(file, dest);
+    const sourceUrl = '/' + path.relative(ROOT, file).replace(/\\/g, '/');
+    manifest[sourceUrl] = '/' + path.relative(ROOT, dest).replace(/\\/g, '/');
   }
 
   const manifest = {};
@@ -144,6 +150,7 @@ function runManifest() {
     if (!fs.existsSync(dir)) return;
     collect(dir).forEach((file) => {
       const f = path.basename(file);
+      if (HASHED_RE.test(f)) return;
       // WO-210：资产版本化统一。manifest 模式此前只哈希 .min.* 资源，导致 mp-slot.js（及合并后的
       // slot-loader.js）等非 .min SDK 资源未带 ?v= 版本令牌（mp-slot.js 缺口即源于此）。这里把合并
       // 加载器 slot-loader.js 与小程序码位组件 mp-slot.js 显式纳入版本化，其余 .min.* 行为不变。
@@ -152,15 +159,18 @@ function runManifest() {
       // WO-244：补入 img-slot.js —— 此前名单只收 slot-loader，而 img-slot 是四个 slot 模块之一，
       // 若某页仍直接引用 img-slot.js（而非合并的 slot-loader.js），它就会是裸引用、被长缓存钉死。
       // 四个 slot 模块（ad/coupon/img/mp）非 .min 形态统一纳入，名单与 site-sdk 的 SLOT_MODULES 对齐。
-      if (!/\.min\.(css|js)$/.test(f) && !/^(ad-slots|coupon-slot|img-slot|slot-loader|mp-slot|tracker|combo-popularity)\.js$/.test(f)) return;
-      const abs = file;
-      const rel = '/' + path.relative(ROOT, abs).replace(/\\/g, '/');
-      manifest[rel] = hashFile(abs);
+      const isJsonLd = path.dirname(file) === path.join(ASSETS, 'jsonld') && f.endsWith('.json');
+      const isShell = /^(?:site-shell|ui-baseline)\.css$/.test(f) || f === 'site-shell.js';
+      if (!isJsonLd && !isShell && !/\.min\.(css|js)$/.test(f) && !/^(ad-slots|coupon-slot|img-slot|slot-loader|mp-slot|tracker|combo-popularity|site-registry)\.js$/.test(f)) return;
+      register(file);
     });
   });
+  // WO-370：外置 SVG symbol 也参与内容哈希，保证 <use> 引用随图标更新失效。
+  const sprite = path.join(ASSETS, 'img', 'icons.svg');
+  if (fs.existsSync(sprite)) register(sprite);
   const target = path.join(ASSETS, 'manifest.json');
-  fs.writeFileSync(target, JSON.stringify(manifest, null, 2) + '\n');
-  console.log('fingerprint：写入 manifest.json（' + Object.keys(manifest).length + ' 个资源版本）');
+  if (!DRY) fs.writeFileSync(target, JSON.stringify(manifest, null, 2) + '\n');
+  console.log('fingerprint：' + (DRY ? '预览' : '写入') + ' manifest.json（' + Object.keys(manifest).length + ' 个文件名哈希资源）');
   return manifest;
 }
 

@@ -1,0 +1,31 @@
+/* WO-375/376：九站共享组件五态与移动端可操作性基线。 */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-height: 100vh; min-height: 100dvh; overflow-x: clip; }
+#site-shell-footer { padding-bottom: calc(var(--space-5, 24px) + env(safe-area-inset-bottom, 0px)); }
+input:not([type="hidden"]), textarea, select { font-size: var(--text-base, 16px); }
+.ui-btn, .ui-state { border-radius: var(--radius-sm, 8px); }
+.ui-btn:disabled, .ui-btn[aria-disabled="true"] {
+  color: var(--color-disabled, #9ca3af); background: var(--color-bg-disabled, #e5e7eb);
+  cursor: not-allowed; opacity: .72;
+}
+.ui-btn[aria-busy="true"] { cursor: progress; opacity: .78; }
+.ui-state[data-state="loading"], .ui-state[data-state="error"],
+.ui-state[data-state="empty"], .ui-state[data-state="offline"] {
+  padding: var(--space-4, 16px); border: 1px solid var(--color-border-error, #f3c2c2);
+  border-radius: var(--radius-sm, 8px);
+}
+.ui-state[data-state="loading"] { border-color: var(--color-loading, #2563eb); }
+.ui-state[data-state="error"] { color: var(--color-danger, #b91c1c); background: var(--color-bg-error, #fff5f5); }
+.ui-state[data-state="empty"] { background: var(--color-bg-empty, #f8fafc); }
+.ui-state[data-state="offline"] { color: var(--color-offline, #92400e); background: var(--color-bg-offline, #fffbeb); }
+.ui-skeleton {
+  background: linear-gradient(90deg, var(--color-skeleton, #e6ecf3) 25%, var(--color-skeleton-sheen, #f2f6fa) 50%, var(--color-skeleton, #e6ecf3) 75%);
+  background-size: 200% 100%; animation: ui-skeleton 1.4s ease infinite; border-radius: var(--radius-sm, 8px);
+}
+@keyframes ui-skeleton { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .ui-skeleton { animation: none; } }
+@media (pointer: coarse) {
+  button, [role="button"], .btn, .icon-btn, input[type="submit"], input[type="button"],
+  input[type="reset"], select, a.ui-tap { min-height: var(--tap-min, 44px); min-width: var(--tap-min, 44px); }
+  #site-shell-top { min-width: var(--tap-min, 44px); min-height: var(--tap-min, 44px); }
+}

@@ -86,6 +86,21 @@
   --dur-base: 200ms;
   --dur-slow: 300ms;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* WO-375：共享组件五态与可访问性语义 */
+  --color-danger: #b91c1c;
+  --color-bg-error: #fff5f5;
+  --color-border-error: #f3c2c2;
+  --color-bg-empty: #f8fafc;
+  --color-skeleton: #e6ecf3;
+  --color-skeleton-sheen: #f2f6fa;
+  --color-loading: #2563eb;
+  --color-bg-offline: #fffbeb;
+  --color-offline: #92400e;
+  --color-disabled: #9ca3af;
+  --color-bg-disabled: #e5e7eb;
+  --tap-min: 44px;
+  --motion-reduce-duration: 0.01ms;
 }
 
 /* 暗色滚动条已归入下方统一 [data-theme="dark"] 块 */
@@ -115,4 +130,21 @@ html {
   /* 暗色滚动条（T14）：深底用浅灰半透明滑块 */
   --scrollbar-thumb: rgba(148, 163, 184, 0.35);
   --scrollbar-thumb-hover: rgba(148, 163, 184, 0.6);
+  --color-bg-error: #451a1a;
+  --color-border-error: #7f1d1d;
+  --color-bg-empty: #1f2937;
+  --color-skeleton: #374151;
+  --color-skeleton-sheen: #4b5563;
+  --color-bg-offline: #422006;
+  --color-offline: #fbbf24;
+  --color-bg-disabled: #374151;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: var(--motion-reduce-duration, 0.01ms) !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: var(--motion-reduce-duration, 0.01ms) !important;
+    scroll-behavior: auto !important;
+  }
 }

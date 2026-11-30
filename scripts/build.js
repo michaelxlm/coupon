@@ -34,6 +34,7 @@ const { COUPON_SITE } = require('./site-config'); // 站点导航单一源（bui
 const NAV = require('@xuyiheng/static-build-kit/shared-navigation'); // WO-93：原生导航无缝化（Speculation Rules 预取 + View Transitions）单一源（WO-164 ④ 私有包化）
 const { buildTopics } = require('./build-topics'); // WO-125：AI 场景导购 + 实时比价落地页（复用本次快照对象预渲染）
 const { buildCommercial } = require('./build-commercial'); // WO-121：高商业意图省钱攻略长尾页（复用 build-topics 同口径助手）
+const { buildSearchPages } = require('./build-search'); // WO-367：无 JS 搜索页与查询映射
 const LD = require('./product-ld'); // 聚合站只输出列表项，并过滤远程建议中的 Product/MerchantListing
 const Q = require('../assets/js/coupon-quality.js'); // 券质量单一事实源：无券过滤 / 去重 / 过期 / 标题归一
 // WO-197：首屏主题 boot 改由 shared-partials 单源生成 —— 必须先把 auto 解析成 light/dark 再落 data-theme
@@ -1535,6 +1536,11 @@ async function run() {
     // 原始快照留档供审计；页面只消费独立投影，避免历史无券/过期/重复记录泄漏。
     writeSnapshot(snapObj, 'coupon-snapshot.raw.json');
     writeSnapshot(Q.projectCustomerSnapshot(snapObj), 'coupon-snapshot.json');
+    // WO-367：与快照同批生成搜索页，缺索引时仍保留空态/错误态，不阻断部署。
+    try {
+      const search = buildSearchPages(snapObj, { renderCard: buildCard });
+      console.log('[build] 无 JS 搜索索引已刷新（' + search.terms + ' 个关键词）');
+    } catch (e) { console.warn('[build] 搜索索引生成失败（忽略）：', e.message); }
     // 2.6b) WO-189 跨平台比价产物：紧随快照用同一次数据刷新离线比价表，
     //       前端 price-compare.js 读取，避免产物停留在上一次构建（本次实测 10-30 陈旧）。
     //       生成器零依赖、缺输入不伪造、恒 exit 0；这里再包一层 try 保证绝不阻断构建。

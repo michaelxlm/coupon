@@ -23,7 +23,7 @@ const ROOT = path.resolve(__dirname, '..');
 const STATIC_PAGES = [
   'index.html', 'browse.html', 'rank.html', 'category.html', 'guide.html',
   'calculator.html', 'holidays.html', 'favorites.html', 'double11.html',
-  'my-alerts.html', 'about.html', '404.html',
+  'my-alerts.html', 'about.html',
 ];
 
 let errors = 0;
@@ -33,7 +33,7 @@ function err(msg) { errors++; console.error('[selfcheck] ✗ ' + msg); }
 function warn(msg) { warnings++; console.warn('[selfcheck] ⚠ ' + msg); }
 function ok(msg) { console.log('[selfcheck] ✓ ' + msg); }
 
-// 1) 静态页 chrome 标记齐全
+// 1) 静态页 chrome 标记齐全；404/500 由共享 shell 生成轻量错误页，不要求完整 CHROME。
 for (const name of STATIC_PAGES) {
   const f = path.join(ROOT, name);
   if (!fs.existsSync(f)) { err('缺失静态页 ' + name); continue; }
@@ -42,6 +42,22 @@ for (const name of STATIC_PAGES) {
   const hasFtr = html.includes('<!-- CHROME:FOOTER:START -->');
   if (hasHdr && hasFtr) ok(name + ' chrome 标记齐全');
   else err(name + ' 缺少 CHROME 标记（header=' + hasHdr + ' footer=' + hasFtr + '），shared 同步可能断裂');
+}
+
+for (const name of ['404.html', '500.html']) {
+  const f = path.join(ROOT, name);
+  if (!fs.existsSync(f)) { err('缺失共享错误页 ' + name); continue; }
+  const html = fs.readFileSync(f, 'utf8');
+  if (!/<meta[^>]+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) {
+    err(name + ' 缺少 noindex，错误页不得被收录');
+    continue;
+  }
+  // selfcheck 在 apply-site-shell 之前运行：源模板可以只有空壳标记；最终产物必须带轻量错误页标记。
+  if (html.includes('data-site-shell="css"') && !html.includes('data-site-shell-error="1"')) {
+    err(name + ' 已注入共享 shell，但缺少 data-site-shell-error="1"');
+  } else {
+    ok(name + ' 轻量错误页标记通过');
+  }
 }
 
 // 2) 兜底快照：存在 + 合法 JSON + featured 为非空数组（空为警告，可能因本次构建后端不可达）

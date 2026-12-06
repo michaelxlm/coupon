@@ -2,13 +2,81 @@
    site-shell.js · 九站展示层统一运行时（Site Shell Spec v1.0）
    单一事实源：packages/static-build-kit/shared/site-shell.js
    职责：① 写入品牌色 ② 广告/券/图位硬配额（S4） ③ 短内容页标记（S5）
-        ④ 统一回到顶部。页脚/关于/互链由构建期注入，运行时不改动 DOM 结构。
+        ④ 统一回到顶部 ⑤ 主题切换（WO-197 契约，数据契约防双绑）
+   页脚/关于/互链由构建期注入，运行时不改动 DOM 结构。
    零依赖、ES5、可被 defer 加载；配置来自 #site-shell-config（构建期注入）。
    ========================================================================== */
 (function (global) {
   'use strict';
   var doc = global.document;
   if (!doc) return;
+
+  /* ----------------------------- 主题（WO-197 · 七站统一契约） ----------------------------- */
+  /* site-shell.js 是所有静态站页面都加载的通用运行时，这里提供最小化的主题切换实现：
+     与各站 app.js/home-core.js 的主题处理完全等价（键名 mrx_theme、三态 auto/light/dark、
+     图标按「模式」渲染、每点循环一次图标必变）。
+     
+     防双绑机制：各站运行时（home-core.js / app.js / theme.js 等）在 applyTheme 后会给
+     按钮写 data-theme-mode 属性。site-shell.js 检测到该属性即跳过绑定。搜索页/独立页
+     等只加载 site-shell 的页面没有这些属性，由此获得免费的主题处理。 */
+  var THEME_KEY = 'mrx_theme';
+  var THEME_MODES = ['auto', 'light', 'dark'];
+  var THEME_ICON = { auto: '🌗', light: '☀', dark: '🌙' };
+  var THEME_LABEL = { auto: '自动', light: '亮色', dark: '暗色' };
+
+  function storedTheme() {
+    try { return global.localStorage.getItem(THEME_KEY); } catch (e) { return null; }
+  }
+  function saveTheme(v) {
+    try { global.localStorage.setItem(THEME_KEY, v); } catch (e) {}
+  }
+  function resolveActual(mode) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    try {
+      if (global.matchMedia && global.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+      if (global.matchMedia && global.matchMedia('(prefers-color-scheme: light)').matches) return 'light';
+    } catch (e) {}
+    var def = doc.documentElement.getAttribute('data-theme-default');
+    return def === 'dark' ? 'dark' : 'light';
+  }
+
+  function applyThemeSiteShellOnly(actual, mode) {
+    // site-shell 专属命名，避免与各站 applyTheme 混淆
+    doc.documentElement.setAttribute('data-theme', actual);
+    var btns = doc.querySelectorAll('#themeToggle, .theme-toggle');
+    for (var bi = 0; bi < btns.length; bi++) {
+      var btn = btns[bi];
+      if (!btn) continue;
+      var m = THEME_MODES.indexOf(mode) >= 0 ? mode : 'auto';
+      var next = THEME_MODES[(THEME_MODES.indexOf(m) + 1) % THEME_MODES.length];
+      btn.textContent = THEME_ICON[m];
+      btn.setAttribute('data-theme-mode', m);
+      btn.setAttribute('data-theme-next', next);
+      var tip = '当前主题：' + THEME_LABEL[m] + '（点击切换为' + THEME_LABEL[next] + '）';
+      btn.setAttribute('aria-label', tip);
+      btn.setAttribute('title', tip);
+    }
+  }
+
+  function initTheme() {
+    var pref = storedTheme();
+    // 先把按钮图标/属性刷成当前模式 —— 如果各站运行时已执行过，data-theme-mode 已存在则跳过
+    var btns = doc.querySelectorAll('#themeToggle, .theme-toggle');
+    for (var bi = 0; bi < btns.length; bi++) {
+      var btn = btns[bi];
+      if (!btn || btn.getAttribute('data-theme-mode')) continue; // 站运行时已处理，跳过
+      // 首次运行：应用主题态 + 绑定点击
+      applyThemeSiteShellOnly(resolveActual(pref), pref);
+      btn.setAttribute('data-theme-bound', 'site-shell');
+      btn.addEventListener('click', function () {
+        var cur = storedTheme();
+        var idx = THEME_MODES.indexOf(cur);
+        var next = idx >= 0 ? THEME_MODES[(idx + 1) % 3] : 'auto';
+        saveTheme(next);
+        applyThemeSiteShellOnly(resolveActual(next), next);
+      });
+    }
+  }
 
   var cfg = null;
   var cfgNode = doc.getElementById('site-shell-config');
@@ -182,6 +250,7 @@
     govern();
     markShortContent();
     backToTop();
+    initTheme();
     // 广告 SDK / 券位组件稍后异步渲染，补齐几次复算；MutationObserver 兜底 DOM 变化
     global.setTimeout(govern, 800);
     global.setTimeout(govern, 2000);

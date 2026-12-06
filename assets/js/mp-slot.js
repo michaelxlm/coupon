@@ -153,7 +153,8 @@
     var keys = Object.keys(sites);
     // 取「最长域名」命中而非数组首个命中：manifest.sites 按配置顺序序列化，
     // 子域若排在父域之后，会先命中父域导致站点键错判、渲染出父站的码。子域必须优先于其父域。
-    var best = '', bestLen = -1;
+    var best = '';
+    var bestLen = -1;
     for (var i = 0; i < keys.length; i++) {
       var entry = sites[keys[i]] || {};
       var d = String(entry.domain || '').toLowerCase();

@@ -99,6 +99,29 @@
     '.adsl-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:6px;justify-content:center;}',
     '.adsl-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer;}',
     '.adsl-dots i.on{background:#fff;}',
+    // 对外合作位：样式自包含定宽，避免宽屏下贴边或撑满内容区
+    '.adsl-partner{display:inline-flex;align-items:center;gap:10px;box-sizing:border-box;max-width:var(--maxw,var(--ss-maxw,1140px));',
+    'text-decoration:none;color:inherit;border:1px solid rgba(128,128,128,.28);border-radius:12px;padding:8px 12px;background:rgba(128,128,128,.05);}',
+    '.adsl-partner-badge{font-size:11px;line-height:1;padding:3px 7px;border-radius:999px;background:rgba(128,128,128,.16);opacity:.78;white-space:nowrap;}',
+    '.adsl-partner-body{display:flex;flex-direction:column;gap:2px;min-width:0;}',
+    '.adsl-partner-title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+    '.adsl-partner-desc{font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+    '.adsl-partner-banner{height:60px;padding:8px;border-radius:12px;}',
+    '.adsl-partner-banner img{width:120px;height:44px;object-fit:contain;display:block;border-radius:6px;background:#fff;}',
+    // 合作专题文章：中性容器，不参与广告位配额；样式自包含定宽，宽屏不贴边
+    '.partner-articles--standalone{box-sizing:border-box;width:calc(100% - 40px);max-width:calc(var(--ss-maxw,1140px) - 40px);margin:24px auto;padding:0;}',
+    '.partner-articles-inner{box-sizing:border-box;border:1px solid rgba(128,128,128,.24);border-radius:14px;padding:16px;background:rgba(128,128,128,.04);}',
+    '.partner-articles-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:600;}',
+    '.partner-articles-list{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}',
+    '.partner-articles-item{box-sizing:border-box;border:1px solid rgba(128,128,128,.2);border-radius:10px;padding:10px;background:rgba(255,255,255,.35);}',
+    '.partner-articles-title{font-size:14px;font-weight:600;line-height:1.4;}',
+    '.partner-articles-summary{font-size:12px;opacity:.78;line-height:1.5;margin-top:4px;}',
+    '.partner-articles-open{margin-top:8px;font-size:12px;color:var(--ss-brand,#2563eb);background:none;border:0;padding:0;cursor:pointer;}',
+    '.partner-articles-detail{margin-top:10px;padding-top:10px;border-top:1px solid rgba(128,128,128,.18);display:none;}',
+    '.partner-articles-detail.is-open{display:block;}',
+    '.partner-articles-content{white-space:pre-line;font-size:13px;line-height:1.75;}',
+    '.partner-articles-shot{max-width:100%;height:auto;border-radius:8px;margin-top:8px;display:block;}',
+    '@media(max-width:720px){.partner-articles--standalone{width:calc(100% - 32px);max-width:calc(100% - 32px);}}',
   ].join('');
 
   function injectStyle(doc) {
@@ -655,10 +678,17 @@
     for (i = 0; i < hosts.length; i++) {
       if (hosts[i].getAttribute('data-ad-slot') === 'next') nextIdx.push(i);
     }
-    if (!target) { // 兜底：无 inline 时取首个非顶部、非页脚、非 next 容器
+    // 合作位容器（工具推荐 / 首页文字链 / banner）按 placement 独立取数，不抢 inline 候选池
+    var partnerIdx = [];
+    for (i = 0; i < hosts.length; i++) {
+      if (PARTNER_PLACEMENTS.indexOf(hosts[i].getAttribute('data-ad-slot') || '') !== -1) partnerIdx.push(i);
+    }
+    if (!target) { // 兜底：无 inline 时取首个非顶部、非页脚、非 next、非合作位容器
       for (i = 0; i < hosts.length; i++) {
         var pb = hosts[i].getAttribute('data-ad-slot') || '';
-        if (pb !== 'carousel' && pb !== 'footer' && pb !== 'next') { target = hosts[i]; targetIdx = i; break; }
+        if (pb !== 'carousel' && pb !== 'footer' && pb !== 'next' && PARTNER_PLACEMENTS.indexOf(pb) === -1) {
+          target = hosts[i]; targetIdx = i; break;
+        }
       }
     }
 
@@ -669,8 +699,8 @@
       if (host.className.indexOf('adsl-host') === -1) host.className = (host.className ? host.className + ' ' : '') + 'adsl-host';
       host.removeAttribute('data-ad-filled');
       host.removeAttribute('data-ad-empty');
-      // 顶部轮播、底部页脚与多余广告位：不渲染、不占高（next 容器留待下面单独处理）
-      if (i !== targetIdx && nextIdx.indexOf(i) === -1) {
+      // 顶部轮播、底部页脚与多余广告位：不渲染、不占高（next / 合作位容器留待下面单独处理）
+      if (i !== targetIdx && nextIdx.indexOf(i) === -1 && partnerIdx.indexOf(i) === -1) {
         hideHost(host); // 外层 section 一并隐藏，避免 padding 留白
       }
     }
@@ -715,6 +745,15 @@
     for (var k = 0; k < nextIdx.length; k++) {
       renderNext(hosts[nextIdx[k]], all, page);
     }
+
+    // ③ 合作位：工具推荐 / 首页文字链 / banner，按 placement 独立渲染
+    for (var m = 0; m < partnerIdx.length; m++) {
+      renderPartnerHost(hosts[partnerIdx[m]], all, page);
+    }
+
+    // ④ 合作专题文章：按站点分片渲染正文，不参与广告位候选池
+    var articleHost = global.document.querySelector('[data-partner-articles]');
+    if (articleHost) renderPartnerArticles(articleHost, site, page);
   }
 
   /**
@@ -759,9 +798,187 @@
     host.setAttribute('data-ad-filled', '1');
   }
 
+  var PARTNER_PLACEMENTS = [ 'tool-list-featured', 'home-textlink', 'banner120x60' ];
+
+  /**
+   * 合作位容器自动补位：站点 HTML 未显式挂容器时，按位置语义插入到安全锚点。
+   * 只补合作位，不改既有 inline / next 容器逻辑。
+   */
+  function ensurePartnerHosts(doc) {
+    PARTNER_PLACEMENTS.forEach(function (placement) {
+      if (doc.querySelector('[data-ad-slot="' + placement + '"]')) return;
+      var parent = null;
+      var before = null;
+      if (placement === 'tool-list-featured') {
+        var grid = doc.querySelector('#toolbox .tool-showcase-grid');
+        var firstCard = grid ? null : doc.querySelector('.tool-card');
+        parent = grid ? grid.parentNode : (firstCard ? firstCard.parentNode : null);
+        before = grid || firstCard;
+      } else if (placement === 'home-textlink') {
+        var box = doc.querySelector('#toolbox .wrap');
+        parent = box;
+        before = box && (box.querySelector('.tool-showcase-grid') || box.querySelector('h3'));
+      } else if (placement === 'banner120x60') {
+        var main = doc.querySelector('main');
+        parent = main;
+        before = main && main.firstChild;
+      }
+      if (!parent) return;
+      var host = doc.createElement('div');
+      host.className = 'ad-slot';
+      host.setAttribute('data-ad-slot', placement);
+      host.setAttribute('data-ad-partner-auto', '1');
+      parent.insertBefore(host, before || null);
+    });
+
+    // 合作专题文章使用中性容器，不进 [data-ad-slot] 扫描，也不参与广告位配额。
+    if (!doc.querySelector('[data-partner-articles]')) {
+      var articleHost = doc.createElement('section');
+      articleHost.className = 'partner-articles partner-articles--standalone';
+      articleHost.setAttribute('data-partner-articles', '1');
+      var articleParent = doc.querySelector('main') || doc.body;
+      if (articleParent) articleParent.appendChild(articleHost);
+    }
+  }
+
+  /**
+   * 合作位渲染：工具推荐 / 首页文字链 / 120×60 banner。
+   * 与 inline 广告共用 JSON 与埋点，但按 placement 独立取数，避免抢占正文位。
+   */
+  function renderPartnerHost(host, all, page) {
+    var placement = host.getAttribute('data-ad-slot') || '';
+    var nowMs = Date.now();
+    var cands = [];
+    for (var i = 0; i < all.length; i++) {
+      var ad = all[i];
+      if (!ad || ad.enabled === false || ad.type === 'next') continue;
+      if (!matchPage(ad, page) || !matchPlacement(ad, placement) || !inPeriod(ad, nowMs)) continue;
+      if (!safeUrl(ad.url)) continue;
+      cands.push(ad);
+    }
+    if (!cands.length) { hideHost(host); log('empty: partner @', placement); return; }
+
+    var doc = global.document;
+    var chosen = pickOne(cands);
+    host.innerHTML = '';
+    showHost(host);
+    var a = doc.createElement('a');
+    a.className = 'adsl-partner' + (placement === 'banner120x60' ? ' adsl-partner-banner' : '');
+    a.href = safeUrl(chosen.url);
+    a.target = '_blank';
+    a.setAttribute('rel', chosen.rel || 'sponsored noopener');
+    a.setAttribute('data-track', 'ad_click');
+    a.setAttribute('data-track-props', JSON.stringify({
+      ad_id: chosen.id || '', slot: placement, type: chosen.type || 'partner', page: page,
+    }));
+    if (chosen.title) a.setAttribute('aria-label', chosen.title);
+
+    if (placement === 'banner120x60') {
+      var image = safeUrl(firstImage(chosen.image));
+      if (image) {
+        var img = doc.createElement('img');
+        img.alt = chosen.title || '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+        img.onerror = function () { if (img.parentNode) img.parentNode.style.display = 'none'; };
+        img.src = image;
+        a.appendChild(img);
+      }
+    }
+    var body = doc.createElement('span');
+    body.className = 'adsl-partner-body';
+    appendText(body, 'adsl-partner-badge', chosen.badge || '合作/推广');
+    appendText(body, 'adsl-partner-title', chosen.title);
+    appendText(body, 'adsl-partner-desc', chosen.desc);
+    a.appendChild(body);
+    host.appendChild(a);
+    observeView(a, chosen, placement);
+    host.setAttribute('data-ad-filled', '1');
+  }
+
+  /**
+   * 合作专题文章：按站点分片渲染卡片列表，点击展开正文与截图。
+   */
+  function renderPartnerArticles(host, siteData, page) {
+    var doc = global.document;
+    var articles = (siteData && siteData.articles) || [];
+    var nowMs = Date.now();
+    var visible = [];
+    for (var i = 0; i < articles.length; i++) {
+      var item = articles[i];
+      if (!item || item.enabled === false) continue;
+      if (!matchPage(item, page) || !inPeriod(item, nowMs)) continue;
+      visible.push(item);
+    }
+    if (!visible.length) { hideHost(host); return; }
+    showHost(host);
+    host.innerHTML = '';
+
+    var inner = doc.createElement('div');
+    inner.className = 'partner-articles-inner';
+    var head = doc.createElement('div');
+    head.className = 'partner-articles-head';
+    appendText(head, 'adsl-partner-badge', '合作/推广');
+    appendText(head, '', '合作专题');
+    inner.appendChild(head);
+
+    var list = doc.createElement('div');
+    list.className = 'partner-articles-list';
+    visible.forEach(function (article) {
+      var box = doc.createElement('article');
+      box.className = 'partner-articles-item';
+      appendText(box, 'partner-articles-title', article.title);
+      appendText(box, 'partner-articles-summary', article.summary || '');
+      var open = doc.createElement('button');
+      open.type = 'button';
+      open.className = 'partner-articles-open';
+      open.textContent = '查看专题 →';
+      box.appendChild(open);
+
+      var detail = doc.createElement('div');
+      detail.className = 'partner-articles-detail';
+      appendText(detail, 'partner-articles-content', article.content || '');
+      var screenshots = Array.isArray(article.screenshots) ? article.screenshots : [];
+      screenshots.forEach(function (src) {
+        var image = safeUrl(src);
+        if (!image) return;
+        var img = doc.createElement('img');
+        img.className = 'partner-articles-shot';
+        img.alt = article.title || '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+        img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); };
+        img.src = image;
+        detail.appendChild(img);
+      });
+      if (safeUrl(article.url)) {
+        var link = doc.createElement('a');
+        link.href = safeUrl(article.url);
+        link.target = '_blank';
+        link.rel = article.rel || 'sponsored noopener';
+        link.textContent = '访问合作方官网 →';
+        detail.appendChild(link);
+      }
+      open.addEventListener('click', function () {
+        detail.classList.toggle('is-open');
+        open.textContent = detail.classList.contains('is-open') ? '收起专题 ↑' : '查看专题 →';
+      });
+
+      box.appendChild(detail);
+      list.appendChild(box);
+      observeView(box, { id: article.id, type: 'partner_article' }, 'partner-article');
+    });
+    inner.appendChild(list);
+    host.appendChild(inner);
+    host.setAttribute('data-partner-articles-filled', '1');
+  }
+
   function boot() {
     var doc = global.document;
     if (!doc) return;
+    ensurePartnerHosts(doc);
     var hosts = collectHosts(doc);
     if (!hosts.length) return;
     injectStyle(doc);
@@ -2296,7 +2513,8 @@
     var keys = Object.keys(sites);
     // 取「最长域名」命中而非数组首个命中：manifest.sites 按配置顺序序列化，
     // 子域若排在父域之后，会先命中父域导致站点键错判、渲染出父站的码。子域必须优先于其父域。
-    var best = '', bestLen = -1;
+    var best = '';
+    var bestLen = -1;
     for (var i = 0; i < keys.length; i++) {
       var entry = sites[keys[i]] || {};
       var d = String(entry.domain || '').toLowerCase();

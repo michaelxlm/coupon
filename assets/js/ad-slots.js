@@ -48,6 +48,8 @@
     rotateInterval: 4000,
   };
 
+  var PARTNER_PLACEMENTS = [ 'tool-list-featured', 'home-textlink', 'banner120x60' ];
+
   if (global.AdSlotsConfig && typeof global.AdSlotsConfig === 'object') {
     for (var key in global.AdSlotsConfig) {
       if (Object.prototype.hasOwnProperty.call(global.AdSlotsConfig, key)) {
@@ -791,8 +793,6 @@
     observeView(card, ad, 'next');
     host.setAttribute('data-ad-filled', '1');
   }
-
-  var PARTNER_PLACEMENTS = [ 'tool-list-featured', 'home-textlink', 'banner120x60' ];
 
   /**
    * 合作位容器自动补位：站点 HTML 未显式挂容器时，按位置语义插入到安全锚点。

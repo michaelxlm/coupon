@@ -754,7 +754,9 @@
     }
 
     // ④ 合作专题文章：按站点分片渲染正文，不参与广告位候选池
-    var articleHost = global.document.querySelector('[data-partner-articles]');
+    var articleHost = global.document && typeof global.document.querySelector === 'function'
+      ? global.document.querySelector('[data-partner-articles]')
+      : null;
     if (articleHost) renderPartnerArticles(articleHost, site, page);
   }
 
@@ -805,6 +807,7 @@
    * 只补合作位，不改既有 inline / next 容器逻辑。
    */
   function ensurePartnerHosts(doc) {
+    if (!doc || typeof doc.querySelector !== 'function') return;
     PARTNER_PLACEMENTS.forEach(function (placement) {
       if (doc.querySelector('[data-ad-slot="' + placement + '"]')) return;
       var parent = null;

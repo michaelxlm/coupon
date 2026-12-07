@@ -416,5 +416,51 @@ function firstJsonLdValid(file) {
   }
 }
 
+// 17) 券金额门禁（2026-12-07 审计 P1-08）：全站卡面/比价行的券力度必须满足
+//     面额 ≤ 现价、门槛 ≥ 面额，且不得出现面额 > 现价×2 的文本。
+//     上游分/元混用，任何渲染路径绕过 assets/js/coupon-amount.js 都会在此拦截。
+{
+  const htmlFiles = [];
+  (function walk(dir) {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach(function (e) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) {
+        if (!/[\\/](node_modules|\.git|assets|data)$/.test(p)) walk(p);
+      } else if (e.name.endsWith('.html')) htmlFiles.push(p);
+    });
+  })(ROOT);
+
+  const offText = function (text) {
+    const quota = /满\s*([\d.]+)\s*减\s*([\d.]+)/.exec(text);
+    if (quota) return { quota: Number(quota[1]), off: Number(quota[2]) };
+    const off = /([\d.]+)\s*$/.exec(text);
+    return { quota: 0, off: off ? Number(off[1]) : 0 };
+  };
+
+  let cards = 0;
+  const bad = [];
+  htmlFiles.forEach(function (f) {
+    const html = fs.readFileSync(f, 'utf8');
+    const pairs = [
+      /<span class="cp-off">([^<]*)<\/span><span class="cp-final">¥([\d.]+)<\/span>/g,
+      /<td class="cp-off">([^<]*)<\/td><td class="cp-final">¥([\d.]+)<\/td>/g,
+    ];
+    pairs.forEach(function (re) {
+      let m;
+      while ((m = re.exec(html))) {
+        cards++;
+        const a = offText(m[1]);
+        const price = Number(m[2]) || 0;
+        if (!(a.off > 0)) continue;
+        const rel = path.relative(ROOT, f);
+        if (price > 0 && a.off > price * 2) bad.push(rel + ' 券 ' + a.off + ' 对现价 ' + price);
+        if (a.quota > 0 && a.off > a.quota) bad.push(rel + ' 满' + a.quota + '减' + a.off);
+      }
+    });
+  });
+  if (bad.length) err('券金额单位异常 ' + bad.length + ' 处（应为元口径，面额≤现价、门槛≥面额）：' + bad.slice(0, 3).join(' / '));
+  else ok('券金额口径合规（卡面/比价行 ' + cards + ' 处，无 100× 虚高）');
+}
+
 console.log('[selfcheck] 完成：' + errors + ' 错误 / ' + warnings + ' 警告');
 process.exit(errors > 0 ? 1 : 0);

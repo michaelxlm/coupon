@@ -37,6 +37,7 @@ const { buildCommercial } = require('./build-commercial'); // WO-121：高商业
 const { buildSearchPages } = require('./build-search'); // WO-367：无 JS 搜索页与查询映射
 const LD = require('./product-ld'); // 聚合站只输出列表项，并过滤远程建议中的 Product/MerchantListing
 const Q = require('../assets/js/coupon-quality.js'); // 券质量单一事实源：无券过滤 / 去重 / 过期 / 标题归一
+const AMT = require('../assets/js/coupon-amount.js'); // 券金额单位归一单一事实源：面额/门槛分→元（避免 100× 虚高）
 // WO-197：首屏主题 boot 改由 shared-partials 单源生成 —— 必须先把 auto 解析成 light/dark 再落 data-theme
 const THEME_BOOT = P.renderThemeBoot({ legacy: ['__theme'] });
 
@@ -207,9 +208,16 @@ function buildCard(c) {
   const cid = String(c.tao_id || c._id || '');
   // 详情页统一以 _id（24hex 无损、可逆）为 URL 键：卡上带 data-id=<_id> 供运行时（my-alerts 等）构造 /p/<_id>.html
   const did = detailIdOf(c);
-  const off = Number(c.couponDiscount) || 0;
-  const quota = Number(c.couponQuota) || 0;
-  const finalPrice = Number(c.price) || 0;
+  // 单位归一（2026-12-07 审计 P1-08）：券面额/门槛在上游单位不统一（采集池多为分、手选池为元），
+  // 未折算会显示成「立减¥9501 ¥498」这类 100× 虚高。口径见 assets/js/coupon-amount.js。
+  const amt = AMT.normalizeToYuan({
+    price: c.price,
+    couponDiscount: c.couponDiscount,
+    couponQuota: c.couponQuota,
+  }, { isHandpick: c.isHandpick });
+  const off = amt.couponDiscount;
+  const quota = amt.couponQuota;
+  const finalPrice = amt.price;
   const rel = link ? ' rel="sponsored noopener"' : '';
   const href = link ? esc(link) : '#';
   let html = `<a class="cp-card" href="${href}"${rel} target="_blank" data-track="coupon_click"`;
@@ -221,8 +229,8 @@ function buildCard(c) {
     html += `<img src="${esc(imgSrc)}" alt="${esc(c.title || '')}" width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
   }
   html += `<span class="cp-name">${esc(c.title || '优惠券')}</span><div class="cp-price">`;
-  if (off > 0) html += `<span class="cp-off">${esc(quota > 0 ? ('满' + quota + '减' + off) : ('券 ¥' + off))}</span>`;
-  if (finalPrice > 0) html += `<span class="cp-final">¥${esc(finalPrice)}</span>`;
+  if (off > 0) html += `<span class="cp-off">${esc(quota > 0 ? ('满' + AMT.money(quota) + '减' + AMT.money(off)) : ('券 ¥' + AMT.money(off)))}</span>`;
+  if (finalPrice > 0) html += `<span class="cp-final">¥${esc(AMT.money(finalPrice))}</span>`;
   var exLabel = expireLabel(c);
   if (exLabel) html += `<span class="cp-expire">${esc(exLabel)}</span>`;
   html += '</div>';
@@ -234,8 +242,15 @@ function buildCard(c) {
 // 分数 = 券面额 + 折扣率×100（折扣率 = 券面额 / (到手价 + 券面额)）；同分按到手价低者靠前。
 // 与前端 coupon-page.js / list-page.js 的 value 排序同口径，预渲染与运行时顺序一致。
 function saveScore(c) {
-  const off = Number(c.couponDiscount) || 0;
-  const price = Number(c.price) || 0;
+  // 单位归一后再算力度：面额单位不一致（分/元混存）时，直接用原值会算出差 100 倍的分数，
+  // 把该券排到错误的位置（2026-12-07 审计 P1-08 连带项）。
+  const amt = AMT.normalizeToYuan({
+    price: c.price,
+    couponDiscount: c.couponDiscount,
+    couponQuota: c.couponQuota,
+  }, { isHandpick: c.isHandpick });
+  const off = amt.couponDiscount;
+  const price = amt.price;
   if (off <= 0) return 0;
   return off + (off / (price + off)) * 100;
 }
@@ -672,13 +687,20 @@ function detailPageShell(c, related) {
   const id = did;            // 埋点/分享 coupon_id 同用 _id
   const taoId = String(c.tao_id || ''); // 真实 tao_id：供 detail-page.js 拉 priceTrend（priceTrend 按 tao_id）
   const url = SITE_URL + '/p/' + did + '.html';
-  const off = Number(c.couponDiscount) || 0;
-  const quota = Number(c.couponQuota) || 0;
-  const price = Number(c.price) || 0;
+  // 单位归一（2026-12-07 审计 P1-08）：详情页是「立减¥9501 ¥498」这类 100× 虚高的主现场，
+  // 面额/门槛/现价必须统一到元后再展示与拼 SEO 文案。
+  const amt = AMT.normalizeToYuan({
+    price: c.price,
+    couponDiscount: c.couponDiscount,
+    couponQuota: c.couponQuota,
+  }, { isHandpick: c.isHandpick });
+  const off = amt.couponDiscount;
+  const quota = amt.couponQuota;
+  const price = amt.price;
   const link = cardLink(c);
   const img = safeUrl(c.pict_url);
-  const title = `${c.title || '优惠券'}${off > 0 ? (' 满' + quota + '减' + off) : ''}${price > 0 ? (' 到手¥' + price) : ''} · 券详情 | 小满券仓`;
-  const desc = `${c.title || '优惠券'}${off > 0 ? ('，当前券力度 满' + quota + '减' + off) : ''}${price > 0 ? ('，到手约 ¥' + price) : ''}。查看价格走势、订阅降价提醒，先领券再下单更省；最终优惠以商家活动页为准。`;
+  const title = `${c.title || '优惠券'}${off > 0 ? (' 满' + AMT.money(quota) + '减' + AMT.money(off)) : ''}${price > 0 ? (' 到手¥' + AMT.money(price)) : ''} · 券详情 | 小满券仓`;
+  const desc = `${c.title || '优惠券'}${off > 0 ? ('，当前券力度 满' + AMT.money(quota) + '减' + AMT.money(off)) : ''}${price > 0 ? ('，到手约 ¥' + AMT.money(price)) : ''}。查看价格走势、订阅降价提醒，先领券再下单更省；最终优惠以商家活动页为准。`;
   const exLabel = expireLabel(c);
   // 优惠详情是联盟跳转导购页，不是本站销售的商品；不冒充卖家，也不输出缺字段的 Product。
   const page = {
@@ -700,7 +722,7 @@ function detailPageShell(c, related) {
       ],
     },
   ]);
-  const powerText = off > 0 ? (quota > 0 ? ('满' + quota + '减' + off) : ('立减 ¥' + off)) : '';
+  const powerText = off > 0 ? (quota > 0 ? ('满' + AMT.money(quota) + '减' + AMT.money(off)) : ('立减 ¥' + AMT.money(off))) : '';
   const relGrid = related.length ? related.map(buildCard).join('\n          ') : '';
 
   return `<!DOCTYPE html>
@@ -1480,11 +1502,20 @@ async function run() {
     detailPool.push(c);
     if (detailPool.length >= DETAIL_LIMIT) break;
   }
-  // W2 降价热榜兜底版：力度（券面额）降序取 top N（正式版待中台 topDrops 接口）
+  // W2 降价热榜兜底版：力度（归一后的券面额，元）降序取 top N（正式版待中台 topDrops 接口）
   const dropsList = detailPool.slice()
-    .filter(c => (Number(c.couponDiscount) || 0) > 0)
-    .sort((a, b) => (Number(b.couponDiscount) || 0) - (Number(a.couponDiscount) || 0))
-    .slice(0, DROPS_LIMIT);
+    .map(c => {
+      const amt = AMT.normalizeToYuan({
+        price: c.price,
+        couponDiscount: c.couponDiscount,
+        couponQuota: c.couponQuota,
+      }, { isHandpick: c.isHandpick });
+      return { c, off: amt.couponDiscount };
+    })
+    .filter(x => x.off > 0)
+    .sort((a, b) => b.off - a.off)
+    .slice(0, DROPS_LIMIT)
+    .map(x => x.c);
 
   // 1) index：精选 + 周榜合并去重后按省钱力度排序（攒量期先让刚需高折扣品靠前）
   let idxList = [];

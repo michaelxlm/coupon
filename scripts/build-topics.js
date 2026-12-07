@@ -28,6 +28,7 @@ const fs = require('fs');
 const path = require('path');
 const P = require('@xuyiheng/static-build-kit/shared-partials'); // WO-164 ④ 私有包化
 const LD = require('./product-ld'); // 聚合站列表项单一口径，不输出 Product/MerchantListing
+const AMT = require('../assets/js/coupon-amount.js'); // 券金额单位归一：面额/门槛 分→元（审计 P1-08，与 build.js 同口径）
 const { COUPON_SITE, TOPIC_NAV } = require('./site-config');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -82,17 +83,32 @@ function cardLink(c) {
 }
 
 function saveScore(c) {
-  const off = Number(c.couponDiscount) || 0;
-  const price = Number(c.price) || 0;
+  const amt = amtOf(c);
+  const off = amt.couponDiscount;
+  const price = amt.price;
   if (off <= 0) return 0;
   return off + (off / (price + off)) * 100;
+}
+
+/**
+ * 券金额单位归一（审计 P1-08）：上游分/元混用，渲染与排序都必须用归一后的元值，
+ * 否则比价表会出现「立减 ¥5790 ¥198」「满1减547」这类 100× 虚高。
+ * @param {Object} c - 券快照条目
+ * @return {{ price: number, couponDiscount: number, couponQuota: number, converted: boolean }}
+ */
+function amtOf(c) {
+  return AMT.normalizeToYuan({
+    price: c.price,
+    couponDiscount: c.couponDiscount,
+    couponQuota: c.couponQuota,
+  }, { isHandpick: c.isHandpick });
 }
 
 function sortByValue(list) {
   return list.slice().sort((a, b) => {
     const d = saveScore(b) - saveScore(a);
     if (d !== 0) return d;
-    return (Number(a.price) || 0) - (Number(b.price) || 0);
+    return amtOf(a).price - amtOf(b).price;
   });
 }
 
@@ -127,9 +143,10 @@ function expireLabel(c) {
 function buildCard(c) {
   const link = cardLink(c);
   const cid = String(c.tao_id || c._id || '');
-  const off = Number(c.couponDiscount) || 0;
-  const quota = Number(c.couponQuota) || 0;
-  const finalPrice = Number(c.price) || 0;
+  const amt = amtOf(c);
+  const off = amt.couponDiscount;
+  const quota = amt.couponQuota;
+  const finalPrice = amt.price;
   const rel = link ? ' rel="sponsored noopener"' : '';
   const href = link ? esc(link) : '#';
   let html = `<a class="cp-card" href="${href}"${rel} target="_blank" data-track="coupon_click"`;
@@ -140,8 +157,8 @@ function buildCard(c) {
     html += `<img src="${esc(imgSrc)}" alt="${esc(c.title || '')}" width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
   }
   html += `<span class="cp-name">${esc(c.title || '优惠券')}</span><div class="cp-price">`;
-  if (off > 0) html += `<span class="cp-off">${esc(quota > 0 ? ('满' + quota + '减' + off) : ('券 ¥' + off))}</span>`;
-  if (finalPrice > 0) html += `<span class="cp-final">¥${esc(finalPrice)}</span>`;
+  if (off > 0) html += `<span class="cp-off">${esc(quota > 0 ? ('满' + AMT.money(quota) + '减' + AMT.money(off)) : ('券 ¥' + AMT.money(off)))}</span>`;
+  if (finalPrice > 0) html += `<span class="cp-final">¥${esc(AMT.money(finalPrice))}</span>`;
   const exLabel = expireLabel(c);
   if (exLabel) html += `<span class="cp-expire">${esc(exLabel)}</span>`;
   html += '</div></a>';
@@ -171,9 +188,9 @@ function buildPool(snap) {
 
 function sortScene(list, sort) {
   const arr = list.slice();
-  if (sort === 'discount') arr.sort((a, b) => (Number(b.couponDiscount) || 0) - (Number(a.couponDiscount) || 0));
-  else if (sort === 'priceAsc') arr.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
-  else if (sort === 'priceDesc') arr.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+  if (sort === 'discount') arr.sort((a, b) => amtOf(b).couponDiscount - amtOf(a).couponDiscount);
+  else if (sort === 'priceAsc') arr.sort((a, b) => amtOf(a).price - amtOf(b).price);
+  else if (sort === 'priceDesc') arr.sort((a, b) => amtOf(b).price - amtOf(a).price);
   else if (sort === 'expire') arr.sort((a, b) => { const x = endMs(a.couponEndTime), y = endMs(b.couponEndTime); return (x && x > Date.now() ? x : Number.MAX_SAFE_INTEGER) - (y && y > Date.now() ? y : Number.MAX_SAFE_INTEGER); });
   else return sortByValue(arr);
   return arr;
@@ -205,10 +222,11 @@ function sceneList(pool, buckets, hot, scene) {
 /* ---------------- 渲染片段 ---------------- */
 function renderCompare(list, kw) {
   const rows = list.slice(0, TOP_N).map((c, i) => {
-    const off = Number(c.couponDiscount) || 0;
-    const quota = Number(c.couponQuota) || 0;
-    const price = Number(c.price) || 0;
-    const power = off > 0 ? (quota > 0 ? ('满' + quota + '减' + off) : ('立减 ¥' + off)) : '—';
+    const amt = amtOf(c);
+    const off = amt.couponDiscount;
+    const quota = amt.couponQuota;
+    const price = amt.price;
+    const power = off > 0 ? (quota > 0 ? ('满' + AMT.money(quota) + '减' + AMT.money(off)) : ('立减 ¥' + AMT.money(off))) : '—';
     const link = cardLink(c) || '#';
     const cid = String(c.tao_id || c._id || '');
     const rel = link !== '#' ? ' rel="sponsored noopener"' : '';
@@ -216,7 +234,7 @@ function renderCompare(list, kw) {
     return `  <tr><td class="cp-rank">${i + 1}</td>`
       + `<td class="cp-cname"><a href="${esc(link)}"${rel} target="_blank"${track}>${esc(c.title || '优惠券')}</a></td>`
       + `<td class="cp-off">${esc(power)}</td>`
-      + `<td class="cp-final">${price > 0 ? ('¥' + esc(price)) : '—'}</td></tr>`;
+      + `<td class="cp-final">${price > 0 ? ('¥' + esc(AMT.money(price))) : '—'}</td></tr>`;
   }).join('\n');
   return `<table class="cp-compare">\n          <caption>AI 智能比价 · ${esc(kw)}按省钱力度排序，先领券再下单更省（全页免费，无需登录）</caption>\n          <thead>\n            <tr><th scope="col">#</th><th scope="col">商品</th><th scope="col">券力度</th><th scope="col">到手价</th></tr>\n          </thead>\n          <tbody>\n${rows}\n          </tbody>\n        </table>`;
 }

@@ -1017,6 +1017,18 @@
     });
   }
 
+  // WO-393：脚本加载时（defer，早于 DOMContentLoaded 的 govern）已带 promo 静音的宿主视为
+  // 静态静音页，跳过 fetch；运行期 govern 打上的 promo 不算——那类位由 showHost 清标记后仍可见。
+  function snapshotStaticMuted(selector) {
+    var out = [];
+    try {
+      var nodes = (global.document || {}).querySelectorAll ? global.document.querySelectorAll(selector) : [];
+      for (var i = 0; i < nodes.length; i++) out.push(nodes[i]);
+    } catch (e) { /* 静默降级 */ }
+    return out;
+  }
+  var STATIC_MUTED_AD = snapshotStaticMuted('[data-ad-slot][data-shell-muted="promo"]');
+
   // 扫描尚未处理过的容器并标记（静态站一次性加载与 SPA 多次 scan 共用）
   function collectHosts(doc) {
     var all = doc.querySelectorAll('[data-ad-slot]');
@@ -1024,6 +1036,8 @@
     for (var i = 0; i < all.length; i++) {
       if (all[i].getAttribute('data-ad-scanned') === '1') continue;
       all[i].setAttribute('data-ad-scanned', '1');
+      // WO-393：静态静音位不拉广告，避免静音页对 OSS / alicdn 产生请求。
+      if (STATIC_MUTED_AD.indexOf(all[i]) !== -1) continue;
       out.push(all[i]);
     }
     return out;
@@ -1531,10 +1545,37 @@
    * @param host
    */
   function showHost(host) {
+    // WO-393：填充成功后让已静音的券位可见——清掉宿主与祖先链上由 site-shell govern
+    // 按硬配额打的 data-shell-muted="promo"（只清 promo，不动静态 data-shell-muted="1" 页脚位）。
+    clearMuted(host);
     host.style.display = '';
     var sec = sectionOf(host);
     if (sec && sec.style.display === 'none') sec.style.display = '';
   }
+
+  // 只清除 value='promo' 的运行期静音标记；沿祖先链上溯两层（与 site-shell.js setMuted 同口径）。
+  function clearMuted(host) {
+    try {
+      var node = host;
+      for (var i = 0; i < 3 && node && node.nodeType === 1 && node !== global.document.body; i++) {
+        if (node.getAttribute('data-shell-muted') === 'promo') node.removeAttribute('data-shell-muted');
+        node = node.parentElement;
+      }
+    } catch (e) { /* 静默降级 */ }
+  }
+  // WO-393：脚本加载时（defer，早于 DOMContentLoaded 的 govern）已带 promo 静音的宿主视为
+  // 静态静音页，跳过 fetch；运行期 govern 打上的 promo 不算——那类券位由 showHost 清标记后仍可见。
+  // 快照在 IIFE 顶部立即取，不能延迟到 boot（DOMContentLoaded 时 govern 已先跑过）。
+  function snapshotStaticMuted() {
+    var out = [];
+    try {
+      var nodes = global.document.querySelectorAll('[data-coupon-slot][data-shell-muted="promo"]');
+      for (var i = 0; i < nodes.length; i++) out.push(nodes[i]);
+    } catch (e) { /* 静默降级 */ }
+    return out;
+  }
+  var STATIC_MUTED = snapshotStaticMuted();
+  function staticMuted(host) { return STATIC_MUTED.indexOf(host) !== -1; }
 
   function render(host, coupons, skeleton) {
     var doc = global.document;
@@ -1788,6 +1829,8 @@
     for (var i = 0; i < all.length; i++) {
       if (all[i].getAttribute('data-coupon-scanned') === '1') continue;
       all[i].setAttribute('data-coupon-scanned', '1');
+      // WO-393：静态静音位不拉券、不渲染，避免静音页对 coupon 接口与 alicdn 图片产生请求。
+      if (staticMuted(all[i])) continue;
       out.push(all[i]);
     }
     return out;
@@ -2337,6 +2380,18 @@
     }
   }
 
+  // WO-393：脚本加载时（defer，早于 DOMContentLoaded 的 govern）已带 promo 静音的宿主视为
+  // 静态静音页，跳过 fetch；运行期 govern 打上的 promo 不算——那类位由 showHost 清标记后仍可见。
+  function snapshotStaticMuted() {
+    var out = [];
+    try {
+      var nodes = (global.document || {}).querySelectorAll ? global.document.querySelectorAll('[data-img-slot][data-shell-muted="promo"]') : [];
+      for (var i = 0; i < nodes.length; i++) out.push(nodes[i]);
+    } catch (e) { /* 静默降级 */ }
+    return out;
+  }
+  var STATIC_MUTED = snapshotStaticMuted();
+
   // 扫描尚未处理过的图位容器并标记（静态站一次性加载与 SPA 多次 scan 共用）
   function collectHosts(doc) {
     var all = doc.querySelectorAll('[data-img-slot]');
@@ -2344,6 +2399,8 @@
     for (var i = 0; i < all.length; i++) {
       if (all[i].getAttribute('data-img-scanned') === '1') continue;
       all[i].setAttribute('data-img-scanned', '1');
+      // WO-393：静态静音位不拉美图，避免静音页对 alicdn 产生请求。
+      if (STATIC_MUTED.indexOf(all[i]) !== -1) continue;
       out.push(all[i]);
     }
     return out;

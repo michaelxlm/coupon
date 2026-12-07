@@ -159,8 +159,13 @@ function tokenValue(rules, scope, token) {
 function run() {
   const problems = [];
   let rules = [];
+  let sourceRules = [];
+  // 与 check-fingerprint-refs.js 同口径：name.<8~12位哈希>.ext 是构建产物，不作源码门禁依据
+  const HASHED_RE = /\.[A-Za-z0-9_-]{8,12}\.[A-Za-z0-9]+$/;
   for (const f of collectCssFiles()) {
-    rules = rules.concat(cssRules(stripComments(fs.readFileSync(path.join(ROOT, f), 'utf8'))));
+    const parsed = cssRules(stripComments(fs.readFileSync(path.join(ROOT, f), 'utf8')));
+    rules = rules.concat(parsed);
+    if (!HASHED_RE.test(path.basename(f))) sourceRules = sourceRules.concat(parsed);
   }
 
   // 1. 令牌层：白字背景令牌的对比度
@@ -191,6 +196,16 @@ function run() {
         problems.push(`载体 ${r.selector} 反色字背景用了未验证的 var(${t})，应改 var(--primary)（审计 T4）`);
       }
     }
+  }
+
+  // 3. 背景层：反色字载体若只写 background-image 会覆盖前置 background 简写的底色，
+  //    导致主 CTA 底色透明（WO-389）。必须显式声明 background-color。
+  const BG_COLOR_RE = /(?:^|;)\s*background-color\s*:/i;
+  for (const r of sourceRules) {
+    if (!CONFIG.carriers.some((c) => r.selector.includes(c))) continue;
+    if (!/background-image\s*:/i.test(r.body)) continue;
+    if (BG_COLOR_RE.test(r.body)) continue;
+    problems.push(`载体 ${r.selector} 声明 background-image 但未显式声明 background-color，会覆盖简写底色令其透明（WO-389）`);
   }
 
   return problems;

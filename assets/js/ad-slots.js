@@ -1011,6 +1011,18 @@
     });
   }
 
+  // WO-393：脚本加载时（defer，早于 DOMContentLoaded 的 govern）已带 promo 静音的宿主视为
+  // 静态静音页，跳过 fetch；运行期 govern 打上的 promo 不算——那类位由 showHost 清标记后仍可见。
+  function snapshotStaticMuted(selector) {
+    var out = [];
+    try {
+      var nodes = (global.document || {}).querySelectorAll ? global.document.querySelectorAll(selector) : [];
+      for (var i = 0; i < nodes.length; i++) out.push(nodes[i]);
+    } catch (e) { /* 静默降级 */ }
+    return out;
+  }
+  var STATIC_MUTED_AD = snapshotStaticMuted('[data-ad-slot][data-shell-muted="promo"]');
+
   // 扫描尚未处理过的容器并标记（静态站一次性加载与 SPA 多次 scan 共用）
   function collectHosts(doc) {
     var all = doc.querySelectorAll('[data-ad-slot]');
@@ -1018,6 +1030,8 @@
     for (var i = 0; i < all.length; i++) {
       if (all[i].getAttribute('data-ad-scanned') === '1') continue;
       all[i].setAttribute('data-ad-scanned', '1');
+      // WO-393：静态静音位不拉广告，避免静音页对 OSS / alicdn 产生请求。
+      if (STATIC_MUTED_AD.indexOf(all[i]) !== -1) continue;
       out.push(all[i]);
     }
     return out;

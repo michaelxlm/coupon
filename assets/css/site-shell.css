@@ -33,6 +33,11 @@
 [data-ad-empty] {
   display: none !important;
 }
+/* WO-393：已填充的券位对静音让路——运行期 site-shell govern 按硬配额打 promo 静音后，
+   券位若已拿到真实数据则须可见（外层 section 由 coupon-slot.js 同步摘除静音标记）。 */
+[data-coupon-slot][data-coupon-filled="1"] {
+  display: block !important;
+}
 [data-ad-slot],
 [data-coupon-slot],
 [data-img-slot],

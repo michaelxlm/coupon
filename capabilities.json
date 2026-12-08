@@ -1,6 +1,6 @@
 {
-  "version": "1.2.0",
-  "updated": "2026-11-08",
+  "version": "1.3.0",
+  "updated": "2026-12-08",
   "source": "main-api/app/docs/knowledge-base/05-项目优化建议.md §Part 6 五 功能归属与迁移总览（原 07 已并入）；工单见 11-开发任务清单.md §4.2；WO-156 ⑥ 微信能力卡登记",
   "note": "跨站能力单一事实源。每站对外可嵌入能力唯一清单，供前端软互联出站组件（WO-83）与功能落点评估脚本 feature-placement.js（WO-79）同一份数据消费。改动本文件即六站同步。",
   "fieldLegend": {
@@ -38,6 +38,28 @@
       "entryUrl": "https://2002cs.com/color-wheel.html",
       "embedMode": "copy-link | iframe",
       "hostConstraint": "E7：小程序不内嵌 H5（走复制链接）；H5 端可 iframe（命中 embedAllowlist 即放行）",
+      "embedParam": "?embed=1",
+      "namespace": null,
+      "status": "live"
+    },
+    {
+      "site": "color-tool",
+      "capability": "image-compress",
+      "label": "图片压缩与尺寸调整",
+      "entryUrl": "https://2002cs.com/image-compress.html",
+      "embedMode": "copy-link | iframe",
+      "hostConstraint": "E7：小程序不内嵌 H5（走复制链接）；H5 端可 iframe（命中 embedAllowlist 即放行）。图片本地等比缩放与 JPG 重编码，不上传服务端",
+      "embedParam": "?embed=1",
+      "namespace": null,
+      "status": "live"
+    },
+    {
+      "site": "color-tool",
+      "capability": "label-generator",
+      "label": "标签生成（二维码 / Code128 条形码）",
+      "entryUrl": "https://2002cs.com/label-generator.html",
+      "embedMode": "copy-link | iframe",
+      "hostConstraint": "E7：小程序不内嵌 H5（走复制链接）；H5 端可 iframe（命中 embedAllowlist 即放行）。QR（UTF-8 中文、L/M/Q/H 自动选版）与 Code128 均为本地零依赖真编码，不调外部接口",
       "embedParam": "?embed=1",
       "namespace": null,
       "status": "live"

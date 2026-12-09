@@ -55,7 +55,9 @@ function readSeoEnhanceLd() {
     const full = path.join(ROOT, 'data', 'seo-enhance.json');
     if (!fs.existsSync(full)) return [];
     const json = JSON.parse(fs.readFileSync(full, 'utf8'));
-    const site = (json && json.sites && json.sites.coupon) || (json && json.sites && json.sites['*']);
+    // coupon 是券聚合站：通用 '*' LD 注入的是 287 条 Article，会把首页撑到 224KB 且误标文章。
+    // 只取 coupon 专有 LD；没有就没有，不用全站通用文章结构化数据兜底。
+    const site = json && json.sites && json.sites.coupon;
     return (site && Array.isArray(site.ld))
       ? site.ld.map(LD.sanitizeSeoEnhanceLd).filter(Boolean)
       : [];

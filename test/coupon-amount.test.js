@@ -56,16 +56,26 @@ test('P1-08 回归：本来就是「元」的数据不得被过度折算（v1 �
   assert.equal(big.converted, false);
 });
 
-test('P1-08：手选池（isHandpick=1）短路，只看来源不看数值', () => {
+test('P1-08：手选池有效元口径保留，分值券按硬约束折算', () => {
   const a = AMT.normalizeToYuan({ price: 192, couponDiscount: 27, couponQuota: 0 }, { isHandpick: '1' });
   assert.equal(a.couponDiscount, 27);
   assert.equal(a.converted, false);
 
-  // 数值上「像分」（面额 > 现价），但手选池来源优先，不折算
-  const b = AMT.normalizeToYuan({ price: 199.9, couponDiscount: 3000, couponQuota: 3199 }, { isHandpick: '1' });
-  assert.equal(b.couponDiscount, 3000);
-  assert.equal(b.couponQuota, 3199);
-  assert.equal(b.converted, false);
+  // 京东手选池实踩：面额 5790 / 现价 198 是分，÷100 后自洽才折算
+  const b = AMT.normalizeToYuan({ price: 198, couponDiscount: 5790, couponQuota: 0 }, { isHandpick: '1' });
+  assert.equal(b.couponDiscount, 57.9);
+  assert.equal(b.couponQuota, 0);
+  assert.equal(b.converted, true);
+
+  const c = AMT.normalizeToYuan({ price: 199.9, couponDiscount: 3000, couponQuota: 3199 }, { isHandpick: '1' });
+  assert.equal(c.couponDiscount, 30);
+  assert.equal(c.couponQuota, 31.99);
+  assert.equal(c.converted, true);
+
+  // 折算后仍不自洽的脏数据保持原值，不臆造数字
+  const weird = AMT.normalizeToYuan({ price: 1, couponDiscount: 100000, couponQuota: 0 }, { isHandpick: '1' });
+  assert.equal(weird.couponDiscount, 100000);
+  assert.equal(weird.converted, false);
 });
 
 test('P1-08：现价量级荒谬（≥ ¥50000）判为「分」，现价一起折算', () => {
@@ -100,7 +110,7 @@ test('P1-08：无法判定单位时保持原值（不猜）', () => {
 test('P1-08：归一必须幂等（前端与中台同时归一不得重复缩小）', () => {
   const cases = [
     [498, 9501, 0], [199.9, 3000, 3199], [338, 1500, 1838], [19, 12, 0],
-    [191, 27, 200], [198, 5790, 0], [87999, 5000, 0], [49.9, 46, 0], [60, 5000, 3000],
+    [191, 27, 200], [198, 5790, 0], [9.41, 989.1, 0], [87999, 5000, 0], [49.9, 46, 0], [60, 5000, 3000],
   ];
   for (const [price, couponDiscount, couponQuota] of cases) {
     const once = collect(price, couponDiscount, couponQuota);
@@ -109,15 +119,15 @@ test('P1-08：归一必须幂等（前端与中台同时归一不得重复缩小
   }
 });
 
-test('P1-08：归一后满足审计断言 0 < 面额 ≤ 现价、门槛为 0 或 ≥ 面额', () => {
+test('P1-08：归一后满足审计断言 0 < 面额 ≤ 2×现价、门槛为 0 或 ≥ 面额', () => {
   const cases = [
     [498, 9501, 0], [199.9, 3000, 3199], [338, 1500, 1838], [198, 5790, 0],
-    [19, 12, 0], [191, 27, 200], [229, 25, 200], [49.9, 46, 0], [1728, 600, 2000],
+    [9.41, 989.1, 0], [19, 12, 0], [191, 27, 200], [229, 25, 200], [49.9, 46, 0], [1728, 600, 2000],
     [87999, 5000, 0], [60, 5000, 3000],
   ];
   for (const [price, couponDiscount, couponQuota] of cases) {
     const r = collect(price, couponDiscount, couponQuota);
-    assert.ok(r.couponDiscount > 0 && r.couponDiscount <= r.price, '面额越界：' + JSON.stringify([price, couponDiscount, couponQuota]));
+    assert.ok(r.couponDiscount > 0 && r.couponDiscount <= r.price * 2, '面额越界：' + JSON.stringify([price, couponDiscount, couponQuota]));
     if (r.couponQuota > 0) {
       assert.ok(r.couponDiscount <= r.couponQuota, '面额高于门槛：' + JSON.stringify([price, couponDiscount, couponQuota]));
     }

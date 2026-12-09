@@ -5,7 +5,7 @@
 # coupon · 热记忆片段（自动生成，勿手改）
 
 > 由 `knowledge/scripts/build-hotmem.js` 从库内 `hot: true` 条目编译，事实源是知识库仓。
-> 生成时间：2026-12-09 01:51Z　条数：4
+> 生成时间：2026-12-09 09:50Z　条数：4
 - **架构口径：零依赖纯静态 + 部署前可选预渲染**（2026-12-09）
   coupon（小满券仓 · coupon.zangeng.com）为**零依赖纯静态站**，券数据接口 + 部署前可选预渲染（`scripts/build.js`，CI fail-soft——预渲染失败不阻断发布）；数据源架构与空卡根因规避见跨站规范。
   出处：`10-projects/coupon/decisions.md:16`

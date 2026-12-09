@@ -139,6 +139,17 @@
     }
   }
 
+  /** 判断 slot 是否已完成异步渲染（有数据填充或明确空态）；未完成的预留高度不参与配额 */
+  function isSlotUnresolved(el) {
+    if (el.hasAttribute('data-ad-slot'))
+      return !el.hasAttribute('data-ad-filled') && !el.hasAttribute('data-ad-empty');
+    if (el.hasAttribute('data-coupon-slot'))
+      return !el.hasAttribute('data-coupon-filled');
+    if (el.hasAttribute('data-img-slot'))
+      return !el.hasAttribute('data-img-filled');
+    return false;
+  }
+
   /** 广告硬配额：优先级 + 首屏 + 辅助位 + 总数四道闸 */
   function govern() {
     var nodes = doc.querySelectorAll(HOST_SEL);
@@ -148,6 +159,10 @@
       if (el.closest && el.closest('.ss-slots')) continue;
       // 未渲染的宿主（被 :empty / data-ad-empty / 页脚隐藏）不参与配额，避免占用首屏名额
       if (el.getClientRects && el.getClientRects().length === 0) continue;
+      // CLS 修复：slot-loader 异步渲染前 CSS 预留了 min-height，首帧 govern() 不应把
+      // 仅有预留高度、尚无实际数据的宿主计入配额并静音，否则 display:none 导致整节塌陷。
+      // 等 filled/empty 标记到位后 MutationObserver 重算，此时静音属 hadRecentChange、不计入 CLS。
+      if (isSlotUnresolved(el)) continue;
       list.push({ el: el, i: i, p: priority(el), top: docTop(el) });
     }
     list.sort(function (a, b) { return b.p - a.p || a.i - b.i; });

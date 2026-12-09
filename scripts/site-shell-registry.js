@@ -38,7 +38,7 @@ const SITES = [
   {
     key: 'visitor', domain: 'fangkelianmeng.com', name: '访客小站', label: '访客小站',
     tagline: '纯静态、免登录的在线小工具集合', group: 'tool', type: 'tool',
-    brand: '#6366f1', icp: '京ICP备18062653号-23', adQuota: 1,
+    brand: '#6366f1', icp: '京ICP备18062653号-23', adQuota: 2,
     about: '/about.html', privacy: '/about.html#privacy', sitemap: '/sitemap.xml',
     source: '文本工具在浏览器本地运算；IP 查询会请求中台及其数据提供方。',
     update: '工具按需增补，修复后直接发布新版本。',
@@ -46,7 +46,7 @@ const SITES = [
   {
     key: 'main-img', domain: 'img.fangkelianmeng.com', name: '小满美图', label: '小满美图',
     tagline: '图片素材浏览与分类画廊', group: 'gallery', type: 'gallery',
-    brand: '#db2777', icp: '京ICP备18062653号-23', adQuota: 1,
+    brand: '#db2777', icp: '京ICP备18062653号-23', adQuota: 2,
     about: '/about.html', privacy: '/about.html#privacy', sitemap: '/sitemap.xml',
     source: '图片索引来自本站内容接口，版权归原作者所有。',
     disclaimer: '图片标题、描述与版权信息来自第三方数据源，本站仅作索引展示，使用前请自行核实来源与授权。',

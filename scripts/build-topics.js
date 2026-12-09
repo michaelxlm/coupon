@@ -30,6 +30,8 @@ const P = require('@xuyiheng/static-build-kit/shared-partials'); // WO-164 ④ �
 const LD = require('./product-ld'); // 聚合站列表项单一口径，不输出 Product/MerchantListing
 const AMT = require('../assets/js/coupon-amount.js'); // 券金额单位归一：面额/门槛 分→元（审计 P1-08，与 build.js 同口径）
 const { COUPON_SITE, TOPIC_NAV } = require('./site-config');
+const { checkText } = require('./ad-law-guard');
+
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE_URL_DEFAULT = (process.env.COUPON_SITE_URL || 'https://coupon.zangeng.com').replace(/\/+$/, '');
@@ -335,6 +337,70 @@ function replaceBlock(html, pair, inner) {
   return html;
 }
 
+/* ---------------- WO-387 券单分享卡（SVG 直出 + noindex 落地） ---------------- */
+function discountRange(list) {
+  var discounts = list.map(function (c) { var amt = amtOf(c); return amt.couponDiscount; }).filter(function (v) { return v > 0; });
+  if (!discounts.length) return { min: 0, max: 0, text: '以券页为准' };
+  var min = Math.min.apply(null, discounts), max = Math.max.apply(null, discounts);
+  return { min: min, max: max, text: min === max ? ('¥' + min.toFixed(0)) : ('¥' + min.toFixed(0) + '–¥' + max.toFixed(0)) };
+}
+
+function shareSvg(topic, range, updatedAt) {
+  var copy = topic.title + ' · 优惠区间 ' + range.text;
+  var guard = checkText(copy);
+  if (!guard.ok) throw new Error('分享卡文案命中广告法禁词：' + guard.hit);
+  var time = String(updatedAt || '').replace(/[&<>"]/g, '');
+  var title = esc(topic.title);
+  var amount = esc(range.text);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n'
+    + '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="' + title + '券单分享卡">'
+    + '<rect width="1200" height="630" fill="#fff5f5"/>'
+    + '<rect x="0" y="0" width="16" height="630" fill="#e11d2e"/>'
+    + '<rect x="70" y="80" width="1060" height="470" rx="28" fill="#ffffff" stroke="#fecaca" stroke-width="3"/>'
+    + '<text x="110" y="180" fill="#e11d2e" font-family="sans-serif" font-size="40" font-weight="700">' + title + '</text>'
+    + '<text x="110" y="330" fill="#111827" font-family="sans-serif" font-size="86" font-weight="700">' + amount + '</text>'
+    + '<text x="110" y="396" fill="#6b7280" font-family="sans-serif" font-size="28">优惠区间来自券池快照 · 非价格承诺</text>'
+    + '<line x1="110" y1="440" x2="1090" y2="440" stroke="#fecaca" stroke-width="2"/>'
+    + '<text x="110" y="492" fill="#6b7280" font-family="sans-serif" font-size="24">数据更新时间：' + esc(time) + '</text>'
+    + '<text x="110" y="532" fill="#e11d2e" font-family="sans-serif" font-size="22">coupon.zangeng.com · 以商家活动页实时价格为准</text>'
+    + '</svg>\n';
+}
+
+function shareLanding(topic, range, updatedAt, siteUrl) {
+  var guard = checkText(topic.title + '优惠区间 ' + range.text);
+  if (!guard.ok) throw new Error('分享落地文案命中广告法禁词：' + guard.hit);
+  var canonical = siteUrl + '/share/' + topic.slug + '.html';
+  var time = String(updatedAt || '').replace(/[<>&"]/g, '');
+  return '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n'
+    + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    + '<title>' + esc(topic.title) + '券单分享卡 · 小满券仓</title>\n'
+    + '<meta name="description" content="' + esc(topic.title) + '券单快照，优惠区间 ' + esc(range.text) + '，数据更新时间 ' + esc(time) + '。">\n'
+    + '<meta name="robots" content="noindex, follow">\n'
+    + '<link rel="canonical" href="' + canonical + '">\n'
+    + '<meta property="og:image" content="' + siteUrl + '/share/' + topic.slug + '.svg">\n'
+    + '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+    + '</head>\n<body>\n<main>\n<h1>' + esc(topic.title) + '券单快照</h1>\n'
+    + '<p>优惠区间：' + esc(range.text) + '</p>\n<p>数据更新时间：' + esc(time) + '</p>\n'
+    + '<img src="/share/' + topic.slug + '.svg" width="1200" height="630" alt="' + esc(topic.title) + '券单分享卡">\n'
+    + '<p><a href="/topic/' + topic.slug + '.html">查看该场景全部券</a></p>\n'
+    + '</main>\n</body>\n</html>\n';
+}
+
+function buildTopicShares(snapshot, siteUrl, topics, lists) {
+  var outDir = path.join(ROOT, 'share');
+  if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
+  var updatedAt = snapshot.updatedAt || new Date().toISOString();
+  topics.forEach(function (t) {
+    var list = lists[t.slug] || [];
+    var range = discountRange(list);
+    var svg = shareSvg(t, range, updatedAt);
+    var html = shareLanding(t, range, updatedAt, siteUrl);
+    fs.writeFileSync(path.join(outDir, t.slug + '.svg'), svg, 'utf8');
+    fs.writeFileSync(path.join(outDir, t.slug + '.html'), html, 'utf8');
+    console.log('[build-topics] share/' + t.slug + '.svg + .html：优惠区间 ' + range.text + ' / 更新时间 ' + updatedAt);
+  });
+}
+
 /* ---------------- 主流程 ---------------- */
 function buildTopics(snapshot, siteUrlOpt, options) {
   const SITE_URL = String(siteUrlOpt || SITE_URL_DEFAULT).replace(/\/+$/, '');
@@ -351,9 +417,11 @@ function buildTopics(snapshot, siteUrlOpt, options) {
 
   const slugs = [];
   const counts = {};
+  const topicLists = {};
   topics.forEach(function (t) {
     const list = sceneList(pool, buckets, hot, t);
     counts[t.slug] = list.length;
+    topicLists[t.slug] = list;
     // AI 导语优先（content/topicIntro 构建期拉取）；未命中/生成失败回落 topics.json 场景导语
     const aiIntro = String(aiIntros[t.slug] || '').trim();
     const sceneIntro = aiIntro || String(t.intro || t.desc || '').trim();
@@ -379,6 +447,7 @@ function buildTopics(snapshot, siteUrlOpt, options) {
     console.log('[build-topics] topic/' + t.slug + '.html：比价 ' + Math.min(list.length, TOP_N) + ' 行 / 卡片 ' + Math.min(list.length, GRID_TOP) + ' 张 / 导语 ' + (introSource === 'ai' ? 'AI' : '静态兜底'));
     slugs.push(t.slug);
   });
+  buildTopicShares(snap, SITE_URL, topics.concat([{ slug: 'index', title: '券仓精选', kw: '优惠券' }]), Object.assign({}, topicLists, { index: hot }));
   buildTopicIndex(topics, counts, SITE_URL);
   slugs.push('index');
   console.log('[build-topics] 完成，共 ' + topics.length + ' 个场景导购页 + 1 个索引页');
@@ -388,7 +457,7 @@ function buildTopics(snapshot, siteUrlOpt, options) {
 module.exports = { buildTopics, __helpers: {
   // 供 build-commercial.js（WO-121 高商业意图页）复用同一取数/渲染/口径，避免卡片、比价、JSON-LD 漂移
   buildPool, sceneList, sortScene, sortByValue, buildCard, renderCompare, renderGrid, renderFaq,
-  jsonLdBlock, applyChrome, replaceBlock, esc, safeUrl, cardLink, isLinkable, isExpired, BLOCKS,
+  jsonLdBlock, applyChrome, replaceBlock, esc, safeUrl, cardLink, isLinkable, isExpired, BLOCKS, discountRange, shareSvg, shareLanding, checkText,
 } };
 
 // 独立运行：读盘上快照后生成

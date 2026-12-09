@@ -307,6 +307,16 @@ function firstJsonLdValid(file) {
   else ok('首页无散装脚本回潮（8 个模块均由 bundle 承载）');
 }
 
+// 11b) WO-396 首页体积 / 结构化数据 / 首屏图片尺寸门禁（阈值与解析见 scripts/home-gate.js 单源）
+{
+  const homeFile = path.join(ROOT, 'index.html');
+  if (fs.existsSync(homeFile)) {
+    const problems = require('./home-gate').checkHome(fs.readFileSync(homeFile, 'utf8'));
+    if (problems.length) err('首页体积/结构化数据门禁：' + problems.join('；'));
+    else ok('首页体积/结构化数据门禁通过（≤120KB · 1 ItemList · 0 Article · 首屏图显式尺寸）');
+  }
+}
+
 // 12) 券质量门禁：原始快照只做审计，对客投影必须 0 无券 / 0 过期 / 0 重复且与原始数据同源。
 {
   const rawPath = path.join(ROOT, 'data', 'coupon-snapshot.raw.json');

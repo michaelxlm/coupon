@@ -443,8 +443,8 @@ function renderHub(site, cfg, refs, hasEnHub, existingHub) {
   return '<!doctype html>\n<html lang="zh-CN" data-theme-default="light">\n<head>\n' +
     '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
     themeBoot + '\n' +
-    '<title>全部站点 · 站群导航</title>\n' +
-    '<meta name="description" content="九站站群导航：工具、内容、画廊与选车站点一览。">\n' +
+    '<title>全部站点 · 站群导航与全部跨站入口一览</title>\n' +
+    '<meta name="description" content="九站站群导航页面：按内容类型与工具分类聚合展示同一作者维护的全部网站入口，涵盖年表、笔记、优惠券、调色盘、美图、商户、博客与工具站，可快速跳转到各站点首页与主要功能页。">\n' +
     '<link rel="canonical" href="' + canonical + '">' + (alternates ? '\n' + alternates : '') + '\n' +
     renderTokensCss(site) + '\n' +
     renderCss(refs) + '\n' + navSeamless + '\n' +

@@ -479,12 +479,12 @@
 
   function showStatus(text, retryFn) {
     statusEl.textContent = text;
-    statusEl.hidden = false;
+    statusEl.hidden = false; statusEl.classList.add('ui-state'); statusEl.dataset.state = (statusEl.getAttribute('aria-busy') === 'true') ? 'loading' : (retryFn ? 'error' : (statusEl.classList.contains('is-fallback') ? 'offline' : 'empty'));
     statusEl.setAttribute('aria-busy', 'false');
     var old = $('listRetry');
     if (old) old.parentNode && old.parentNode.removeChild(old);
     if (retryFn) {
-      var btn = el('button', 'btn btn-ghost cp-retry', '重试');
+      var btn = el('button', 'btn btn-ghost cp-retry ui-btn', '重试');
       btn.id = 'listRetry';
       btn.type = 'button';
       btn.addEventListener('click', function () { retryFn(); });
@@ -690,7 +690,7 @@
   }
 
   function init() {
-    grid = $('listGrid'); statusEl = $('listState'); moreBtn = $('listMore');
+    grid = $('listGrid'); statusEl = $('listState'); moreBtn = $('listMore'); if (moreBtn) moreBtn.classList.add('ui-btn');
     // 诚实统计文案落点（审计 line 852）：动态注入独立计数元素，避免逐个改 25 个列表页 HTML
     countEl = $('listCount');
     if (!countEl && grid && grid.parentNode) {

@@ -808,13 +808,13 @@
   // 状态区（aria-live 已在 index.html 上声明），带错误态重试按钮
   function showStatus(text, retryFn) {
     statusEl.textContent = text;
-    statusEl.hidden = false;
+    statusEl.hidden = false; statusEl.classList.add('ui-state'); statusEl.dataset.state = (statusEl.getAttribute('aria-busy') === 'true') ? 'loading' : (retryFn ? 'error' : (statusEl.classList.contains('is-fallback') ? 'offline' : 'empty'));
     statusEl.setAttribute('aria-busy', 'false');
     // 清除上一次残留的重试按钮
     var old = $('cpRetry');
     if (old) old.parentNode && old.parentNode.removeChild(old);
     if (retryFn) {
-      var btn = el('button', 'btn btn-ghost cp-retry', '重试');
+      var btn = el('button', 'btn btn-ghost cp-retry ui-btn', '重试');
       btn.id = 'cpRetry';
       btn.type = 'button';
       btn.addEventListener('click', function () { retryFn(); });
@@ -1033,7 +1033,7 @@
   }
 
   function init() {
-    grid = $('cpGrid'); statusEl = $('cpState'); moreBtn = $('cpMore');
+    grid = $('cpGrid'); statusEl = $('cpState'); moreBtn = $('cpMore'); if (moreBtn) moreBtn.classList.add('ui-btn');
     tabs = $('cpTabs'); searchForm = $('cpSearchForm'); searchInput = $('cpSearchInput');
     sortSelect = $('cpSort');
     if (!grid || !statusEl) return;

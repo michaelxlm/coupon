@@ -372,7 +372,7 @@ function shareLanding(topic, range, updatedAt, siteUrl) {
   var canonical = siteUrl + '/share/' + topic.slug + '.html';
   var time = String(updatedAt || '').replace(/[<>&"]/g, '');
   return '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n'
-    + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    + '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
     + '<title>' + esc(topic.title) + '券单分享卡 · 小满券仓</title>\n'
     + '<meta name="description" content="' + esc(topic.title) + '券单快照，优惠区间 ' + esc(range.text) + '，数据更新时间 ' + esc(time) + '。">\n'
     + '<meta name="robots" content="noindex, follow">\n'

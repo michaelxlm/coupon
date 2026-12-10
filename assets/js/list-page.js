@@ -1,7 +1,7 @@
 /* ==========================================================================
    list-page.js · 小满券仓通用券列表页交互（browse / rank / category 三模式）
    —— 依 <body data-mode> 分支驱动，复用中台优惠券前台接口（当前数据源京东，后续可接多平台），纯静态、静默失败。
-     · browse   ：paging 无关键词，无限「加载更多」分页浏览全部好物。
+     · browse   ：paging 无关键词，无限「加载更多」分页浏览全部好物。非搜索 + 默认排序时走 keyset 游标（后端 couponKeyset.enable 开则回 hasMore/nextCursor，关则自动回退页码）。
      · rank     ：日 / 周 / 月榜单 tab，一次取 RANK_LIMIT=100 条后前端本地分页（后端无 page 参数）。
      · category ：paging?search=<data-kw>，关键词映射品类 + 加载更多。
    健壮性对齐 coupon-page.js：AbortController 超时 + 自增 token 丢弃过期响应 + 同参短时内存缓存。
@@ -37,7 +37,13 @@
     var tt = $('topicTitle'); if (tt) tt.textContent = global.__TOPIC__.title || '';
   }
 
-  var state = { period: 'week', page: 1, hasMore: false, loading: false, sort: '', price: '', platform: '', disc: '', cats: [], search: searchTerm, list: [], rankAll: [], rankShown: 0 };
+  var state = { period: 'week', page: 1, hasMore: false, loading: false, sort: '', price: '', platform: '', disc: '', cats: [], search: searchTerm, list: [], rankAll: [], rankShown: 0, cursor: '', keyset: false };
+
+  // keyset 游标深分页（05 §19.2 P1 · coupon P1-1）适用范围，与后端 keysetCursor.isKeysetSupported 逐字对齐：
+  // 仅 browse 模式的「非搜索 + 默认排序（createTime 倒序）」一档。品类（data-kw 即 search）、榜单（/rank）
+  // 与任何显式 sort（value/discount/expire/price*）都不在游标口径内 —— 后端对越界请求返回 keysetError 而非静默退化为页码，
+  // 故前端必须自己挡在门外，越界一律走原页码分页。
+  function keysetEligible() { return mode === 'browse' && !state.search && !kw && !state.sort; }
 
   var grid, statusEl, moreBtn, tabs, sortSelect, priceSelect, discSelect, catBar, countEl;
   var loadActions = {};
@@ -574,16 +580,34 @@
   }
 
   // browse / category：分页 + 加载更多
+  // 游标优先（05 §19.2 P1）：browse「非搜索 + 默认排序」时首屏就按 keyset=1 取游标，续页带 cursor；
+  // 其余（品类搜索 / 榜单 / 任何显式 sort）与后端开关未开时，自动回退到原页码分页。
   function loadPaging(reset) {
     var token = reset ? ++viewToken : viewToken;
-    if (reset) { state.page = 1; state.list = []; showSkeleton(8); setLoading(true, true); }
+    var eligible = keysetEligible();
+    if (reset) {
+      state.page = 1;
+      state.list = [];
+      state.cursor = '';
+      // 首屏乐观按游标口径请求（首页 keyset=1）；回调按响应体 d.keyset 判定后端是否真的走了游标
+      state.keyset = eligible;
+      showSkeleton(8); setLoading(true, true);
+    }
     else setLoading(true);
     var action = loadActions.paging = function () { loadPaging(reset); };
-    var params = [ [ 'page', state.page ], [ 'pageSize', PAGE_SIZE ] ];
-    // 非「默认(createTime 倒序)」排序时向后端透传真实排序值（discount=券值优先 / expire=即将失效），由后端保证分页语义
-    if (state.sort) params.push([ 'sort', state.sort ]);
-    if (state.search) params.unshift([ 'search', state.search ]);
-    else if (mode === 'category' && kw) params.unshift([ 'search', kw ]);
+    var params = [ [ 'pageSize', PAGE_SIZE ] ];
+    // 首屏乐观按游标请求；若后端开关未开而回了页码结构，回调会把 state.keyset 锁为 false，续页即改走下面页码分支（不重发游标导致拿同一页）
+    if (eligible && state.keyset) {
+      // 游标口径不传 page：首页 keyset=1、续页 cursor=<上页 nextCursor>
+      if (reset || !state.cursor) params.push([ 'keyset', '1' ]);
+      else params.push([ 'cursor', state.cursor ]);
+    } else {
+      params.push([ 'page', state.page ]);
+      // 非「默认(createTime 倒序)」排序时向后端透传真实排序值（discount=券值优先 / expire=即将失效），由后端保证分页语义
+      if (state.sort) params.push([ 'sort', state.sort ]);
+      if (state.search) params.unshift([ 'search', state.search ]);
+      else if (mode === 'category' && kw) params.unshift([ 'search', kw ]);
+    }
     var url = buildUrl('/paging', params);
     markStale(false);
     request(url, function (err, d) {
@@ -596,6 +620,8 @@
           else arr = (snap && snap.browse) || [];
           if (arr.length) {
             state.page = 1;
+            state.keyset = false;
+            state.cursor = '';
             state.list = dedupeResult(cleanResult(arr));
             var appendMode = false;
             render(currentView(), false);
@@ -609,13 +635,22 @@
         });
         return;
       }
+      // 后端可能因 couponKeyset.enable 关而回页码结构：首屏探测并锁定本页会话模式，之后续页口径保持一致
+      var isKeyset = !!(d && d.keyset === true && !d.keysetError);
+      if (reset && eligible && !isKeyset) state.keyset = false;
       var list = dedupeResult(cleanResult(pickList(d)));
       state.list = state.list.concat(list);
       // 排序生效时追加也全量重排保序；无排序时维持新一页追加
       var appendMode = !reset && !state.sort;
       render(sortList(filterPlat(appendMode ? list : state.list).filter(matchPrice).filter(matchDiscount).filter(matchCategory)), appendMode);
-      var count = Number(d && d.count) || 0;
-      state.hasMore = state.page * PAGE_SIZE < count;
+      if (state.keyset && isKeyset) {
+        // 游标口径：判据从 count 改为 hasMore，且只有拿到 nextCursor 才允许继续翻
+        state.cursor = d.nextCursor || '';
+        state.hasMore = !!d.hasMore && !!state.cursor;
+      } else {
+        var count = Number(d && d.count) || 0;
+        state.hasMore = state.page * PAGE_SIZE < count;
+      }
       if (moreBtn) moreBtn.hidden = !(state.hasMore && list.length);
       global.setTimeout(tryAutoMore, 350);
     }, { cache: false });
@@ -714,7 +749,9 @@
           updateRankMore();
           return;
         }
-        render(currentView(), false);
+        // 排序语义由后端保证（browse 各档命中不同索引/过滤，客户端只重排已加载页会拿到错序或漏数据）：
+        // 切换排序一律重拉首页，browse「默认」档据此进入 keyset 游标口径
+        loadPaging(true);
       });
     }
 
@@ -787,7 +824,7 @@
     if (moreBtn) {
       moreBtn.addEventListener('click', function () {
         if (state.loading || !state.hasMore) return;
-        state.page += 1;
+        if (!state.keyset) state.page += 1; // 游标口径靠 cursor 续页，不推进页码；页码口径才 +1
         loadPaging(false);
       });
     }

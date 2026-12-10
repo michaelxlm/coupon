@@ -211,6 +211,15 @@ function renderCss(refs) {
   return block('css', '<link rel="stylesheet" href="' + refs.css + '" data-site-shell="css">\n' +
     '<link rel="stylesheet" href="' + refs.ui + '" data-ui-baseline="css">');
 }
+// WO-368 / WO-375：tokens 落点单一判定。color-tool 把 tokens.css 放仓根，其余八站在 assets/css 下。
+// hub 与错误页都不能只挂 site-shell.css + ui-baseline.css：ui-baseline 的 --space-* / --color-* /
+// --tap-min 等变量只能由 tokens.css 提供，缺入口会使这些声明在计算期失效。
+function tokensHref(site) {
+  return site.key === 'color-tool' ? '/tokens.css' : '/assets/css/tokens.css';
+}
+function renderTokensCss(site) {
+  return '<link rel="stylesheet" href="' + tokensHref(site) + '" data-site-tokens="css">';
+}
 function renderRuntime(cfg, refs, lang) {
   const json = JSON.stringify(cfg).replace(/</g, '\\u003c');
   const cfgTag = '<script id="site-shell-config" type="application/json">' + json + '</' + 'script>';
@@ -437,6 +446,7 @@ function renderHub(site, cfg, refs, hasEnHub, existingHub) {
     '<title>全部站点 · 站群导航</title>\n' +
     '<meta name="description" content="九站站群导航：工具、内容、画廊与选车站点一览。">\n' +
     '<link rel="canonical" href="' + canonical + '">' + (alternates ? '\n' + alternates : '') + '\n' +
+    renderTokensCss(site) + '\n' +
     renderCss(refs) + '\n' + navSeamless + '\n' +
     '</head>\n<body class="ss-hub" data-site-shell-hub="1">\n' +
     '<main class="ss-hub-main">\n  <header class="ss-hub-head">' +
@@ -517,7 +527,7 @@ function renderErrorPage(site, cfg, refs, status, sourceDigest) {
   const copy = status === 404
     ? ['页面不存在', '您访问的页面不存在或已迁移，请返回首页继续浏览。']
     : ['服务暂时不可用', '服务暂时无法完成请求，请稍后重试或返回首页。'];
-  const tokens = site.key === 'color-tool' ? '/tokens.css' : '/assets/css/tokens.css';
+  const tokens = tokensHref(site);
   return '<!doctype html>\n<html lang="zh-CN" data-theme-default="light">\n<head>\n' +
     '<meta charset="utf-8">\n' + normalizeViewport('<head>\n</head>').replace(/<\/?head>/g, '') + '\n' +
     PARTIALS.renderThemeBoot({ legacy: [ '__theme', 'theme' ] }) + '\n' +

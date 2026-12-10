@@ -20,18 +20,18 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-4, 16px);
   margin-bottom: 10px;
 }
 /* 工具栏左侧标题组：替代独立 section-head，压缩首屏空档 */
 .cp-toolbar-main { min-width: 0; }
 .cp-toolbar-title { margin: 0; font-size: clamp(21px, 2.2vw, 26px); line-height: 1.25; letter-spacing: -0.01em; }
-.cp-toolbar-desc { margin: 4px 0 0; color: var(--text-muted); font-size: 0.875rem; }
+.cp-toolbar-desc { margin: var(--space-1, 4px) 0 0; color: var(--text-muted); font-size: 0.875rem; }
 .cp-toolbar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-left: auto; }
 .cp-tabs {
   display: inline-flex;
-  gap: 4px;
-  padding: 4px;
+  gap: var(--space-1, 4px);
+  padding: var(--space-1, 4px);
   border-radius: var(--radius-pill);
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -43,7 +43,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 8px 18px;
+  padding: var(--space-2, 8px) 18px;
   border-radius: var(--radius-pill);
   cursor: pointer;
   font-size: 0.9375rem;
@@ -58,8 +58,8 @@
 /* 平台筛选（JS 动态注入 .cp-toolbar；数据带 platform 后才显示，京东/淘宝混合期可见） */
 .cp-plat {
   display: inline-flex;
-  gap: 4px;
-  padding: 4px;
+  gap: var(--space-1, 4px);
+  padding: var(--space-1, 4px);
   border-radius: var(--radius-pill);
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -68,7 +68,7 @@
 .cp-plat-chip {
   border: 0;
   background: transparent;
-  padding: 8px 16px;
+  padding: var(--space-2, 8px) var(--space-4, 16px);
   border-radius: var(--radius-pill);
   cursor: pointer;
   font-size: 0.875rem;
@@ -82,7 +82,7 @@
 .cp-plat-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* 排序下拉（C8） */
-.cp-sort { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 0.875rem; }
+.cp-sort { display: inline-flex; align-items: center; gap: var(--space-2, 8px); color: var(--text-muted); font-size: 0.875rem; }
 .cp-sort select {
   /* 触控目标 ≥44px（审计 T5 漏项 · WO-106 线上全页实测）：原高 36px */
   min-height: 44px;
@@ -98,7 +98,7 @@
 }
 .cp-sort select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-.cp-search { display: flex; gap: 8px; }
+.cp-search { display: flex; gap: var(--space-2, 8px); }
 .cp-search input {
   width: 260px;
   max-width: 60vw;
@@ -142,7 +142,7 @@
   max-height: 240px;
   overflow-y: auto;
   margin: 0;
-  padding: 4px;
+  padding: var(--space-1, 4px);
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
@@ -153,7 +153,7 @@
   display: block;
   width: 100%;
   text-align: left;
-  padding: 8px 12px;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -165,7 +165,7 @@
 .cp-suggest-item:hover { background: var(--accent-soft); color: var(--accent); }
 
 /* 首页首屏紧凑：压缩 hero / 搜索 / 品类区间距，让券卡尽量前移到首屏 */
-body[data-page="coupon"] .hero { padding: 12px 0 12px; }
+body[data-page="coupon"] .hero { padding: var(--space-3, 12px) 0 var(--space-3, 12px); }
 body[data-page="coupon"] .hero-sub { font-size: 0.9375rem; }
 body[data-page="coupon"] .cp-cats { margin-bottom: 6px; }
 /* 首屏收紧：券列表区顶部留白压缩，让「实时在架」情报条贴近 hero */
@@ -175,7 +175,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .cp-hero-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(340px, 46%, 620px);
-  gap: 32px;
+  gap: var(--space-6, 32px);
   align-items: center;
 }
 .cp-hero-copy { min-width: 0; }
@@ -191,7 +191,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .cp-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 16px;
+  gap: var(--space-4, 16px);
 }
 .cp-card {
   display: flex;
@@ -267,7 +267,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 /* 券力度做浅色小标，到手价做主视觉（对标导购站：先看价格，再看力度） */
 .cp-off {
   display: inline-block;
-  padding: 1px 8px;
+  padding: 1px var(--space-2, 8px);
   border-radius: var(--radius-pill);
   background: var(--coupon-red-soft);
   color: var(--coupon-red);
@@ -326,7 +326,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 /* 限时倒计时（couponEndTime 24h 内）：红色脉冲，实时刷新 */
 .cp-countdown {
   align-self: center;
-  padding: 1px 8px;
+  padding: 1px var(--space-2, 8px);
   border-radius: var(--radius-pill);
   background: var(--coupon-red-soft);
   color: var(--coupon-red);
@@ -381,10 +381,10 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .cp-cat-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1, 4px);
   /* 桌面紧凑；移动端在文件末尾媒体查询恢复 44px 触控目标 */
   min-height: 32px;
-  padding: 4px 12px;
+  padding: var(--space-1, 4px) var(--space-3, 12px);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -398,7 +398,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 
 /* ---------------------------------- 状态 / 加载更多 ---------------------------------- */
 .cp-state {
-  padding: 24px 0;
+  padding: var(--space-5, 24px) 0;
   text-align: center;
   color: var(--text-muted);
   font-size: 0.9375rem;
@@ -413,7 +413,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   background: rgba(245, 158, 11, 0.12);
   border: 1px solid rgba(245, 158, 11, 0.35);
   border-radius: var(--radius-sm);
-  padding: 16px 18px;
+  padding: var(--space-4, 16px) 18px;
 }
 .cp-more-wrap { text-align: center; margin-top: 18px; }
 .cp-more-wrap .btn[hidden] { display: none; }
@@ -479,11 +479,11 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .cp-sk-img { width: 100%; aspect-ratio: 1 / 1; background: var(--surface-2); }
 .cp-sk-line {
   height: 14px;
-  margin: 12px 12px 0;
+  margin: var(--space-3, 12px) var(--space-3, 12px) 0;
   border-radius: var(--radius-sm);
   background: var(--surface-2);
 }
-.cp-sk-line.is-short { width: 55%; height: 12px; margin-top: 8px; }
+.cp-sk-line.is-short { width: 55%; height: 12px; margin-top: var(--space-2, 8px); }
 .cp-skeleton .cp-sk-img,
 .cp-skeleton .cp-sk-line {
   animation: cp-sk-shimmer 1.2s ease-in-out infinite;
@@ -538,14 +538,14 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: var(--space-3, 12px);
+  margin-bottom: var(--space-4, 16px);
 }
 .cp-fav-count { color: var(--text-muted); font-size: 0.9375rem; }
 .cp-card-actions {
   display: flex;
-  gap: 8px;
-  padding: 0 12px 12px;
+  gap: var(--space-2, 8px);
+  padding: 0 var(--space-3, 12px) var(--space-3, 12px);
 }
 .cp-mini-btn {
   flex: 1;
@@ -568,22 +568,22 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   text-align: center;
   color: var(--text-muted);
 }
-.cp-empty .btn { margin-top: 16px; }
+.cp-empty .btn { margin-top: var(--space-4, 16px); }
 
 /* ---------------------------------- 凑单计算器 ---------------------------------- */
-.cal-wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; align-items: start; }
+.cal-wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--space-5, 24px); align-items: start; }
 .cal-panel {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
   padding: 20px;
 }
-.cal-panel h3 { margin: 0 0 12px; font-size: 1.0625rem; }
+.cal-panel h3 { margin: 0 0 var(--space-3, 12px); font-size: 1.0625rem; }
 .cal-row {
   display: grid;
   grid-template-columns: 1fr 1fr auto auto;
-  gap: 8px;
-  margin-bottom: 8px;
+  gap: var(--space-2, 8px);
+  margin-bottom: var(--space-2, 8px);
   align-items: center;
 }
 .cal-row.is-head { color: var(--text-soft); font-size: 0.8125rem; margin-bottom: 6px; }
@@ -601,16 +601,16 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .cal-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .cal-del {
   border: 0; background: transparent; color: var(--text-soft);
-  font-size: 1rem; cursor: pointer; padding: 4px 8px; border-radius: var(--radius-sm);
+  font-size: 1rem; cursor: pointer; padding: var(--space-1, 4px) var(--space-2, 8px); border-radius: var(--radius-sm);
 }
 .cal-del:hover { color: var(--coupon-red); }
-.cal-add { margin-top: 4px; }
+.cal-add { margin-top: var(--space-1, 4px); }
 .cal-check { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
 .cal-result-line {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0;
+  gap: var(--space-3, 12px);
+  padding: var(--space-2, 8px) 0;
   border-bottom: 1px dashed var(--border);
   font-size: 0.9375rem;
   color: var(--text-muted);
@@ -619,7 +619,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .cal-result-line strong { color: var(--text); }
 .cal-total strong { color: var(--coupon-red); font-size: 1.375rem; }
 .cal-save strong { color: var(--accent); }
-.cal-warn { margin-top: 12px; font-size: 0.8125rem; color: var(--text-soft); }
+.cal-warn { margin-top: var(--space-3, 12px); font-size: 0.8125rem; color: var(--text-soft); }
 .cal-tips { margin-top: 14px; font-size: 0.8125rem; color: var(--text-soft); line-height: 1.7; }
 @media (max-width: 860px) {
   .cal-wrap { grid-template-columns: 1fr; }
@@ -635,7 +635,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   border: 1px solid var(--accent);
   border-radius: var(--radius);
   background: var(--accent-soft);
-  margin-bottom: 24px;
+  margin-bottom: var(--space-5, 24px);
   font-size: 0.9375rem;
 }
 .hol-next strong { color: var(--accent); }
@@ -643,18 +643,18 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .hol-item {
   display: grid;
   grid-template-columns: 92px 1fr;
-  gap: 16px;
+  gap: var(--space-4, 16px);
   padding: 18px 0;
   border-bottom: 1px solid var(--border);
 }
 .hol-item.is-next { background: var(--accent-soft); border-radius: var(--radius); padding-left: 14px; padding-right: 14px; }
 .hol-date { font-weight: 800; color: var(--coupon-red); font-size: 1.0625rem; }
-.hol-count { margin-left: 8px; font-weight: 400; color: var(--text-soft); font-size: 0.8125rem; }
+.hol-count { margin-left: var(--space-2, 8px); font-weight: 400; color: var(--text-soft); font-size: 0.8125rem; }
 .hol-name { margin: 0 0 6px; font-size: 1.0625rem; }
 .hol-desc { margin: 0; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.7; }
 .hol-tag {
   display: inline-block;
-  margin-left: 8px;
+  margin-left: var(--space-2, 8px);
   padding: 2px 10px;
   border-radius: var(--radius-pill);
   background: var(--coupon-red-soft);
@@ -669,7 +669,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 
 /* ---------------------------------- 猜你喜欢（M1） ---------------------------------- */
 .cp-rec-section[hidden] { display: none; }
-.cp-rec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.cp-rec-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3, 12px); margin-bottom: 14px; }
 .cp-rec-head h2 { font-size: 1.25rem; margin: 0; }
 .cp-rec-dismiss {
   border: 1px solid var(--border-strong);
@@ -731,7 +731,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   background: var(--bg);
   color: var(--text-muted);
   font-size: 0.75rem;
-  padding: 0 12px;
+  padding: 0 var(--space-3, 12px);
   /* 价格行内联胶囊：与「即将失效」左右对齐（margin-left:auto 推到行尾），压缩高度避免撑高卡片 */
   display: inline-flex;
   align-items: center;
@@ -751,13 +751,13 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .rs-mask { position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, .55); display: flex; align-items: center; justify-content: center; padding: 20px; }
 .rs-card { background: var(--surface, #fff); color: var(--text, #222); border-radius: var(--radius, 14px); padding: 22px 20px; max-width: 320px; width: 100%; text-align: center; box-shadow: 0 12px 40px rgba(0, 0, 0, .22); }
 .rs-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 6px; }
-.rs-sub { font-size: .8125rem; color: var(--text-muted); line-height: 1.6; margin: 0 0 12px; }
+.rs-sub { font-size: .8125rem; color: var(--text-muted); line-height: 1.6; margin: 0 0 var(--space-3, 12px); }
 .rs-name { font-size: .875rem; color: var(--text, #222); margin: 0 0 10px; word-break: break-all; }
-.rs-imgwrap { display: flex; align-items: center; justify-content: center; min-height: 180px; margin: 0 auto 12px; }
+.rs-imgwrap { display: flex; align-items: center; justify-content: center; min-height: 180px; margin: 0 auto var(--space-3, 12px); }
 .rs-img { width: 180px; height: 180px; border-radius: 10px; background: #fff; display: block; }
 .rs-loading, .rs-err { font-size: .8125rem; color: var(--text-muted); }
 .rs-err { color: var(--coupon-red, #d33); }
-.rs-close { border: 1px solid var(--border-strong, #ccc); background: transparent; color: var(--text-muted); border-radius: 999px; padding: 7px 22px; font-size: .875rem; cursor: pointer; font-family: inherit; }
+.rs-close { border: 1px solid var(--border-strong, #ccc); background: transparent; color: var(--text-muted); border-radius: var(--radius-pill, 999px); padding: 7px 22px; font-size: .875rem; cursor: pointer; font-family: inherit; }
 
 /* ---------------------------------- 回到顶部 ---------------------------------- */
 .cp-back-top {
@@ -787,7 +787,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .pd-grid { display: grid; grid-template-columns: 320px 1fr; gap: 28px; align-items: start; }
 @media (max-width: 720px) { .pd-grid { grid-template-columns: 1fr; } }
 .pd-media img { width: 100%; height: auto; border-radius: var(--radius, 12px); border: 1px solid var(--border); background: var(--surface); aspect-ratio: 1 / 1; object-fit: contain; }
-.pd-title { font-size: 1.375rem; line-height: 1.35; margin: 0 0 12px; }
+.pd-title { font-size: 1.375rem; line-height: 1.35; margin: 0 0 var(--space-3, 12px); }
 .pd-power {
   display: inline-block;
   background: var(--coupon-red);
@@ -799,15 +799,15 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   margin-bottom: 10px;
   letter-spacing: 0.02em;
 }
-.pd-final { font-size: 1.0625rem; color: var(--text-muted); margin-bottom: 8px; }
-.pd-final strong { color: var(--coupon-red); font-size: 1.75rem; margin-left: 4px; }
+.pd-final { font-size: 1.0625rem; color: var(--text-muted); margin-bottom: var(--space-2, 8px); }
+.pd-final strong { color: var(--coupon-red); font-size: 1.75rem; margin-left: var(--space-1, 4px); }
 .pd-expire { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 14px; }
 .pd-expire.is-urgent { color: var(--coupon-red); font-weight: 700; }
 .pd-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 .pd-claim { flex: 1 1 200px; text-align: center; }
 .pd-alert.is-on { background: var(--coupon-red); border-color: var(--coupon-red); color: #fff; }
 .pd-note { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.7; }
-.pd-trend { min-height: 168px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius, 12px); padding: 12px; display: flex; align-items: center; }
+.pd-trend { min-height: 168px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius, 12px); padding: var(--space-3, 12px); display: flex; align-items: center; }
 .pd-trend svg { display: block; width: 100%; height: auto; }
 
 /* ------------------------- W2 降价热榜 /drops.html ------------------------- */
@@ -828,10 +828,10 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
+  gap: var(--space-1, 4px) 10px;
   margin-top: 0;
-  margin-bottom: 12px;
-  padding: 6px 12px;
+  margin-bottom: var(--space-3, 12px);
+  padding: 6px var(--space-3, 12px);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -844,7 +844,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .cp-intel-sep { color: var(--border-strong); }
 .cp-intel-link { margin-left: auto; color: var(--accent); text-decoration: none; font-weight: 600; white-space: nowrap; }
 .cp-intel-link:hover { text-decoration: underline; }
-.cp-mood { margin-top: 12px; font-size: 0.875rem; }
+.cp-mood { margin-top: var(--space-3, 12px); font-size: 0.875rem; }
 .cp-mood a {
   display: inline-block;
   background: var(--coupon-red-soft);
@@ -862,7 +862,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .cp-top10 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 14px;
+  gap: var(--space-2, 8px) 14px;
 }
 .cp-top-item {
   display: flex;
@@ -894,41 +894,41 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .cp-top-rank.is-top { background: linear-gradient(135deg, #ff8a3d, #e4393c); color: #fff; }
 .cp-top-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
 .cp-top-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; font-weight: 600; line-height: 1.3; }
-.cp-top-meta { display: flex; align-items: center; gap: 8px; }
+.cp-top-meta { display: flex; align-items: center; gap: var(--space-2, 8px); }
 .cp-top-off { color: var(--coupon-red); background: var(--coupon-red-soft); padding: 0 6px; border-radius: var(--radius-pill); font-size: 0.6875rem; font-weight: 700; line-height: 1.6; white-space: nowrap; }
 .cp-top-final { color: var(--coupon-red); font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
 .cp-top-go { flex: 0 0 auto; color: var(--text-soft); font-size: 1rem; line-height: 1; }
 /* 榜单标题行右侧「完整榜单」入口 */
-.cp-top-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; max-width: none; }
-.cp-top-more { flex-shrink: 0; margin-bottom: 4px; color: var(--accent); font-size: 0.8125rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.cp-top-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3, 12px); max-width: none; }
+.cp-top-more { flex-shrink: 0; margin-bottom: var(--space-1, 4px); color: var(--accent); font-size: 0.8125rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .cp-top-more:hover { text-decoration: underline; }
 
 /* ------------------------- 降价提醒中心 /my-alerts.html（web-push 已下线 → 关注公众号引导） ------------------------- */
-.ma-transfer { border: 1px solid var(--border); border-radius: var(--radius, 12px); background: var(--surface); padding: 16px; }
-.ma-transfer h2 { margin: 0 0 8px; font-size: 1.125rem; }
+.ma-transfer { border: 1px solid var(--border); border-radius: var(--radius, 12px); background: var(--surface); padding: var(--space-4, 16px); }
+.ma-transfer h2 { margin: 0 0 var(--space-2, 8px); font-size: 1.125rem; }
 .ma-transfer p { margin: 6px 0 0; color: var(--text-muted); font-size: 0.875rem; line-height: 1.6; }
-.ma-transfer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
-.ma-transfer-actions select { max-width: 100%; min-height: 34px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); padding: 5px 8px; font: inherit; font-size: 0.8125rem; }
+.ma-transfer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2, 8px); margin-top: var(--space-3, 12px); }
+.ma-transfer-actions select { max-width: 100%; min-height: 34px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); padding: 5px var(--space-2, 8px); font: inherit; font-size: 0.8125rem; }
 .ma-file-label { cursor: pointer; }
 .ma-file-label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ma-transfer-status { min-height: 1.6em; }
 .ma-transfer-status:empty { min-height: 0; }
 .ma-transfer-actions [hidden] { display: none; }
 /* 原 W5 底部推送引导条（.pg-banner / initPushGuide）已随 web-push 下线移除 */
-.ma-guide { border: 1px solid var(--border); border-radius: var(--radius, 12px); background: var(--surface); padding: 16px; }
-.ma-guide-head { display: flex; align-items: flex-start; gap: 12px; }
+.ma-guide { border: 1px solid var(--border); border-radius: var(--radius, 12px); background: var(--surface); padding: var(--space-4, 16px); }
+.ma-guide-head { display: flex; align-items: flex-start; gap: var(--space-3, 12px); }
 .ma-guide-icon { font-size: 1.5rem; flex: 0 0 auto; }
 .ma-guide-head > div { flex: 1 1 auto; min-width: 0; }
-.ma-guide-text { margin: 4px 0 0; font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
-.ma-guide-tip { margin: 12px 0 0; font-size: 0.8125rem; color: var(--text-muted); }
+.ma-guide-text { margin: var(--space-1, 4px) 0 0; font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+.ma-guide-tip { margin: var(--space-3, 12px) 0 0; font-size: 0.8125rem; color: var(--text-muted); }
 .ma-guide-btn { margin-top: 10px; }
 /* 非微信环境：引导卡内联展示服务号关注二维码（JS 命中非微信时去掉 hidden 并填图） */
-.ma-guide-qr { margin-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.ma-guide-qr { margin-top: var(--space-3, 12px); display: flex; flex-direction: column; align-items: center; gap: var(--space-2, 8px); text-align: center; }
 .ma-guide-qr[hidden] { display: none; }
-.ma-guide-qr-img { border: 1px solid var(--border); border-radius: 8px; background: #fff; padding: 6px; }
+.ma-guide-qr-img { border: 1px solid var(--border); border-radius: var(--radius-sm, 8px); background: #fff; padding: 6px; }
 .ma-guide-qr-tip { margin: 0; font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6; }
 /* ------------------------- 非微信环境 · 站内底部关注引导条（store.js mountFollowBanner 注入） ------------------------- */
-.oa-banner { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 9998; display: flex; align-items: center; gap: 12px; width: min(92vw, 460px); padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius, 14px); box-shadow: 0 8px 28px rgba(0, 0, 0, .16); }
+.oa-banner { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 9998; display: flex; align-items: center; gap: var(--space-3, 12px); width: min(92vw, 460px); padding: 10px var(--space-3, 12px); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius, 14px); box-shadow: 0 8px 28px rgba(0, 0, 0, .16); }
 .oa-banner-qr { width: 64px; height: 64px; flex: 0 0 auto; border-radius: var(--radius-sm, 8px); border: 1px solid var(--border); background: #fff; }
 .oa-banner-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
 .oa-banner-txt strong { font-size: .9rem; }
@@ -938,7 +938,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 @media (max-width: 560px) { .oa-banner-txt span { display: none; } }
 .ma-cell {
   display: flex;
-  gap: 12px;
+  gap: var(--space-3, 12px);
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius, 12px);
@@ -952,13 +952,13 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .ma-cmp { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.7; }
 .ma-cmp b { font-weight: 700; }
 .ma-hit-txt { color: #16a34a; }
-.ma-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
-.btn-sm { padding: 5px 12px; font-size: 0.8125rem; border-radius: var(--radius-sm); }
+.ma-actions { display: flex; flex-wrap: wrap; gap: var(--space-2, 8px); margin-top: auto; }
+.btn-sm { padding: 5px var(--space-3, 12px); font-size: 0.8125rem; border-radius: var(--radius-sm); }
 .ma-claim { background: var(--coupon-red); border-color: var(--coupon-red); color: #fff; text-decoration: none; }
 .ma-claim:hover { filter: brightness(.95); color: #fff; text-decoration: none; }
 .ma-unsub { color: var(--text-muted); }
 @media (max-width: 640px) {
-  .ma-cell { padding: 12px; }
+  .ma-cell { padding: var(--space-3, 12px); }
   .ma-img { flex-basis: 64px; width: 64px; height: 64px; }
   .ma-push-row { flex-wrap: wrap; }
   .ma-push-btn { width: 100%; }
@@ -969,8 +969,8 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px 12px;
-  padding: 12px 16px;
+  gap: var(--space-2, 8px) var(--space-3, 12px);
+  padding: var(--space-3, 12px) var(--space-4, 16px);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--coupon-red-soft, rgba(228, 57, 60, .06));
@@ -983,7 +983,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .ch-text b { color: var(--coupon-red); font-variant-numeric: tabular-nums; }
 .ch-share {
   flex: 0 0 auto;
-  padding: 7px 16px;
+  padding: 7px var(--space-4, 16px);
   border: none;
   border-radius: var(--radius-sm);
   background: var(--coupon-red);
@@ -999,7 +999,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .gd-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
+  gap: var(--space-4, 16px);
 }
 .gd-item {
   display: flex;
@@ -1022,19 +1022,19 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 
 /* 文章页 */
 .gd-article .container { max-width: 760px; }
-.gd-crumb { font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 12px; }
+.gd-crumb { font-size: 0.8125rem; color: var(--text-muted); margin-bottom: var(--space-3, 12px); }
 .gd-crumb a { color: var(--text-muted); text-decoration: none; }
 .gd-crumb a:hover { color: var(--coupon-red); }
-.gd-article h1 { font-size: 1.6rem; line-height: 1.35; margin: 0 0 8px; }
+.gd-article h1 { font-size: 1.6rem; line-height: 1.35; margin: 0 0 var(--space-2, 8px); }
 .gd-meta { font-size: 0.8125rem; color: var(--text-muted); margin: 0 0 18px; }
-.gd-img { width: 100%; border-radius: var(--radius); margin: 0 0 16px; background: var(--surface-2, #f3f4f6); }
+.gd-img { width: 100%; border-radius: var(--radius); margin: 0 0 var(--space-4, 16px); background: var(--surface-2, #f3f4f6); }
 .gd-body { font-size: 1rem; line-height: 1.85; color: var(--text); word-break: break-word; }
 .gd-body h2 { font-size: 1.25rem; line-height: 1.5; margin: 26px 0 10px; padding-left: 10px; border-left: 4px solid var(--coupon-red); }
-.gd-body h3 { font-size: 1.0625rem; margin: 20px 0 8px; }
-.gd-body h4 { font-size: 1rem; margin: 16px 0 6px; }
+.gd-body h3 { font-size: 1.0625rem; margin: 20px 0 var(--space-2, 8px); }
+.gd-body h4 { font-size: 1rem; margin: var(--space-4, 16px) 0 6px; }
 .gd-body p { margin: 0 0 14px; }
 .gd-body ul { margin: 0 0 14px; padding-left: 22px; }
-.gd-body li { margin: 4px 0; }
+.gd-body li { margin: var(--space-1, 4px) 0; }
 .gd-body a { color: var(--coupon-red); text-decoration: none; }
 .gd-body a:hover { text-decoration: underline; }
 .gd-body strong { color: var(--coupon-red); }
@@ -1043,7 +1043,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .gd-coupon-cta .btn { display: inline-flex; }
 .gd-note {
   margin: 20px 0;
-  padding: 12px 14px;
+  padding: var(--space-3, 12px) 14px;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius, 12px);
   background: var(--coupon-red-soft, rgba(220, 38, 38, .06));
@@ -1051,10 +1051,10 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   line-height: 1.7;
   color: var(--text-muted);
 }
-.gd-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.gd-tags { display: flex; flex-wrap: wrap; gap: var(--space-2, 8px); margin: var(--space-4, 16px) 0; }
 .gd-tag {
   display: inline-flex;
-  padding: 4px 12px;
+  padding: var(--space-1, 4px) var(--space-3, 12px);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -1064,11 +1064,11 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 }
 .gd-tag:hover { border-color: var(--coupon-red); color: var(--coupon-red); text-decoration: none; }
 .gd-related { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
-.gd-related h2 { font-size: 1.125rem; margin: 0 0 12px; }
+.gd-related h2 { font-size: 1.125rem; margin: 0 0 var(--space-3, 12px); }
 .gd-more-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
 .gd-more {
   display: block;
-  padding: 12px 14px;
+  padding: var(--space-3, 12px) 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
@@ -1091,7 +1091,7 @@ body[data-page="topic"] .hero-sub { font-size: 0.9375rem; max-width: 900px; }
 .cp-compare {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 8px;
+  margin-top: var(--space-2, 8px);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1100,13 +1100,13 @@ body[data-page="topic"] .hero-sub { font-size: 0.9375rem; max-width: 900px; }
 }
 .cp-compare caption {
   text-align: left;
-  padding: 6px 12px;
+  padding: 6px var(--space-3, 12px);
   color: var(--muted, #6b7280);
   font-size: 0.75rem;
   caption-side: top;
 }
 .cp-compare th, .cp-compare td {
-  padding: 8px 12px;
+  padding: var(--space-2, 8px) var(--space-3, 12px);
   text-align: left;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
@@ -1133,15 +1133,15 @@ body[data-page="topic"] .hero-sub { font-size: 0.9375rem; max-width: 900px; }
 .cp-compare .cp-final { color: var(--coupon-red); font-weight: 700; white-space: nowrap; }
 @media (max-width: 640px) {
   .cp-compare { font-size: 0.875rem; }
-  .cp-compare th, .cp-compare td { padding: 8px 10px; }
+  .cp-compare th, .cp-compare td { padding: var(--space-2, 8px) 10px; }
 }
-.cp-faq { margin: 8px 0 0; }
+.cp-faq { margin: var(--space-2, 8px) 0 0; }
 /* AI 智能比价徽标：贴在比价区标题前，突出 AI 能力 */
 .cp-ai-badge {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  margin-right: 8px;
+  margin-right: var(--space-2, 8px);
   padding: 2px 9px;
   border-radius: var(--radius-pill);
   background: linear-gradient(135deg, #6a5cff, #2bb3ff);
@@ -1159,9 +1159,9 @@ body[data-page="topic"] .hero-sub { font-size: 0.9375rem; max-width: 900px; }
 
 /* 移动端首屏优先：chip 行单行横滑、压缩 hero 与券区，保证首屏可见券卡 */
 @media (max-width: 720px) {
-  .cp-toolbar { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cp-toolbar { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--space-2, 8px); }
   .cp-tabs { flex-shrink: 0; }
-  .cp-tab { padding: 8px 12px; font-size: 0.875rem; }
+  .cp-tab { padding: var(--space-2, 8px) var(--space-3, 12px); font-size: 0.875rem; }
   .cp-sort { margin-left: auto; }
   .cp-sort select { max-width: 126px; }
   .cp-plat { flex: 1 1 100%; overflow-x: auto; scrollbar-width: none; }
@@ -1180,10 +1180,10 @@ body[data-page="topic"] .hero-sub { font-size: 0.9375rem; max-width: 900px; }
   /* 首屏让位商品：隐藏说明文案与实时情报条（PC 仍保留） */
   .hero-sub, .section-desc, .cp-toolbar-desc, #cpIntelBar { display: none; }
   .section { padding: 14px 0; }
-  .hero { padding: 12px 0 12px; }
+  .hero { padding: var(--space-3, 12px) 0 var(--space-3, 12px); }
   /* 必抢榜单移动端：保持两列，压缩内边距与字号 */
   .cp-top10 { gap: 6px; }
-  .cp-top-item { padding: 6px 8px; gap: 6px; }
+  .cp-top-item { padding: 6px var(--space-2, 8px); gap: 6px; }
   .cp-top-rank { width: 20px; height: 20px; font-size: 0.6875rem; }
   .cp-top-name { font-size: 0.75rem; }
   .cp-top-go { display: none; }

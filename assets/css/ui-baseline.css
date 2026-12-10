@@ -4,11 +4,14 @@ body { min-height: 100vh; min-height: 100dvh; overflow-x: clip; }
 #site-shell-footer { padding-bottom: calc(var(--space-5, 24px) + env(safe-area-inset-bottom, 0px)); }
 input:not([type="hidden"]), textarea, select { font-size: var(--text-base, 16px); }
 .ui-btn, .ui-state { border-radius: var(--radius-sm, 8px); }
-.ui-btn:disabled, .ui-btn[aria-disabled="true"] {
+/* WO-375 按钮态契约：静态站数以百计的 .btn/button 无 JS 单点漏斗，故在此把 disabled/busy 语义
+   从 .ui-btn 扩展到原生 .btn/button（复用既有 tokens，无新增色值）。特异性不高于各站自有
+   .btn:disabled 规则，属补空而非覆盖；tap 热区已由下方 (pointer: coarse) 段统一保障。 */
+.ui-btn:disabled, .ui-btn[aria-disabled="true"], .btn:disabled, .btn[aria-disabled="true"], button:disabled {
   color: var(--color-disabled, #9ca3af); background: var(--color-bg-disabled, #e5e7eb);
   cursor: not-allowed; opacity: .72;
 }
-.ui-btn[aria-busy="true"] { cursor: progress; opacity: .78; }
+.ui-btn[aria-busy="true"], .btn[aria-busy="true"], button[aria-busy="true"] { cursor: progress; opacity: .78; }
 .ui-state[data-state="loading"], .ui-state[data-state="error"],
 .ui-state[data-state="empty"], .ui-state[data-state="offline"] {
   padding: var(--space-4, 16px); border: 1px solid var(--color-border-error, #f3c2c2);

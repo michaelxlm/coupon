@@ -101,6 +101,69 @@
   --color-bg-disabled: #e5e7eb;
   --tap-min: 44px;
   --motion-reduce-duration: 0.01ms;
+
+  /* ======================================================================
+     三方样式规范吸收 · 增量令牌（v1.x 新增）
+     原则：纯加法，不改任何旧值；以下键均未进入 sync-design-tokens.js 的
+     白名单（space/radius/shadow/breakpoint/z/text-xs..2xl），故小程序 SCSS
+     派生块逐字节不变，--check 仍绿。站点尚未消费这些 var()，落地零视觉变化；
+     真正收益在各站把字面量替换为 var() 的分期重构（见评估工单）。
+     ====================================================================== */
+
+  /* 等宽字体：代码 / 日期串 / 色值等需对齐的内容 */
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  /* 字阶补充台阶（续 --text-xs..2xl；12/14/16/18/20/24/32/40/48） */
+  --text-md: 18px;    /* 卡片标题、h3 移动端、强调正文 */
+  --text-3xl: 40px;   /* h1 桌面端、页面主标题 */
+  --text-4xl: 48px;   /* 仅 hero 主标题（≥1024px），不用于普通页面 */
+
+  /* 行高 / 字重（中文正文 1.75、标题 1.3、控件 1.5；雅黑只用 400/600/700 避伪加粗） */
+  --leading-tight: 1.3;
+  --leading-snug: 1.5;
+  --leading-body: 1.75;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* 边框宽度单源：业务 CSS 不再写 2px/3px 描边 */
+  --border-w: 1px;
+
+  /* 布局宽度补充。阅读栏对齐 site-shell 的 --ss-read（现网 760），
+     不采三方稿的 720，避免出现第三套阅读宽度源。 */
+  --maxw-read: 760px;  /* 详情正文栏最大宽度，约 45 汉字/行 */
+  --table-min: 720px;  /* 数据/对比表最小宽度，配合 .table-scroll */
+  --dialog-w: 420px;   /* 弹窗最大宽度；移动端改为底部整宽 */
+
+  /* 图片/媒体比例：用于 aspect-ratio，避免 CLS 与拉伸 */
+  --ratio-square: 1 / 1;
+  --ratio-thumb: 4 / 3;
+  --ratio-cover: 16 / 9;
+
+  /* 焦点环：--accent 由各站品牌令牌提供，未定义回退家族蓝 */
+  --focus-ring: var(--accent, #3b6cff);
+  --focus-w: 2px;
+  --focus-offset: 2px;
+
+  /* 品牌底色文字 / 明暗加深基准（color-mix 用，避免业务写死 #000/#fff）/ 遮罩 */
+  --on-accent: #ffffff;   /* 亮黄/亮绿品牌需在站点 :root 覆盖为深色 */
+  --shade: #000000;
+  --tint: #ffffff;
+  --backdrop: rgba(15, 23, 42, 0.5);
+
+  /* 页面节奏（仅移动端基准值）。响应式步进待「断点集合」决策后再落地：
+     现网静态站仍用 980/720/420，三方稿主张 480/768/1024，二者未统一前
+     不在共享源引入 768/1024 的 @media 步进（避免混用两套断点体系）。 */
+  --page-x: var(--space-4);     /* 16px */
+  --section-y: var(--space-6);  /* 32px */
+
+  /* 浮动层（AI 气泡 / 分享 / 回到顶部 / 底部条）右下角栈，避让 iOS 安全区 */
+  --float-inset: var(--space-5);
+  --float-gap: var(--space-3);
+  --float-size: var(--tap-min);
+  --float-bar-h: var(--tap-min);
+  --float-bottom: calc(var(--float-inset) + env(safe-area-inset-bottom, 0px));
 }
 
 /* 暗色滚动条已归入下方统一 [data-theme="dark"] 块 */

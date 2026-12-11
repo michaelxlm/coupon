@@ -15,7 +15,8 @@
   --ss-muted: #64748b;
   --ss-line: rgba(15, 23, 42, 0.12);
   --ss-radius: 14px;
-  --ss-shadow: 0 1px 2px rgba(18, 23, 42, 0.06);
+  /* 等值消费平台阴影令牌（tokens.css 分发）；令牌缺失时 fallback 到同值字面量 */
+  --ss-shadow: var(--shadow-sm, 0 1px 2px rgba(18, 23, 42, 0.06));
   --ss-z: 1030;
 }
 
@@ -25,7 +26,7 @@
   --ss-fg: #e6edf7;
   --ss-muted: #9aa8bd;
   --ss-line: rgba(226, 235, 247, 0.16);
-  --ss-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ss-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.4));
 }
 
 /* ---------- 全局收敛：超额推广模块 / 空态 / 覆盖型层 ---------- */
@@ -235,23 +236,27 @@ footer.ss-footer {
 .ss-about-links a { margin: 0 4px; }
 
 /* ------------------------------ 回到顶部 ------------------------------ */
-/* 统一悬浮按钮：顶部隐藏、滚动 600px 后淡入；预留 iOS 安全区，避免被 Home 指示条遮挡 */
+/* 统一悬浮按钮：顶部隐藏、滚动 600px 后淡入；右下角落位与尺寸走 --float-* 令牌（tokens.css 分发），
+   --float-bottom 已含 env(safe-area-inset-bottom)，iOS Home 指示条不会遮挡；
+   令牌缺失时 fallback 到同值字面量，不依赖 tokens.css 一定加载 */
 #site-shell-top {
-  position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  position: fixed; right: var(--float-inset, 24px); bottom: var(--float-bottom, calc(24px + env(safe-area-inset-bottom, 0px)));
   z-index: var(--ss-z);
-  display: block; width: 44px; height: 44px; padding: 0;
+  display: block; width: var(--float-size, 44px); height: var(--float-size, 44px); padding: 0;
   border: 1px solid var(--ss-line) !important; border-radius: 50%;
   background: var(--ss-bg) !important; color: var(--ss-brand) !important;
-  font-size: 18px; line-height: 42px; text-align: center; cursor: pointer;
-  box-shadow: 0 6px 24px rgba(18, 23, 42, 0.12);
+  font-size: 18px; line-height: calc(var(--float-size, 44px) - 2px); text-align: center; cursor: pointer;
+  /* 悬浮态阴影映射平台令牌（原字面量 0.12 透明度；暗色下跟随 --shadow 变纯黑，亮色阴影在深底会发灰） */
+  box-shadow: var(--shadow, 0 6px 24px rgba(18, 23, 42, 0.12));
   opacity: 0; visibility: hidden; pointer-events: none;
   transform: translateY(8px);
   transition: opacity 200ms ease, transform 200ms ease, border-color 200ms ease, color 200ms ease;
 }
 #site-shell-top.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
 #site-shell-top:hover, #site-shell-top:focus-visible { border-color: var(--ss-brand) !important; }
-/* 右下角已有 AI 助手气泡 / 分享浮动时上移，避免覆盖与堆叠（运行期按需加类） */
-#site-shell-top.has-corner-float { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+/* 右下角已有 AI 助手气泡 / 分享浮动时上移，避免覆盖与堆叠（运行期按需加类）。
+   抬升量 = 栈底 inset + 下方按钮高 + 栈内间距（原字面量 84px ≈ 20+44+20，改令牌后为 24+44+12=80px） */
+#site-shell-top.has-corner-float { bottom: calc(var(--float-inset, 24px) + var(--float-size, 44px) + var(--float-gap, 12px) + env(safe-area-inset-bottom, 0px)); }
 /* 站点自带的旧悬浮按钮由运行期隐藏，这里兜底防止闪烁 */
 [data-shell-hidden] { display: none !important; }
 
@@ -292,6 +297,7 @@ footer.ss-footer {
 @media (max-width: 420px) {
   .ss-related li a { padding: 12px; }
   .ss-wrap { padding: 22px 12px 16px; }
+  /* 紧凑档保留字面量：令牌体系无 sm 档（--float-* 只有 24/12/44 三档），不为此新增单源令牌 */
   #site-shell-top { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: 40px; height: 40px; line-height: 38px; }
   #site-shell-top.has-corner-float { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }

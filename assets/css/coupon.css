@@ -754,14 +754,15 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .rs-close { border: 1px solid var(--border-strong, #ccc); background: transparent; color: var(--text-muted); border-radius: var(--radius-pill, 999px); padding: 7px 22px; font-size: .875rem; cursor: pointer; font-family: inherit; }
 
 /* ---------------------------------- 回到顶部 ---------------------------------- */
+/* 右下角落位与尺寸走 --float-* 令牌（tokens.css 分发）；--float-bottom 已含 env(safe-area-inset-bottom) */
 .cp-back-top {
   position: fixed;
-  right: 18px;
-  bottom: 22px;
+  right: var(--float-inset, 24px);
+  bottom: var(--float-bottom, calc(24px + env(safe-area-inset-bottom, 0px)));
   z-index: 50;
-  /* 触控目标 ≥44px（审计 T5） */
-  width: 44px;
-  height: 44px;
+  /* 触控目标 ≥44px（审计 T5）：--float-size 即 --tap-min */
+  width: var(--float-size, 44px);
+  height: var(--float-size, 44px);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-full);
   background: var(--surface);

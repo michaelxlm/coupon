@@ -618,7 +618,6 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .cal-result-line:last-child { border-bottom: 0; }
 .cal-result-line strong { color: var(--text); }
 .cal-total strong { color: var(--coupon-red); font-size: 1.375rem; }
-.cal-save strong { color: var(--accent); }
 .cal-warn { margin-top: var(--space-3, 12px); font-size: 0.8125rem; color: var(--text-soft); }
 .cal-tips { margin-top: 14px; font-size: 0.8125rem; color: var(--text-soft); line-height: 1.7; }
 @media (max-width: 860px) {
@@ -668,7 +667,6 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 }
 
 /* ---------------------------------- 猜你喜欢（M1） ---------------------------------- */
-.cp-rec-section[hidden] { display: none; }
 .cp-rec-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3, 12px); margin-bottom: 14px; }
 .cp-rec-head h2 { font-size: 1.25rem; margin: 0; }
 .cp-rec-dismiss {
@@ -752,11 +750,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .rs-card { background: var(--surface, #fff); color: var(--text, #222); border-radius: var(--radius, 14px); padding: 22px 20px; max-width: 320px; width: 100%; text-align: center; box-shadow: 0 12px 40px rgba(0, 0, 0, .22); }
 .rs-title { font-size: 1.05rem; font-weight: var(--weight-bold, 700); margin: 0 0 6px; }
 .rs-sub { font-size: .8125rem; color: var(--text-muted); line-height: 1.6; margin: 0 0 var(--space-3, 12px); }
-.rs-name { font-size: .875rem; color: var(--text, #222); margin: 0 0 10px; word-break: break-all; }
-.rs-imgwrap { display: flex; align-items: center; justify-content: center; min-height: 180px; margin: 0 auto var(--space-3, 12px); }
 .rs-img { width: 180px; height: 180px; border-radius: 10px; background: #fff; display: block; }
-.rs-loading, .rs-err { font-size: .8125rem; color: var(--text-muted); }
-.rs-err { color: var(--coupon-red, #d33); }
 .rs-close { border: 1px solid var(--border-strong, #ccc); background: transparent; color: var(--text-muted); border-radius: var(--radius-pill, 999px); padding: 7px 22px; font-size: .875rem; cursor: pointer; font-family: inherit; }
 
 /* ---------------------------------- 回到顶部 ---------------------------------- */
@@ -960,8 +954,6 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 @media (max-width: 640px) {
   .ma-cell { padding: var(--space-3, 12px); }
   .ma-img { flex-basis: 64px; width: 64px; height: 64px; }
-  .ma-push-row { flex-wrap: wrap; }
-  .ma-push-btn { width: 100%; }
 }
 
 /* ------------------------- W5 今日省钱挑战条（challenge.js） ------------------------- */

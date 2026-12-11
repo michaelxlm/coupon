@@ -26,13 +26,6 @@
   font-weight: var(--weight-semibold, 600);
 }
 
-.cp-compare-warn {
-  padding: var(--space-3, 12px) var(--space-4, 16px);
-  border-left: 3px solid var(--expire-fg, #92400e);
-  border-radius: var(--radius-sm, 8px);
-  background: var(--surface-2, #f2f5fb);
-  color: var(--text, #12172a);
-}
 
 .cp-compare-note {
   font-size: var(--text-xs, 12px);

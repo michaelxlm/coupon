@@ -195,7 +195,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
 }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 .btn-sm { height: 32px; padding: 0 14px; font-size: 0.875rem; }
-.btn-block { width: 100%; }
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3, 12px); }
 .btn-row.center { justify-content: center; }
 
@@ -291,15 +290,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
 .hero h1 { margin-bottom: var(--space-2, 8px); }
 .hero-sub { font-size: 0.975rem; color: var(--text-muted); max-width: 760px; }
 .hero .btn-row { margin-top: 20px; }
-.hero-bullets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: var(--space-4, 16px);
-  color: var(--text-soft);
-  font-size: 0.875rem;
-}
-.hero-bullets span::before { content: "✓"; margin-right: 6px; color: var(--accent); }
 
 /* ---------------------------------- 统计 ---------------------------------- */
 .stats {
@@ -367,23 +357,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
 }
 
 /* -------------------------------- 客户 logo -------------------------------- */
-.logos {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 14px;
-}
-.logo-item {
-  padding: var(--space-4, 16px) 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--text-muted);
-  font-size: 0.875rem;
-  font-weight: var(--weight-semibold, 600);
-  text-align: center;
-  transition: color var(--dur-base) ease, border-color var(--dur-base) ease;
-}
-.logo-item:hover { color: var(--accent); border-color: var(--accent); }
 
 /* ---------------------------------- 定价 ---------------------------------- */
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4, 16px); align-items: start; }
@@ -416,24 +389,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
 .plan-price { display: flex; align-items: baseline; gap: 6px; margin: var(--space-3, 12px) 0 var(--space-1, 4px); }
 .plan-price b { font-size: 2.375rem; font-weight: 800; letter-spacing: -0.02em; }
 .plan-price span { color: var(--text-soft); font-size: 0.875rem; }
-.plan-features { margin: 14px 0 18px; padding: 0; list-style: none; }
-.plan-features li {
-  position: relative;
-  padding-left: 26px;
-  margin-bottom: 10px;
-  color: var(--text-muted);
-  font-size: 0.9375rem;
-}
-.plan-features li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--accent);
-  font-weight: var(--weight-bold, 700);
-}
 
-.compare-wrap { overflow-x: auto; }
 table.compare {
   width: 100%;
   min-width: 620px;
@@ -460,10 +416,8 @@ table.compare td { color: var(--text-muted); }
   background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
-.case-meta { color: var(--text-soft); font-size: 0.8125rem; }
 .case h3 { margin-top: 2px; }
 .case p { color: var(--text-muted); font-size: 0.9375rem; }
-.case-metrics { display: flex; flex-wrap: wrap; gap: var(--space-5, 24px); padding-top: 6px; }
 .metric-value { font-size: 1.375rem; font-weight: 800; color: var(--accent); }
 .metric-label { color: var(--text-soft); font-size: 0.8125rem; }
 .quote {
@@ -475,7 +429,6 @@ table.compare td { color: var(--text-muted); }
   color: var(--text-muted);
   font-size: 0.875rem;
 }
-.quote-author { display: block; margin-top: var(--space-2, 8px); color: var(--text-soft); font-size: 0.8125rem; }
 
 /* ----------------------------------- FAQ ---------------------------------- */
 .faq-list { max-width: 100%; margin: 0 auto; display: grid; gap: var(--space-3, 12px); }
@@ -510,14 +463,6 @@ details.faq .faq-body { padding: 0 var(--space-4, 16px) var(--space-3, 12px); co
   border-radius: var(--radius);
   background: var(--surface);
 }
-.post-meta { display: flex; align-items: center; gap: 10px; color: var(--text-soft); font-size: 0.8125rem; }
-.post-tag {
-  padding: 2px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent-strong);
-  font-weight: var(--weight-semibold, 600);
-}
 .post p { color: var(--text-muted); font-size: 0.9375rem; }
 
 /* --------------------------------- CTA 条 --------------------------------- */
@@ -539,28 +484,18 @@ details.faq .faq-body { padding: 0 var(--space-4, 16px) var(--space-3, 12px); co
   box-shadow: 0 10px 26px var(--accent-soft);
 }
 .cta-band .btn-primary:hover { background: var(--accent-solid-hover); color: #fff; }
-.cta-note { margin-top: 14px; color: var(--text-soft); font-size: 0.8125rem; }
 
 /* ---------------------------------- 联系 ---------------------------------- */
-.contact-grid { display: grid; grid-template-columns: 320px 1fr; gap: 28px; align-items: start; }
 .contact-card {
   padding: 22px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
 }
-.contact-row { display: flex; justify-content: space-between; gap: var(--space-4, 16px); padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 0.9375rem; }
-.contact-row:last-child { border-bottom: 0; }
-.contact-row span:first-child { color: var(--text-soft); }
-.contact-row span:last-child { text-align: right; }
-.contact-mail { display: inline-flex; align-items: center; gap: var(--space-2, 8px); flex-wrap: wrap; justify-content: flex-end; }
 .copy-btn { white-space: nowrap; height: 26px; padding: 0 10px; font-size: 0.75rem; line-height: 1; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-muted); cursor: pointer; }
 .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
 
-.contact-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; max-width: 100%; align-items: start; }
 .contact-wrap .contact-card { padding: 18px; box-shadow: 0 6px 24px rgba(0, 0, 0, .05); }
-.contact-cta { display: flex; flex-direction: column; gap: var(--space-3, 12px); }
-.contact-hint { margin: 0; color: var(--text-soft); font-size: 0.875rem; }
 
 .form { padding: 20px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
 .field { margin-bottom: var(--space-4, 16px); }
@@ -580,7 +515,6 @@ details.faq .faq-body { padding: 0 var(--space-4, 16px) var(--space-3, 12px); co
   border-color: var(--accent);
 }
 .field textarea { min-height: 110px; resize: vertical; }
-.form-note { margin-top: var(--space-3, 12px); color: var(--text-soft); font-size: 0.8125rem; }
 
 /* ---------------------------------- 页脚 ---------------------------------- */
 .site-footer {
@@ -685,7 +619,6 @@ details.faq .faq-body { padding: 0 var(--space-4, 16px) var(--space-3, 12px); co
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-.page-404 { padding: 72px 0; text-align: center; }
 .page-404 .code { font-size: 5.5rem; font-weight: 800; color: var(--accent); line-height: 1; }
 
 .noscript {
@@ -699,10 +632,8 @@ details.faq .faq-body { padding: 0 var(--space-4, 16px) var(--space-3, 12px); co
 /* --------------------------------- 响应式 --------------------------------- */
 @media (max-width: 980px) {
   .grid-4, .grid-3, .plans, .logos { grid-template-columns: repeat(2, 1fr); }
-  .logos { grid-template-columns: repeat(3, 1fr); }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
-  .contact-grid { grid-template-columns: 1fr; }
   .plan.is-featured { transform: none; }
 }
 
@@ -736,7 +667,6 @@ details.faq .faq-body { padding: 0 var(--space-4, 16px) var(--space-3, 12px); co
   .hero h1 { font-size: 1.5rem; }
   .hero-sub { font-size: 0.875rem; }
   .grid-4, .grid-3, .grid-2, .plans { grid-template-columns: 1fr; }
-  .logos { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr; }
   /* 移动端不藏主 CTA：这是全站最主要的转化入口，藏了等于砍掉一半留资 */
   .header-actions .btn-primary { padding: 0 var(--space-3, 12px); font-size: 0.8125rem; }

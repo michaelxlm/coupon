@@ -9,10 +9,10 @@ tags: [coupon, 小满券仓, 优惠券, 纯静态, sourceGuard, 统一埋点, �
 
 # 小满券仓（coupon.zangeng.com）
 
-> 文档治理：本文件是 coupon 唯一项目介绍；跨项目规范与集中文档见 `main-api/app/docs/`；
-> 项目事实源见 `main-api/app/docs/08-功能文档/coupon-项目信息.md`（2026-10-09 纳入知识库；原 `knowledge-base/projects/coupon/README.md` 已于 2026-10-31 并入并撤销）。
+> 文档治理：本文件是 coupon 唯一项目介绍；跨项目规范与集中文档见 `knowledge/40-platform/`；
+> 项目事实源见 `knowledge/10-projects/coupon/docs/coupon-项目信息.md`（2026-10-09 纳入知识库；原 `knowledge-base/projects/coupon/README.md` 已于 2026-10-31 并入并撤销）。
 
-> **新功能落点自查（开发前默认动作 · [05 · Part 6 五](../main-api/app/docs/knowledge-base/05-项目优化建议.md#part-6--跨平台功能划分与归属存量已迁出--仅留开放动作)）**：动手前先跑 `node ../main-api/scripts/feature-placement.js "<功能描述>"` 评估该功能应落哪站 + 各端合规门控；跨站能力单一源见 [`main-api/shared/capabilities.json`](../main-api/shared/capabilities.json)。
+> **新功能落点自查（开发前默认动作 · [05 · Part 6 五](../knowledge/40-platform/治理/05-项目优化建议.md#part-6--跨平台功能划分与归属存量已迁出--仅留开放动作)）**：动手前先跑 `node ../main-api/scripts/feature-placement.js "<功能描述>"` 评估该功能应落哪站 + 各端合规门控；跨站能力单一源见 [`main-api/shared/capabilities.json`](../main-api/shared/capabilities.json)。
 
 从 `zangeng.com` 剥离出来的**独立优惠券站**，域名 `coupon.zangeng.com`，聚合全网（京东 / 淘宝等平台联盟）优惠券数据；接口路径中的 `/jd/` 为历史命名，不代表只展示京东券。
 优惠券数据实时来自中台 `main`（`/api/v1/front/coupon/jd/*`），与其他静态站（zangeng / color-tool / visitor / aiWeb / notes / history）**同一套零依赖静态站框架**：手写 HTML + 共享设计令牌 + push-to-deploy。
@@ -181,7 +181,7 @@ python -m http.server 8080
 - **池子扩容**：中台一次性脚本 `main-api/scripts/import-taobao-activities.js` 从阿里妈妈官方会场页抓的 TSV 导入 146 条（`source='taobao_auto'`，与运营手工条目隔离、幂等可重跑），`platform=taobao` 活动 22 → 168 条；本站仍只渲染 8 卡，所以视觉不变、可选面变大。
 - **封面转存自家 OSS**：导入时带的热链（`img.alicdn.com` / `gw.alicdn.com`）已全量转存 `admin/activity-covers/<ID>.<ext>`（146 张 0 失败、热链归零），消除热链防盗链与图床变动带来的卡片无图风险；另有 20 条历史条目本就无封面（不属本次范围）。
 - **同步成本**：中台任务 `coupon.taobao.syncActivities` 由每日 3 轮全池改为**每日一次 + 配额过滤**（只同步缺链 / 临期默认 7 天窗口 / 已过期未下架），日接口调用 504 → 约 27 次（与商品采集共用同一 appKey）。
-- **复验**：`GET /api/v1/front/coupon/activity/list?mainUrl=coupon.zangeng.com` 返回 `HTTP 200` + `X-Source-Guard: PASS` + 8 条，8 条 `cover` 均为自家 OSS（HEAD `200 image/*`）、`url` 仍为 `s.click.taobao.com` 直链。口径见知识库 `projects/coupon/README.md` 与中台 `main/app/docs/05-API文档/08-定时GET接口清单.md`。
+- **复验**：`GET /api/v1/front/coupon/activity/list?mainUrl=coupon.zangeng.com` 返回 `HTTP 200` + `X-Source-Guard: PASS` + 8 条，8 条 `cover` 均为自家 OSS（HEAD `200 image/*`）、`url` 仍为 `s.click.taobao.com` 直链。口径见知识库 `projects/coupon/README.md` 与中台 `knowledge/10-projects/main-api/docs/30-参考/API/08-定时GET接口清单.md`。
 
 ## 改造落地（2026-10-13 评估后实施）
 

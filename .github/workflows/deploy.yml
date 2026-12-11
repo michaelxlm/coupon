@@ -115,6 +115,14 @@ jobs:
           export PATH="/www/server/nodejs/v20.18.3/bin:$PATH"
           cd "$GITHUB_WORKSPACE"
           npm ci --no-audit --no-fund
+      - name: Single-site single-source gate (WO-447)
+        shell: bash
+        run: |
+          # 构建前闸：单站可独立执行的单源/主题/容器漂移门禁；全站 wiring/layout-width 仍由 main-api 周度门禁覆盖。
+          NODE=/www/server/nodejs/v20.18.3/bin/node
+          [ -x "$NODE" ] || NODE=node
+          TOP="$(dirname "$GITHUB_WORKSPACE")"
+          "$NODE" "$TOP/packages/check-all.js" --site=coupon
       - name: Encoding gate (UTF-8 only)
         shell: bash
         run: |

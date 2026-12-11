@@ -1,7 +1,7 @@
 {
   "version": "1.3.0",
   "updated": "2026-12-08",
-  "source": "main-api/app/docs/knowledge-base/05-项目优化建议.md §Part 6 五 功能归属与迁移总览（原 07 已并入）；工单见 11-开发任务清单.md §4.2；WO-156 ⑥ 微信能力卡登记",
+  "source": "knowledge/40-platform/治理/05-项目优化建议.md §Part 6 五 功能归属与迁移总览（原 07 已并入）；WO-156 ⑥ 微信能力卡登记（原引用的 11-开发任务清单.md 未迁入 knowledge vault，工单口径以 05 待办台账为准）",
   "note": "跨站能力单一事实源。每站对外可嵌入能力唯一清单，供前端软互联出站组件（WO-83）与功能落点评估脚本 feature-placement.js（WO-79）同一份数据消费。改动本文件即六站同步。",
   "fieldLegend": {
     "site": "承载站点",

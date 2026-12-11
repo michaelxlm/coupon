@@ -36,6 +36,16 @@ function loadKitModule(name, exportName) {
 const PARTIALS = loadKitModule('shared-partials.js', 'renderThemeBoot');
 const NAVIGATION = loadKitModule('shared-navigation.js', 'renderNavSeamless');
 
+// 主题 boot 的历史键按站隔离（与 packages/theme-contract.js 的 PROFILES 对齐）；
+// 站群页与 404/500 错误页共用这张表，避免错误页仍写多余旧键导致 theme-contract 红灯。
+const THEME_LEGACY = {
+  aiWeb: ['theme', 'cs-color-tool:theme'],
+  'color-tool': ['theme', 'cs-color-tool:theme'],
+  visitor: ['theme', 'cs-color-tool:theme'],
+  notes: ['__theme'], zangeng: ['__theme'], coupon: ['__theme'], history: ['__theme'],
+  'main-img': ['__theme'], 'xuyiheng-tools': ['theme'],
+};
+
 const args = process.argv.slice(2);
 const arg = (name) => {
   const hit = args.find(a => a.startsWith('--' + name + '='));
@@ -418,14 +428,7 @@ function renderHubMpRuntime(existingHub) {
 }
 
 function renderHub(site, cfg, refs, hasEnHub, existingHub) {
-  const themeLegacy = {
-    aiWeb: ['theme', 'cs-color-tool:theme'],
-    'color-tool': ['theme', 'cs-color-tool:theme'],
-    visitor: ['theme', 'cs-color-tool:theme'],
-    notes: ['__theme'], zangeng: ['__theme'], coupon: ['__theme'], history: ['__theme'],
-    'main-img': ['__theme'], 'xuyiheng-tools': ['theme'],
-  };
-  const themeBoot = PARTIALS.renderThemeBoot({ legacy: themeLegacy[site.key] || [] });
+  const themeBoot = PARTIALS.renderThemeBoot({ legacy: THEME_LEGACY[site.key] || [] });
   const navSeamless = NAVIGATION.renderNavSeamless({ site: site.key });
   const canonical = 'https://' + site.domain + R.HUB_PATH;
   const alternates = renderHubAlternates(site, hasEnHub);
@@ -530,7 +533,7 @@ function renderErrorPage(site, cfg, refs, status, sourceDigest) {
   const tokens = tokensHref(site);
   return '<!doctype html>\n<html lang="zh-CN" data-theme-default="light">\n<head>\n' +
     '<meta charset="utf-8">\n' + normalizeViewport('<head>\n</head>').replace(/<\/?head>/g, '') + '\n' +
-    PARTIALS.renderThemeBoot({ legacy: [ '__theme', 'theme' ] }) + '\n' +
+    PARTIALS.renderThemeBoot({ legacy: THEME_LEGACY[site.key] || [] }) + '\n' +
     '<title>' + status + ' · ' + esc(copy[0]) + ' | ' + esc(site.name) + '</title>\n' +
     '<meta name="robots" content="noindex,follow">\n' +
     '<meta name="description" content="' + esc(copy[1]) + '">\n' +

@@ -751,64 +751,8 @@ details.faq .faq-body { padding: 0 var(--space-4, 16px) var(--space-3, 12px); co
 /* ------------------------- 自营广告位（ad-slots.js 渲染） ------------------------- */
 /* 容器未取到广告时彻底不占位，避免出现空白框 */
 .ad-slot:empty { display: none; }
-
-.ad-card {
-  display: block;
-  position: relative;
-  padding: var(--space-4, 16px) 18px 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: linear-gradient(180deg, var(--surface), var(--surface-2));
-  text-decoration: none;
-  color: var(--text);
-  transition: border-color var(--dur-fast), transform var(--dur-fast);
-}
-
-.ad-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-
-.ad-badge {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  padding: 2px var(--space-2, 8px);
-}
-
-.ad-eyebrow {
-  display: block;
-  font-size: 0.75rem;
-  color: var(--accent);
-  letter-spacing: 0.05em;
-}
-
-.ad-image {
-  display: block;
-  width: 100%;
-  max-height: 140px;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-  margin: var(--space-2, 8px) 0 2px;
-  opacity: 0;
-  transition: opacity var(--dur-base);
-}
-
-.ad-image[data-loaded="1"] { opacity: 1; }
-
-.ad-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 6px; font-size: 1.05rem; font-weight: var(--weight-bold, 700); line-height: 1.4; }
-.ad-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 6px; font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
-.ad-cta { display: block; margin-top: 10px; font-size: 0.86rem; color: var(--accent); }
-
 [data-ad-slot="footer"] { margin-top: var(--space-5, 24px); }
 [data-ad-slot="inline"] { margin: var(--space-1, 4px) 0 var(--space-5, 24px); }
-
-@media (max-width: 640px) {
-  .ad-card { padding: 14px; }
-}
-
 /* ==========================================================================
    UI-REFRESH-2026 · 令牌级视觉精修（aiWeb 试点后全站推广，2026-11）
    仅追加、不覆盖既有规则；只用本站语义令牌，亮/暗双主题自动适配。

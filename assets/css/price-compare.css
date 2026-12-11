@@ -23,7 +23,7 @@
   border-radius: var(--radius, 14px);
   background: var(--surface-2, #f2f5fb);
   color: var(--text, #12172a);
-  font-weight: 600;
+  font-weight: var(--weight-semibold, 600);
 }
 
 .cp-compare-warn {
@@ -62,7 +62,7 @@
 .cp-compare-head {
   background: var(--surface-2, #f2f5fb);
   font-size: var(--text-xs, 12px);
-  font-weight: 700;
+  font-weight: var(--weight-bold, 700);
   color: var(--text-muted, #5a6478);
 }
 
@@ -82,7 +82,7 @@
   border-radius: var(--radius-pill, 999px);
   border: 1px solid var(--border-strong, #d3dae8);
   font-size: var(--text-xs, 12px);
-  font-weight: 700;
+  font-weight: var(--weight-bold, 700);
   color: var(--text, #12172a);
   white-space: nowrap;
 }
@@ -110,7 +110,7 @@
   background: #16a34a;
   color: #fff;
   font-size: var(--text-xs, 12px);
-  font-weight: 700;
+  font-weight: var(--weight-bold, 700);
   white-space: nowrap;
 }
 

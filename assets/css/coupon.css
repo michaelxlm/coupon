@@ -47,13 +47,13 @@
   border-radius: var(--radius-pill);
   cursor: pointer;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: var(--weight-semibold, 600);
   color: var(--text-muted);
   transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 .cp-tab:hover { color: var(--text); }
 .cp-tab.is-active { background: var(--accent-solid); color: #fff; }
-.cp-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cp-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--focus-offset, 2px); }
 
 /* 平台筛选（JS 动态注入 .cp-toolbar；数据带 platform 后才显示，京东/淘宝混合期可见） */
 .cp-plat {
@@ -72,14 +72,14 @@
   border-radius: var(--radius-pill);
   cursor: pointer;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: var(--weight-semibold, 600);
   color: var(--text-muted);
   font-family: inherit;
   transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 .cp-plat-chip:hover { color: var(--text); }
 .cp-plat-chip.is-active { background: var(--accent-solid); color: #fff; }
-.cp-plat-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cp-plat-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--focus-offset, 2px); }
 
 /* 排序下拉（C8） */
 .cp-sort { display: inline-flex; align-items: center; gap: var(--space-2, 8px); color: var(--text-muted); font-size: 0.875rem; }
@@ -124,7 +124,7 @@
   background: var(--accent-solid);
   color: #fff;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: var(--weight-semibold, 600);
   cursor: pointer;
   transition: background var(--dur-fast) ease;
 }
@@ -212,7 +212,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 /* C3: 图片固定高度块，价格区 flex:1 自动填充 */
 .cp-card > img { flex-shrink: 0; }
 .cp-price { flex: 1; align-self: stretch; }
-.cp-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cp-card:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--focus-offset, 2px); }
 /* 平台色描边（京东红 / 淘宝橙） */
 .cp-card[data-plat="jd"] { border-color: rgba(228, 57, 60, .45); }
 .cp-card[data-plat="taobao"] { border-color: rgba(255, 119, 0, .45); }
@@ -236,7 +236,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .cp-card img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: var(--ratio-square, 1 / 1);
   object-fit: cover;
   background: var(--surface-2);
 }
@@ -252,7 +252,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   /* 固定两行高度，避免长短标题让价格行参差不齐 */
   min-height: 2.8em;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: var(--weight-semibold, 600);
   line-height: 1.4;
 }
 .cp-price {
@@ -271,7 +271,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   border-radius: var(--radius-pill);
   background: var(--coupon-red-soft);
   color: var(--coupon-red);
-  font-weight: 700;
+  font-weight: var(--weight-bold, 700);
   font-size: 0.75rem;
   line-height: 1.7;
   letter-spacing: 0;
@@ -282,7 +282,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .cp-final {
   color: var(--text-muted);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: var(--weight-semibold, 600);
   font-variant-numeric: tabular-nums;
 }
 /* 券卡内到手价：红色大字 + 小号「到手」前缀，形成价格层级 */
@@ -296,7 +296,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   content: "到手 ";
   color: var(--text-soft);
   font-size: 0.6875rem;
-  font-weight: 400;
+  font-weight: var(--weight-regular, 400);
   letter-spacing: 0;
 }
 
@@ -352,8 +352,8 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   background: var(--coupon-red);
   color: #fff;
   font-size: 0.625rem;
-  font-weight: 700;
-  line-height: 1.5;
+  font-weight: var(--weight-bold, 700);
+  line-height: var(--leading-snug, 1.5);
   box-shadow: var(--shadow-sm);
 }
 
@@ -365,8 +365,8 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   background: rgba(245, 158, 11, 0.16);
   color: var(--expire-fg);
   font-size: 0.6875rem;
-  font-weight: 700;
-  line-height: 1.5;
+  font-weight: var(--weight-bold, 700);
+  line-height: var(--leading-snug, 1.5);
   white-space: nowrap;
   animation: cp-pulse 1.6s ease-in-out infinite;
 }
@@ -390,7 +390,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   background: var(--surface);
   color: var(--text);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: var(--weight-semibold, 600);
   text-decoration: none;
   transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, background var(--dur-fast) ease;
 }
@@ -465,7 +465,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 }
 .cp-star:hover { transform: scale(1.12); }
 .cp-star:hover::before { background: rgba(0, 0, 0, 0.6); }
-.cp-star:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cp-star:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--focus-offset, 2px); }
 .cp-star.is-on::before { background: var(--coupon-red); }
 
 /* ---------------------------------- 骨架屏加载态 ---------------------------------- */
@@ -476,7 +476,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   overflow: hidden;
   padding-bottom: 14px;
 }
-.cp-sk-img { width: 100%; aspect-ratio: 1 / 1; background: var(--surface-2); }
+.cp-sk-img { width: 100%; aspect-ratio: var(--ratio-square, 1 / 1); background: var(--surface-2); }
 .cp-sk-line {
   height: 14px;
   margin: var(--space-3, 12px) var(--space-3, 12px) 0;
@@ -649,7 +649,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 }
 .hol-item.is-next { background: var(--accent-soft); border-radius: var(--radius); padding-left: 14px; padding-right: 14px; }
 .hol-date { font-weight: 800; color: var(--coupon-red); font-size: 1.0625rem; }
-.hol-count { margin-left: var(--space-2, 8px); font-weight: 400; color: var(--text-soft); font-size: 0.8125rem; }
+.hol-count { margin-left: var(--space-2, 8px); font-weight: var(--weight-regular, 400); color: var(--text-soft); font-size: 0.8125rem; }
 .hol-name { margin: 0 0 6px; font-size: 1.0625rem; }
 .hol-desc { margin: 0; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.7; }
 .hol-tag {
@@ -660,7 +660,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   background: var(--coupon-red-soft);
   color: var(--coupon-red);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: var(--weight-bold, 700);
   vertical-align: 2px;
 }
 @media (max-width: 720px) {
@@ -723,7 +723,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 }
 .cp-share:hover { transform: scale(1.12); }
 .cp-share:hover::before { background: rgba(0, 0, 0, 0.6); }
-.cp-share:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cp-share:focus-visible { outline: 2px solid var(--accent); outline-offset: var(--focus-offset, 2px); }
 
 /* 降价提醒按钮（M2）：价格行内联胶囊 */
 .cp-alert {
@@ -750,7 +750,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 /* 降价/到期提醒引导弹窗（web-push 已下线 → 点「开启提醒」走公众号网页授权，store.js showRemindGuide） */
 .rs-mask { position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, .55); display: flex; align-items: center; justify-content: center; padding: 20px; }
 .rs-card { background: var(--surface, #fff); color: var(--text, #222); border-radius: var(--radius, 14px); padding: 22px 20px; max-width: 320px; width: 100%; text-align: center; box-shadow: 0 12px 40px rgba(0, 0, 0, .22); }
-.rs-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 6px; }
+.rs-title { font-size: 1.05rem; font-weight: var(--weight-bold, 700); margin: 0 0 6px; }
 .rs-sub { font-size: .8125rem; color: var(--text-muted); line-height: 1.6; margin: 0 0 var(--space-3, 12px); }
 .rs-name { font-size: .875rem; color: var(--text, #222); margin: 0 0 10px; word-break: break-all; }
 .rs-imgwrap { display: flex; align-items: center; justify-content: center; min-height: 180px; margin: 0 auto var(--space-3, 12px); }
@@ -786,7 +786,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .pd-crumbs a:hover { color: var(--accent); }
 .pd-grid { display: grid; grid-template-columns: 320px 1fr; gap: 28px; align-items: start; }
 @media (max-width: 720px) { .pd-grid { grid-template-columns: 1fr; } }
-.pd-media img { width: 100%; height: auto; border-radius: var(--radius, 12px); border: 1px solid var(--border); background: var(--surface); aspect-ratio: 1 / 1; object-fit: contain; }
+.pd-media img { width: 100%; height: auto; border-radius: var(--radius, 12px); border: 1px solid var(--border); background: var(--surface); aspect-ratio: var(--ratio-square, 1 / 1); object-fit: contain; }
 .pd-title { font-size: 1.375rem; line-height: 1.35; margin: 0 0 var(--space-3, 12px); }
 .pd-power {
   display: inline-block;
@@ -802,7 +802,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .pd-final { font-size: 1.0625rem; color: var(--text-muted); margin-bottom: var(--space-2, 8px); }
 .pd-final strong { color: var(--coupon-red); font-size: 1.75rem; margin-left: var(--space-1, 4px); }
 .pd-expire { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 14px; }
-.pd-expire.is-urgent { color: var(--coupon-red); font-weight: 700; }
+.pd-expire.is-urgent { color: var(--coupon-red); font-weight: var(--weight-bold, 700); }
 .pd-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 .pd-claim { flex: 1 1 200px; text-align: center; }
 .pd-alert.is-on { background: var(--coupon-red); border-color: var(--coupon-red); color: #fff; }
@@ -817,7 +817,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   background: #16a34a;
   color: #fff;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: var(--weight-bold, 700);
   padding: 2px 10px;
   border-radius: var(--radius-pill);
   margin-left: 6px;
@@ -842,14 +842,14 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 }
 .cp-intel b { color: var(--coupon-red); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .cp-intel-sep { color: var(--border-strong); }
-.cp-intel-link { margin-left: auto; color: var(--accent); text-decoration: none; font-weight: 600; white-space: nowrap; }
+.cp-intel-link { margin-left: auto; color: var(--accent); text-decoration: none; font-weight: var(--weight-semibold, 600); white-space: nowrap; }
 .cp-intel-link:hover { text-decoration: underline; }
 .cp-mood { margin-top: var(--space-3, 12px); font-size: 0.875rem; }
 .cp-mood a {
   display: inline-block;
   background: var(--coupon-red-soft);
   color: var(--coupon-red);
-  font-weight: 600;
+  font-weight: var(--weight-semibold, 600);
   padding: 6px 14px;
   border-radius: var(--radius-pill);
   text-decoration: none;
@@ -893,14 +893,14 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 }
 .cp-top-rank.is-top { background: linear-gradient(135deg, #ff8a3d, #e4393c); color: #fff; }
 .cp-top-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
-.cp-top-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; font-weight: 600; line-height: 1.3; }
+.cp-top-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; font-weight: var(--weight-semibold, 600); line-height: var(--leading-tight, 1.3); }
 .cp-top-meta { display: flex; align-items: center; gap: var(--space-2, 8px); }
-.cp-top-off { color: var(--coupon-red); background: var(--coupon-red-soft); padding: 0 6px; border-radius: var(--radius-pill); font-size: 0.6875rem; font-weight: 700; line-height: 1.6; white-space: nowrap; }
-.cp-top-final { color: var(--coupon-red); font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.cp-top-off { color: var(--coupon-red); background: var(--coupon-red-soft); padding: 0 6px; border-radius: var(--radius-pill); font-size: 0.6875rem; font-weight: var(--weight-bold, 700); line-height: 1.6; white-space: nowrap; }
+.cp-top-final { color: var(--coupon-red); font-size: 0.75rem; font-weight: var(--weight-bold, 700); white-space: nowrap; }
 .cp-top-go { flex: 0 0 auto; color: var(--text-soft); font-size: 1rem; line-height: 1; }
 /* 榜单标题行右侧「完整榜单」入口 */
 .cp-top-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3, 12px); max-width: none; }
-.cp-top-more { flex-shrink: 0; margin-bottom: var(--space-1, 4px); color: var(--accent); font-size: 0.8125rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.cp-top-more { flex-shrink: 0; margin-bottom: var(--space-1, 4px); color: var(--accent); font-size: 0.8125rem; font-weight: var(--weight-semibold, 600); text-decoration: none; white-space: nowrap; }
 .cp-top-more:hover { text-decoration: underline; }
 
 /* ------------------------- 降价提醒中心 /my-alerts.html（web-push 已下线 → 关注公众号引导） ------------------------- */
@@ -910,7 +910,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .ma-transfer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2, 8px); margin-top: var(--space-3, 12px); }
 .ma-transfer-actions select { max-width: 100%; min-height: 34px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); padding: 5px var(--space-2, 8px); font: inherit; font-size: 0.8125rem; }
 .ma-file-label { cursor: pointer; }
-.ma-file-label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ma-file-label:focus-within { outline: 2px solid var(--accent); outline-offset: var(--focus-offset, 2px); }
 .ma-transfer-status { min-height: 1.6em; }
 .ma-transfer-status:empty { min-height: 0; }
 .ma-transfer-actions [hidden] { display: none; }
@@ -948,9 +948,9 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .ma-img { flex: 0 0 84px; width: 84px; height: 84px; border-radius: var(--radius-sm); overflow: hidden; background: var(--surface-2, #f3f4f6); }
 .ma-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ma-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.ma-title { font-weight: 700; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ma-title { font-weight: var(--weight-bold, 700); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ma-cmp { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.7; }
-.ma-cmp b { font-weight: 700; }
+.ma-cmp b { font-weight: var(--weight-bold, 700); }
 .ma-hit-txt { color: #16a34a; }
 .ma-actions { display: flex; flex-wrap: wrap; gap: var(--space-2, 8px); margin-top: auto; }
 .btn-sm { padding: 5px var(--space-3, 12px); font-size: 0.8125rem; border-radius: var(--radius-sm); }
@@ -989,7 +989,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   background: var(--coupon-red);
   color: #fff;
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: var(--weight-bold, 700);
   cursor: pointer;
 }
 .ch-share:hover { filter: brightness(.95); }
@@ -1014,14 +1014,14 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   transition: box-shadow var(--dur-base) ease, transform var(--dur-base) ease, border-color var(--dur-base) ease;
 }
 .gd-item:hover { border-color: var(--border-strong); box-shadow: var(--shadow, 0 6px 24px rgba(0, 0, 0, .08)); transform: translateY(-2px); text-decoration: none; }
-.gd-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-sm); background: var(--surface-2, #f3f4f6); }
+.gd-item img { width: 100%; aspect-ratio: var(--ratio-cover, 16 / 9); object-fit: cover; border-radius: var(--radius-sm); background: var(--surface-2, #f3f4f6); }
 .gd-item-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .gd-item-body h3 { margin: 0; font-size: 1.0625rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .gd-item-body p { margin: 0; font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .gd-date { font-size: 0.75rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
 /* 文章页 */
-.gd-article .container { max-width: 760px; }
+.gd-article .container { max-width: var(--maxw-read, 760px); }
 .gd-crumb { font-size: 0.8125rem; color: var(--text-muted); margin-bottom: var(--space-3, 12px); }
 .gd-crumb a { color: var(--text-muted); text-decoration: none; }
 .gd-crumb a:hover { color: var(--coupon-red); }
@@ -1029,7 +1029,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .gd-meta { font-size: 0.8125rem; color: var(--text-muted); margin: 0 0 18px; }
 .gd-img { width: 100%; border-radius: var(--radius); margin: 0 0 var(--space-4, 16px); background: var(--surface-2, #f3f4f6); }
 .gd-body { font-size: 1rem; line-height: 1.85; color: var(--text); word-break: break-word; }
-.gd-body h2 { font-size: 1.25rem; line-height: 1.5; margin: 26px 0 10px; padding-left: 10px; border-left: 4px solid var(--coupon-red); }
+.gd-body h2 { font-size: 1.25rem; line-height: var(--leading-snug, 1.5); margin: 26px 0 10px; padding-left: 10px; border-left: 4px solid var(--coupon-red); }
 .gd-body h3 { font-size: 1.0625rem; margin: 20px 0 var(--space-2, 8px); }
 .gd-body h4 { font-size: 1rem; margin: var(--space-4, 16px) 0 6px; }
 .gd-body p { margin: 0 0 14px; }
@@ -1074,7 +1074,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   background: var(--surface);
   color: var(--text);
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: var(--leading-snug, 1.5);
   text-decoration: none;
 }
 .gd-more:hover { border-color: var(--coupon-red); color: var(--coupon-red); text-decoration: none; }
@@ -1112,7 +1112,7 @@ body[data-page="topic"] .hero-sub { font-size: 0.9375rem; max-width: 900px; }
   vertical-align: middle;
 }
 .cp-compare thead th {
-  font-weight: 600;
+  font-weight: var(--weight-semibold, 600);
   color: var(--muted, #6b7280);
   background: color-mix(in srgb, var(--surface) 92%, var(--border));
 }
@@ -1127,10 +1127,10 @@ body[data-page="topic"] .hero-sub { font-size: 0.9375rem; max-width: 900px; }
   border-radius: 0;
   color: var(--coupon-red);
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: var(--weight-bold, 700);
   white-space: nowrap;
 }
-.cp-compare .cp-final { color: var(--coupon-red); font-weight: 700; white-space: nowrap; }
+.cp-compare .cp-final { color: var(--coupon-red); font-weight: var(--weight-bold, 700); white-space: nowrap; }
 @media (max-width: 640px) {
   .cp-compare { font-size: 0.875rem; }
   .cp-compare th, .cp-compare td { padding: var(--space-2, 8px) 10px; }
@@ -1154,7 +1154,7 @@ body[data-page="topic"] .hero-sub { font-size: 0.9375rem; max-width: 900px; }
 }
 /* AI 比价表顶部渐变描边，与徽标呼应 */
 .cp-compare { border-top: 2px solid #6a5cff; }
-.cp-faq dt { font-weight: 600; margin-top: 14px; }
+.cp-faq dt { font-weight: var(--weight-semibold, 600); margin-top: 14px; }
 .cp-faq dd { margin: 6px 0 0; color: var(--muted, #6b7280); line-height: 1.6; }
 
 /* 移动端首屏优先：chip 行单行横滑、压缩 hero 与券区，保证首屏可见券卡 */

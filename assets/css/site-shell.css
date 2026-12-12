@@ -165,6 +165,13 @@ footer.ss-footer {
   font-size: 12px; line-height: 1.6;
   color: var(--ss-muted) !important;
 }
+/* 合作内容统一披露：一处说明覆盖内部返利/互推，付费固定位仍逐卡标「广告」 */
+.ss-disclosure {
+  margin: 14px 0 0 !important;
+  font-size: 11.5px; line-height: 1.5;
+  color: var(--ss-muted) !important;
+  opacity: .82;
+}
 
 /* 区块 4：底栏 */
 .ss-bottom {

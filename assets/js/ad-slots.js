@@ -58,8 +58,15 @@
     }
   }
 
-  // 广告卡统一只展示一个「广告」角标（嵌在卡片右上角），不再按类型/返利区分文案
+  // 三类推广：paid=第三方付费投放（必须标广告）；rebate=返利/联盟；internal=站内互推/接续。
+  // 内部内容不展示广告字样，靠页脚一次统一披露；付费固定位保留可见「广告」角标。
   var AD_BADGE_TEXT = '广告';
+  function promoKind(ad) {
+    if (!ad) return 'internal';
+    if (ad.kind === 'fixed' || ad.source === 'partner' || ad.sponsorType === 'partner' || ad.sponsorType === 'merchant') return 'paid';
+    if (ad.cardType === 'rebate' || ad.type === 'affiliate') return 'rebate';
+    return 'internal';
+  }
 
   function log() {
     if (CONFIG.debug && global.console && global.console.log) {
@@ -375,7 +382,12 @@
 
   function observeView(el, ad, placement) {
     var isNext = placement === 'next';
-    var props = { ad_id: ad.id || '', slot: placement, type: ad.type || (isNext ? 'next' : 'self'), page: pageId() };
+    var kind = promoKind(ad);
+    var props = {
+      ad_id: ad.id || '', item: ad.id || '', slot: placement,
+      type: ad.type || (isNext ? 'next' : 'self'), promo_kind: kind,
+      site: CONFIG.site, page: pageId(),
+    };
     var report = function () {
       var key = viewKey(ad, placement);
       if (alreadyViewed(key)) return;
@@ -425,12 +437,20 @@
     var isNext = placement === 'next';
     a.setAttribute('rel', ad.kind === 'fixed' ? 'sponsored noopener' : (ad.rel || (isNext ? 'noopener' : 'sponsored noopener')));
     a.setAttribute('data-track', isNext ? 'next_step_click' : 'ad_click');
+    var kind = promoKind(ad);
+    a.setAttribute('data-promote', kind);
     a.setAttribute('data-track-props', JSON.stringify({
-      ad_id: ad.id || '', slot: placement, type: ad.type || (isNext ? 'next' : 'self'), card: ad.cardType || '', page: pageId(),
+      ad_id: ad.id || '', item: ad.id || '', slot: placement,
+      type: ad.type || (isNext ? 'next' : 'self'), promo_kind: kind,
+      card: ad.cardType || '', site: CONFIG.site, page: pageId(),
     }));
     if (ad.title) a.setAttribute('aria-label', ad.title);
-    // 统一角标：只展示一个「广告」标签（右上角），不展示类型/返利/含返利等字眼，也不展示副标题/短链
-    appendText(a, 'adsl-badge', AD_BADGE_TEXT);
+    // 第三方付费投放保留「广告」角标；返利/互推是内部内容，不展示广告字样（页脚统一披露）
+    if (kind === 'paid') {
+      appendText(a, 'adsl-badge', AD_BADGE_TEXT);
+    } else {
+      appendText(a, 'adsl-eyebrow', ad.eyebrow || (kind === 'rebate' ? '可能用得上' : '相关推荐'));
+    }
     appendText(a, 'adsl-title', ad.title);
     appendText(a, 'adsl-desc', ad.desc);
     appendText(a, 'adsl-cta', cleanCta(ad.cta));
@@ -885,7 +905,8 @@
     }
     var body = doc.createElement('span');
     body.className = 'adsl-partner-body';
-    appendText(body, 'adsl-partner-badge', chosen.badge || '合作/推广');
+    var partnerKind = promoKind(chosen);
+    appendText(body, 'adsl-partner-badge', partnerKind === 'paid' ? '广告' : (chosen.eyebrow || '相关推荐'));
     appendText(body, 'adsl-partner-title', chosen.title);
     appendText(body, 'adsl-partner-desc', chosen.desc);
     a.appendChild(body);
@@ -916,8 +937,8 @@
     inner.className = 'partner-articles-inner';
     var head = doc.createElement('div');
     head.className = 'partner-articles-head';
-    appendText(head, 'adsl-partner-badge', '合作/推广');
-    appendText(head, '', '合作专题');
+    appendText(head, 'adsl-partner-badge', '广告');
+    appendText(head, '', '专题推荐');
     inner.appendChild(head);
 
     var list = doc.createElement('div');

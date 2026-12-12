@@ -334,6 +334,9 @@ function renderFooter(site, cfg, legacy, lang) {
     '<ul class="ss-sister">\n          ' + sisterLinks + '\n        </ul></div>\n' +
     '    </div>\n' +
     (promo.length ? '    <div class="ss-slots" data-shell-muted="1">' + promo.join('') + '</div>\n' : '') +
+    '    <p class="ss-disclosure">' + esc(i18n(lang,
+      '本站部分推荐为合作内容，点击后可能跳转第三方；付费投放已标注「广告」。',
+      'Some recommendations on this site are partner content and may lead to third parties; paid placements are labelled “Ad”.')) + '</p>\n' +
     (site.disclaimer ? '    <p class="ss-disclaimer">' + esc(site.disclaimer) + '</p>\n' : '') +
     '    <div class="ss-bottom">\n' +
     '      <span>© ' + new Date().getFullYear() + ' ' + esc(site.name) + '</span>\n' +

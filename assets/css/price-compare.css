@@ -85,7 +85,7 @@
 
 .cp-compare-price {
   font-size: var(--text-base, 16px);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--coupon-red, #e4393c);
   white-space: nowrap;
 }

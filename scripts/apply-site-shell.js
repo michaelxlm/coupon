@@ -562,6 +562,11 @@ function ensureErrorPage(site, cfg, refs, status) {
 
 function injectHtml(html, ctx) {
   let out = normalizeViewport(html);
+  // WO-140：英文页不加载小程序码物料位，清掉完整构建从中文页带过来的直连脚本与配置。
+  if (ctx.lang === 'en') {
+    out = out.replace(/<script>\s*window\.MpSlotConfig[\s\S]*?<\/script>/gi, '');
+    out = out.replace(/<script\b[^>]*\bsrc=["'][^"']*(?:\/|^)mp-slot(?:\.[A-Za-z0-9_-]+)?\.js(?:[?#][^"']*)?["'][^>]*>\s*<\/script>/gi, '');
+  }
   if (ctx.isError) out = out.replace(/<body(\s[^>]*)?>/i, tag => /data-site-shell-error=/.test(tag) ? tag : tag.replace(/>$/, ' data-site-shell-error="1">'));
   out = replaceOrInsert(out, 'css', renderCss(ctx.refs), /<\/head>/i);
   out = replaceOrInsert(out, 'runtime', renderRuntime(ctx.cfg, ctx.refs, ctx.lang), /<\/body>/i);

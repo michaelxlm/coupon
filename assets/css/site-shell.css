@@ -197,7 +197,7 @@ footer.ss-footer {
   width: 42px; height: 42px; border-radius: 12px;
   background: color-mix(in srgb, var(--ss-brand) 14%, transparent);
   color: var(--ss-brand);
-  font-style: italic; font-weight: 800; font-size: 19px;
+  font-weight: 700; font-size: 19px;
 }
 .ss-about-titles h2 { margin: 0 !important; font-size: 21px !important; color: var(--ss-fg) !important; }
 .ss-about-sub { margin: 4px 0 0 !important; font-size: 13.5px; color: var(--ss-muted) !important; }

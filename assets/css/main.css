@@ -242,7 +242,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
   background: var(--accent-solid);
   color: #fff;
   font-size: 0.875rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 .brand-text { font-size: 1.0625rem; }
 
@@ -281,9 +281,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
   position: relative;
   padding: var(--space-5, 24px) 0 var(--space-5, 24px);
   overflow: hidden;
-  background:
-    radial-gradient(900px 420px at 12% -8%, var(--accent-soft), transparent 62%),
-    radial-gradient(700px 380px at 88% 4%, var(--glow-1), transparent 60%);
+  background: transparent;
   border-bottom: 1px solid var(--border);
 }
 .hero-inner { max-width: var(--maxw, 1140px); }
@@ -306,7 +304,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
 }
 .stat-value {
   font-size: clamp(24px, 3vw, 32px);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--accent);
   line-height: 1.2;
 }
@@ -387,7 +385,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
 .plan-name { font-size: 1.125rem; font-weight: var(--weight-bold, 700); }
 .plan-desc { margin-top: 6px; color: var(--text-muted); font-size: 0.875rem; }
 .plan-price { display: flex; align-items: baseline; gap: 6px; margin: var(--space-3, 12px) 0 var(--space-1, 4px); }
-.plan-price b { font-size: 2.375rem; font-weight: 800; letter-spacing: -0.02em; }
+.plan-price b { font-size: 2.375rem; font-weight: 700; letter-spacing: -0.02em; }
 .plan-price span { color: var(--text-soft); font-size: 0.875rem; }
 
 table.compare {
@@ -418,7 +416,7 @@ table.compare td { color: var(--text-muted); }
 }
 .case h3 { margin-top: 2px; }
 .case p { color: var(--text-muted); font-size: 0.9375rem; }
-.metric-value { font-size: 1.375rem; font-weight: 800; color: var(--accent); }
+.metric-value { font-size: 1.375rem; font-weight: 700; color: var(--accent); }
 .metric-label { color: var(--text-soft); font-size: 0.8125rem; }
 .quote {
   margin-top: var(--space-1, 4px);
@@ -541,7 +539,7 @@ details.faq .faq-body { padding: 0 var(--space-4, 16px) var(--space-3, 12px); co
   display: inline-block;
   padding: 2px 0 2px var(--space-2, 8px);
   border-left: 2px solid transparent;
-  transition: all var(--dur-fast) ease;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
   text-decoration: none;
 }
 .footer-col a:hover {
@@ -559,7 +557,7 @@ details.faq .faq-body { padding: 0 var(--space-4, 16px) var(--space-3, 12px); co
   display: inline-block;
   padding: 2px 0 2px var(--space-2, 8px);
   border-left: 2px solid transparent;
-  transition: all var(--dur-fast) ease;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 .footer-contact a:hover {
   color: var(--accent);
@@ -619,7 +617,7 @@ details.faq .faq-body { padding: 0 var(--space-4, 16px) var(--space-3, 12px); co
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-.page-404 .code { font-size: 5.5rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.page-404 .code { font-size: 5.5rem; font-weight: 700; color: var(--accent); line-height: 1; }
 
 .noscript {
   padding: var(--space-3, 12px) var(--space-5, 24px);

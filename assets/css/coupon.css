@@ -474,14 +474,14 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   overflow: hidden;
   padding-bottom: 14px;
 }
-.cp-sk-img { width: 100%; aspect-ratio: var(--ratio-square, 1 / 1); background: var(--surface-2); }
+.cp-sk-img { width: 100%; aspect-ratio: 4 / 3; background: var(--surface-2); }
 .cp-sk-line {
-  height: 14px;
-  margin: var(--space-3, 12px) var(--space-3, 12px) 0;
+  height: 12px;
+  margin: var(--space-2, 8px) var(--space-3, 12px) 0;
   border-radius: var(--radius-sm);
   background: var(--surface-2);
 }
-.cp-sk-line.is-short { width: 55%; height: 12px; margin-top: var(--space-2, 8px); }
+.cp-sk-line.is-short { width: 45%; height: 10px; margin-top: var(--space-1, 4px); }
 .cp-skeleton .cp-sk-img,
 .cp-skeleton .cp-sk-line {
   animation: cp-sk-shimmer 1.2s ease-in-out infinite;

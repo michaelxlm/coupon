@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T13:28:46.264Z",
+  "updatedAt": "2026-12-12T14:15:49.595Z",
   "generatedBy": "scripts/build-cross-platform.js",
   "source": "data/coupon-snapshot.json",
   "note": "仅使用券快照中真实存在的 platform 与到手价；未生成任何缺失平台报价、点击数据或同款猜测。单平台组不构成立足比价。",
-  "totalCoupons": 281,
-  "validOffers": 281,
-  "dedupedOffers": 280,
-  "groupCount": 280,
+  "totalCoupons": 295,
+  "validOffers": 295,
+  "dedupedOffers": 294,
+  "groupCount": 294,
   "comparableGroupCount": 0,
   "platformsSeen": [
     "jd",
@@ -310,6 +310,27 @@
       "diff": 0
     },
     {
+      "key": "薄荷除臭运动鞋垫男女款吸汗防臭透气软底舒适踩屎感久站防痛军训",
+      "label": "薄荷除臭运动鞋垫男女款吸汗防臭透气软底舒适踩屎感久站防痛军训",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 3.85,
+          "tao_id": "nJPBPBJUMt3jG60GzRiAwmc0tP-5nw8Wqns6m2NGRWrhNJ",
+          "_id": "6b1d041b1efc6dc7b5561deb",
+          "title": "薄荷除臭运动鞋垫男女款吸汗防臭透气软底舒适踩屎感久站防痛军训"
+        }
+      ],
+      "minPrice": 3.85,
+      "maxPrice": 3.85,
+      "diff": 0
+    },
+    {
       "key": "背包男士双肩包时尚潮流大容量韩版高中初中学生书包大学生旅行包",
       "label": "背包男士双肩包时尚潮流大容量韩版高中初中学生书包大学生旅行包",
       "platformCount": 1,
@@ -499,6 +520,27 @@
       "diff": 0
     },
     {
+      "key": "踩屎感运动鞋垫乳胶减震男女款透气吸汗防臭久站防痛超软底舒适夏",
+      "label": "踩屎感运动鞋垫乳胶减震男女款透气吸汗防臭久站防痛超软底舒适夏",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 5.46,
+          "tao_id": "2B0PZrZTotgVAXzw6Ri6GPfDtD-eQ9mM0QIG0x24ZADt9m",
+          "_id": "6b1d04081efc6dc7b556194d",
+          "title": "踩屎感运动鞋垫乳胶减震男女款透气吸汗防臭久站防痛超软底舒适夏"
+        }
+      ],
+      "minPrice": 5.46,
+      "maxPrice": 5.46,
+      "diff": 0
+    },
+    {
       "key": "餐具收纳盒收纳盒碗筷餐具收纳盒家用碗碟收纳架碗盘箱带沥水",
       "label": "餐具收纳盒收纳盒碗筷餐具收纳盒新款家用碗碟收纳架碗盘箱带沥水",
       "platformCount": 1,
@@ -685,6 +727,27 @@
       ],
       "minPrice": 509,
       "maxPrice": 509,
+      "diff": 0
+    },
+    {
+      "key": "除臭运动鞋垫男士吸汗防臭透气女款软底舒适减震久站不累防痛秋季",
+      "label": "除臭运动鞋垫男士吸汗防臭透气女款软底舒适减震久站不累防痛秋季",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 7.05,
+          "tao_id": "WKd29D7Cot2BygeBQZiX64fQta-gPVmqnPhA5zJqB7PcGa",
+          "_id": "6b1d04181efc6dc7b5561d81",
+          "title": "除臭运动鞋垫男士吸汗防臭透气女款软底舒适减震久站不累防痛秋季"
+        }
+      ],
+      "minPrice": 7.05,
+      "maxPrice": 7.05,
       "diff": 0
     },
     {
@@ -1000,6 +1063,27 @@
       ],
       "minPrice": 7.9,
       "maxPrice": 7.9,
+      "diff": 0
+    },
+    {
+      "key": "防臭气垫运动鞋垫男吸汗减震篮球女加厚乳胶软底舒适久站不累防痛",
+      "label": "防臭气垫运动鞋垫男吸汗减震篮球女加厚乳胶软底舒适久站不累防痛",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 13.8,
+          "tao_id": "Y65w0dwiptX49O03XwIKe5T2t6-7np58WnswRAWJmPPTP",
+          "_id": "6b1d03fd1efc6dc7b5561838",
+          "title": "防臭气垫运动鞋垫男吸汗减震篮球女加厚乳胶软底舒适久站不累防痛"
+        }
+      ],
+      "minPrice": 13.8,
+      "maxPrice": 13.8,
       "diff": 0
     },
     {
@@ -1339,6 +1423,48 @@
       "diff": 0
     },
     {
+      "key": "回力运动鞋垫男秋冬透气吸汗踩屎感软垫篮球舒适减震军训鞋垫女款",
+      "label": "回力运动鞋垫男秋冬透气吸汗踩屎感软垫篮球舒适减震军训鞋垫女款",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 10.9,
+          "tao_id": "ZKVBJmJs6tPDwkZy05CJ3VhVt6-YJb6epJHBzbYxVMWsa",
+          "_id": "6b1d03f01efc6dc7b5561761",
+          "title": "回力运动鞋垫男秋冬透气吸汗踩屎感软垫篮球舒适减震军训鞋垫女款"
+        }
+      ],
+      "minPrice": 10.9,
+      "maxPrice": 10.9,
+      "diff": 0
+    },
+    {
+      "key": "回力运动鞋男鞋2026秋冬软底舒适休闲鞋子男士百搭厚底老爹鞋",
+      "label": "回力运动鞋男鞋2026秋冬新款软底舒适休闲鞋子男士百搭厚底老爹鞋",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 109,
+          "tao_id": "qaj5QoPI2t4OGkNVgzHDJpcWt0-POon6eOfOgz0BO7jFg",
+          "_id": "6b1cff841efc6dc7b5560f43",
+          "title": "回力运动鞋男鞋2026秋冬新款软底舒适休闲鞋子男士百搭厚底老爹鞋"
+        }
+      ],
+      "minPrice": 109,
+      "maxPrice": 109,
+      "diff": 0
+    },
+    {
       "key": "机乐堂适用苹果18充电器线iphone13数据线duo手机pd30w快充15pro双typec17promax加长ipad车载usb笔记本",
       "label": "机乐堂适用苹果18充电器线iPhone13数据线Duo手机pd30w快充15pro双typec17Promax加长2米ipad车载usb笔记本",
       "platformCount": 1,
@@ -1567,6 +1693,27 @@
       ],
       "minPrice": 38.85,
       "maxPrice": 38.85,
+      "diff": 0
+    },
+    {
+      "key": "抗菌除臭运动鞋垫男款吸汗防臭气垫减震女软底久站防痛踩屎感加绒",
+      "label": "抗菌除臭运动鞋垫男款吸汗防臭气垫减震女软底久站防痛踩屎感加绒",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 9.8,
+          "tao_id": "4OkryeqtgtNRmeM8AxTnvrhNtg-NO46KBOfn646M59aUpa",
+          "_id": "6b1d04081efc6dc7b5561921",
+          "title": "抗菌除臭运动鞋垫男款吸汗防臭气垫减震女软底久站防痛踩屎感加绒"
+        }
+      ],
+      "minPrice": 9.8,
+      "maxPrice": 9.8,
       "diff": 0
     },
     {
@@ -2134,6 +2281,27 @@
       ],
       "minPrice": 59,
       "maxPrice": 59,
+      "diff": 0
+    },
+    {
+      "key": "迈高乐运动鞋内增高鞋垫夏季专用舒适防臭吸汗减震篮球超软不累脚",
+      "label": "迈高乐运动鞋内增高鞋垫夏季专用舒适防臭吸汗减震篮球超软不累脚",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 42.2,
+          "tao_id": "YNADq2VTptX49O04YrCKeRu2t6-wo3mjnoHQp8aXX66SN",
+          "_id": "6b1d041c1efc6dc7b5561f2f",
+          "title": "迈高乐运动鞋内增高鞋垫夏季专用舒适防臭吸汗减震篮球超软不累脚"
+        }
+      ],
+      "minPrice": 42.2,
+      "maxPrice": 42.2,
       "diff": 0
     },
     {
@@ -3058,6 +3226,48 @@
       ],
       "minPrice": 4.31,
       "maxPrice": 4.31,
+      "diff": 0
+    },
+    {
+      "key": "室内健身运动鞋女款软底静音防滑瑜伽普拉提跳操居家跳绳专用减震",
+      "label": "室内健身运动鞋女款软底静音防滑瑜伽普拉提跳操居家跳绳专用减震",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 72.16,
+          "tao_id": "9k3MJG4cBtODPwr0eACZKAcQt6-KqV6okqUjXj68n77S6d",
+          "_id": "6b1d0ced1efc6dc7b556409a",
+          "title": "室内健身运动鞋女款软底静音防滑瑜伽普拉提跳操居家跳绳专用减震"
+        }
+      ],
+      "minPrice": 72.16,
+      "maxPrice": 72.16,
+      "diff": 0
+    },
+    {
+      "key": "适配特步运动鞋垫透气减震zoom篮球跑步男女软底弹力冬季跑步鞋垫",
+      "label": "适配特步运动鞋垫透气减震zoom篮球跑步男女软底弹力冬季跑步鞋垫",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 16.8,
+          "tao_id": "DAvkmGWtDt5Q7oYQGJiRXrhjtn-pBam27BCR2qmJqgAUq",
+          "_id": "6b1d04111efc6dc7b5561be5",
+          "title": "适配特步运动鞋垫透气减震zoom篮球跑步男女软底弹力冬季跑步鞋垫"
+        }
+      ],
+      "minPrice": 16.8,
+      "maxPrice": 16.8,
       "diff": 0
     },
     {
@@ -4951,27 +5161,6 @@
       "diff": 0
     },
     {
-      "key": "运动鞋带扣旋转纽扣懒人免系神器儿童鞋扣固定器卡扣白适用于李宁",
-      "label": "运动鞋带扣旋转纽扣懒人免系神器儿童鞋扣固定器卡扣白适用于李宁",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 18.9,
-          "tao_id": "3XA95VzFAtYeegRm8KCX40H9tJ-BAM9QKAsZADrpmjnCDr",
-          "_id": "6b1a3fb61efc6dc7b5483bf1",
-          "title": "运动鞋带扣旋转纽扣懒人免系神器儿童鞋扣固定器卡扣白适用于李宁"
-        }
-      ],
-      "minPrice": 18.9,
-      "maxPrice": 18.9,
-      "diff": 0
-    },
-    {
       "key": "运动鞋垫男减震吸汗防臭透气poron加厚高弹篮球缓震aj1气垫超软女",
       "label": "运动鞋垫男减震吸汗防臭透气poron加厚高弹篮球缓震aj1气垫超软女",
       "platformCount": 1,
@@ -4990,6 +5179,48 @@
       ],
       "minPrice": 33.4,
       "maxPrice": 33.4,
+      "diff": 0
+    },
+    {
+      "key": "运动鞋垫男女士透气除防臭吸汗减震舒适软鞋垫加厚皮鞋垫秋冬季",
+      "label": "运动鞋垫男女士透气除防臭吸汗减震舒适软鞋垫加厚皮鞋垫秋冬季",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 11.08,
+          "tao_id": "VkBRYvQf6tw5BxD54qcveqHvtV-KqV6okqUwZppNpBQC63",
+          "_id": "6b1d04111efc6dc7b5561c27",
+          "title": "运动鞋垫男女士透气除防臭吸汗减震舒适软鞋垫加厚皮鞋垫秋冬季"
+        }
+      ],
+      "minPrice": 11.08,
+      "maxPrice": 11.08,
+      "diff": 0
+    },
+    {
+      "key": "运动鞋垫男士女款吸汗女士防臭踩屎感软底舒适透气减震跑步鞋垫子",
+      "label": "运动鞋垫男士女款吸汗女士防臭踩屎感软底舒适透气减震跑步鞋垫子",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 5.9,
+          "tao_id": "j5BZRwvC0tJ7aMp7qdtNoptJte-djdYPBjhna3KGqqwcP",
+          "_id": "6b1d04111efc6dc7b5561bf0",
+          "title": "运动鞋垫男士女款吸汗女士防臭踩屎感软底舒适透气减震跑步鞋垫子"
+        }
+      ],
+      "minPrice": 5.9,
+      "maxPrice": 5.9,
       "diff": 0
     },
     {
@@ -5014,8 +5245,8 @@
       "diff": 0
     },
     {
-      "key": "运动鞋厚底休闲板鞋女2026秋冬女款米色加绒女鞋内增高德训鞋",
-      "label": "运动鞋厚底休闲板鞋女2026秋冬新款女款米色加绒女鞋内增高德训鞋",
+      "key": "运动鞋垫透气减震加厚高弹减震吸汗足弓支撑男女款跑步羽毛球鞋垫",
+      "label": "运动鞋垫透气减震加厚高弹减震吸汗足弓支撑男女款跑步羽毛球鞋垫",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -5024,14 +5255,35 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 221,
-          "tao_id": "MpQaMRKHKtXePDZkXdhdA3FQtA-GKQ6O5KfqgkKnDPVHo",
-          "_id": "6b1cfed71efc6dc7b55605b2",
-          "title": "运动鞋厚底休闲板鞋女2026秋冬新款女款米色加绒女鞋内增高德训鞋"
+          "price": 8.71,
+          "tao_id": "awAxOZkFotMJkd2JbrUxM3cjty-7np58WnsORk3aY93f04",
+          "_id": "6b1d04191efc6dc7b5561dc7",
+          "title": "运动鞋垫透气减震加厚高弹减震吸汗足弓支撑男女款跑步羽毛球鞋垫"
         }
       ],
-      "minPrice": 221,
-      "maxPrice": 221,
+      "minPrice": 8.71,
+      "maxPrice": 8.71,
+      "diff": 0
+    },
+    {
+      "key": "运动鞋后跟磨损修复破洞修补防磨贴内衬补鞋贴脚后垫跟内自粘补丁",
+      "label": "运动鞋后跟磨损修复破洞修补防磨贴内衬补鞋贴脚后垫跟内自粘补丁",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 9.8,
+          "tao_id": "VmQJgX4u6tw5BxD276tvOPIvtV-GKQ6O5KfrVAyGwomU9",
+          "_id": "6b1d03f21efc6dc7b5561769",
+          "title": "运动鞋后跟磨损修复破洞修补防磨贴内衬补鞋贴脚后垫跟内自粘补丁"
+        }
+      ],
+      "minPrice": 9.8,
+      "maxPrice": 9.8,
       "diff": 0
     },
     {
@@ -5045,14 +5297,35 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 8.9,
-          "tao_id": "p4473BUxt6pvOpPvgh5XKuptm-J5B6mP5hanB7P0YVtv2",
-          "_id": "6b1cbdb01efc6dc7b554f970",
+          "price": 3.9,
+          "tao_id": "znj97GYFetaVv2rpayczkRudt4-Xq83weqU0mppbgM6sw",
+          "_id": "6b1d04071efc6dc7b5561913",
           "title": "运动鞋头自粘补丁网面补鞋贴鞋面破损修补修鞋内衬鞋子破补洞修复"
         }
       ],
-      "minPrice": 8.9,
-      "maxPrice": 8.9,
+      "minPrice": 3.9,
+      "maxPrice": 3.9,
+      "diff": 0
+    },
+    {
+      "key": "运动鞋鞋子大了一码磨脚后跟贴防掉跟鞋大改小神器缩鞋码偏大调节",
+      "label": "运动鞋鞋子大了一码磨脚后跟贴防掉跟鞋大改小神器缩鞋码偏大调节",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 14.7,
+          "tao_id": "R6PZn52TZtjJ2B4XbGHkD0SMt6-GKQ6O5KfqqAoxapptnj",
+          "_id": "6b1d040b1efc6dc7b5561a97",
+          "title": "运动鞋鞋子大了一码磨脚后跟贴防掉跟鞋大改小神器缩鞋码偏大调节"
+        }
+      ],
+      "minPrice": 14.7,
+      "maxPrice": 14.7,
       "diff": 0
     },
     {
@@ -5284,6 +5557,27 @@
       ],
       "minPrice": 19.9,
       "maxPrice": 19.9,
+      "diff": 0
+    },
+    {
+      "key": "足弓支撑运动鞋垫男女久站不累防臭气垫减震扁平足ox型腿直腿神器",
+      "label": "足弓支撑运动鞋垫男女久站不累防臭气垫减震扁平足OX型腿直腿神器",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 15.8,
+          "tao_id": "gm8yKDYt3t2O4P7Y0vHY8rFatr-5nw8Wqns67eB2YydhNB",
+          "_id": "6b1d040b1efc6dc7b5561a6f",
+          "title": "足弓支撑运动鞋垫男女久站不累防臭气垫减震扁平足OX型腿直腿神器"
+        }
+      ],
+      "minPrice": 15.8,
+      "maxPrice": 15.8,
       "diff": 0
     },
     {

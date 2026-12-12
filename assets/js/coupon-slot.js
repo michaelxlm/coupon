@@ -129,7 +129,7 @@
   var STYLE = [
     // 组件自带样式，渲染在 Shadow DOM 内：宿主页面样式进不来、本组件样式也不外泄（需求：不受各项目样式影响）
     // .csl 显式声明可继承属性（font/color/line-height 等），切断宿主经继承渗入的默认值
-    '.csl{box-sizing:border-box;display:flex;flex-direction:column;gap:10px;width:100%;margin:22px 0;padding:12px 14px;',
+    '.csl{box-sizing:border-box;display:flex;flex-direction:column;gap:10px;width:100%;margin:24px 0;padding:12px 16px;',
     'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;',
     'font-size:14px;font-weight:400;line-height:1.45;color:#1f2328;text-align:left;letter-spacing:normal;',
     'border:1px solid rgba(220,38,38,.22);border-radius:14px;background:linear-gradient(180deg,rgba(220,38,38,.06),rgba(220,38,38,.02));}',
@@ -137,19 +137,19 @@
     // 头部：标题与「更多」同一行两端对齐，压缩占位（需求：标题占位太大）
     '.csl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}',
     '.csl-title{display:flex;align-items:center;gap:6px;margin:0;font-size:14px;font-weight:700;color:#dc2626;line-height:1.2;}',
-    '.csl-ico{font-size:15px;line-height:1;}',
+    '.csl-ico{display:inline-flex;width:16px;height:16px;flex:0 0 16px;align-items:center;justify-content:center;line-height:0;}',
     '.csl-more{flex:0 0 auto;font-size:13px;font-weight:600;color:#dc2626;text-decoration:none;white-space:nowrap;}',
     '.csl-more:hover{text-decoration:underline;}',
     '.csl-list{display:flex;gap:10px;flex-wrap:wrap;}',
     '.csl-card{flex:1 1 220px;min-width:0;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;',
-    'border:1px solid rgba(220,38,38,.16);background:#fff;color:#1f2328;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s;}',
-    '.csl-card:hover{border-color:rgba(220,38,38,.42);box-shadow:0 6px 18px rgba(220,38,38,.10);transform:translateY(-1px);}',
+    'border:1px solid rgba(220,38,38,.16);background:#fff;color:#1f2328;text-decoration:none;transition:border-color .15s,box-shadow .15s;}',
+    '.csl-card:hover{border-color:rgba(220,38,38,.42);box-shadow:0 6px 18px rgba(220,38,38,.10);}',
     '.csl-card img{width:46px;height:46px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#f3f4f6;}',
     '.csl-body{display:flex;flex-direction:column;min-width:0;gap:3px;}',
     '.csl-name{font-size:13px;line-height:1.3;color:#1f2328;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
     '.csl-price{font-size:12px;color:#dc2626;font-weight:600;line-height:1.2;}',
     // 吸睛角标（需求 3）：随价格同行内联，「即将失效」橙、「大额券」红，不新增行避免与骨架高度错位
-    '.csl-badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:8px;font-size:10px;font-weight:700;line-height:1.5;color:#fff;background:#f97316;vertical-align:middle;}',
+    '.csl-badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:8px;font-size:11px;font-weight:700;line-height:1.5;color:#fff;background:#c2410c;vertical-align:middle;}',
     '.csl-badge.csl-badge-hot{background:#dc2626;}',
     // WO-90 官方活动卡：与券卡同构，额外一行平台/活动标签（蓝色系与券区分）
     '.csl-act .csl-tag{display:inline-block;margin-top:1px;font-size:11px;color:#2563eb;font-weight:600;}',
@@ -530,7 +530,7 @@
     var wrap = doc.createElement('div');
     wrap.className = 'csl' + (isHostDark() ? ' csl-dark' : '');
 
-    // 头部：标题（带 🎫 图标）居左、「更多 →」居右，同一行，不再上下堆叠占两行
+    // 头部：标题（带线性图标）居左、「更多 →」居右，同一行，不再上下堆叠占两行
     var head = doc.createElement('div');
     head.className = 'csl-head';
     var title = doc.createElement('span');
@@ -538,7 +538,9 @@
     var ico = doc.createElement('span');
     ico.className = 'csl-ico';
     ico.setAttribute('aria-hidden', 'true');
-    ico.textContent = '🎫';
+    ico.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M2 4.5h12v2a1.5 1.5 0 0 0 0 3v2H2v-2a1.5 1.5 0 0 0 0-3v-2z"/>' +
+      '<path d="M8 5v1.2M8 7.4v1.2M8 9.8V11"/></svg>';
     title.appendChild(ico);
     var titleText = doc.createElement('span');
     titleText.textContent = CONFIG.title;

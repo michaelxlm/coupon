@@ -204,23 +204,22 @@
   var STYLE = [
     // 组件自带样式，渲染在 Shadow DOM 内：宿主页面样式进不来、本组件样式也不外泄
     // .isl 显式声明可继承属性（font/color/line-height 等），切断宿主经继承渗入的默认值
-    '.isl{box-sizing:border-box;display:flex;flex-direction:column;gap:10px;width:100%;margin:22px 0;padding:12px 14px;',
+    '.isl{box-sizing:border-box;display:flex;flex-direction:column;gap:10px;width:100%;margin:24px 0;padding:12px 16px;',
     'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;',
     'font-size:14px;font-weight:400;line-height:1.45;color:#1f2328;text-align:left;letter-spacing:normal;',
-    'border:1px solid rgba(93,93,214,.22);border-radius:14px;background:linear-gradient(180deg,rgba(93,93,214,.06),rgba(109,40,217,.02));}',
+    'border:1px solid rgba(93,93,214,.22);border-radius:14px;background:rgba(93,93,214,.05);}',
     '.isl *{box-sizing:border-box;}',
     // 头部：标题与「更多」同一行两端对齐（与券条同构，压缩占位）
     '.isl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}',
     '.isl-title{display:flex;align-items:center;gap:6px;margin:0;font-size:14px;font-weight:700;color:#4f46e5;line-height:1.2;}',
-    '.isl-ico{font-size:15px;line-height:1;}',
+    '.isl-ico{display:inline-flex;width:16px;height:16px;flex:0 0 16px;align-items:center;justify-content:center;line-height:0;}',
     '.isl-more{flex:0 0 auto;font-size:13px;font-weight:600;color:#4f46e5;text-decoration:none;white-space:nowrap;}',
     '.isl-more:hover{text-decoration:underline;}',
     '.isl-list{display:flex;gap:10px;flex-wrap:wrap;}',
     '.isl-card{flex:1 1 150px;min-width:0;display:flex;flex-direction:column;gap:5px;text-decoration:none;color:#1f2328;',
-    'transition:border-color .15s,box-shadow .15s,transform .15s;}',
+    'transition:border-color .15s,box-shadow .15s;}',
     '.isl-thumb{display:block;width:100%;height:96px;border-radius:12px;overflow:hidden;border:1px solid rgba(93,93,214,.16);background:#f3f4f6;}',
     '.isl-card:hover .isl-thumb{border-color:rgba(93,93,214,.42);box-shadow:0 6px 18px rgba(93,93,214,.14);}',
-    '.isl-card:hover{transform:translateY(-1px);}',
     '.isl-thumb img{width:100%;height:100%;object-fit:cover;display:block;background:#f3f4f6;}',
     '.isl-name{font-size:12px;line-height:1.3;color:#1f2328;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
     '.isl-tag{font-size:11px;color:#6d28d9;font-weight:600;line-height:1.2;}',
@@ -231,7 +230,7 @@
     // 深色宿主专用色板：只改前景/边框/底色，布局与尺寸与亮色完全一致。
     // 颜色都经过对比度核算：#a5b4fc/#e6edf3/#c4b5fd 对 #111827 均 >7:1（WCAG AA/AAA）。
     '.isl--dark{color:#e6edf3;border-color:rgba(165,180,252,.28);',
-    'background:linear-gradient(180deg,rgba(129,140,248,.10),rgba(167,139,250,.04)),#111827;}',
+    'background:rgba(129,140,248,.08),#111827;}',
     '.isl--dark .isl-title,.isl--dark .isl-more{color:#a5b4fc;}',
     '.isl--dark .isl-card,.isl--dark .isl-name{color:#e6edf3;}',
     '.isl--dark .isl-tag{color:#c4b5fd;}',
@@ -447,7 +446,7 @@
     wrap.className = 'isl';
     if (hostIsDark()) wrap.classList.add('isl--dark'); // 宿已是深色：色板必须在首帧就对上，不能等切换事件
 
-    // 头部：标题（带 🖼 图标）居左、「更多 →」居右，同一行
+    // 头部：标题（带线性图标）居左、「更多 →」居右，同一行
     var head = doc.createElement('div');
     head.className = 'isl-head';
     var title = doc.createElement('span');
@@ -455,7 +454,10 @@
     var ico = doc.createElement('span');
     ico.className = 'isl-ico';
     ico.setAttribute('aria-hidden', 'true');
-    ico.textContent = '🖼';
+    ico.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="2" y="2.5" width="12" height="11" rx="1.5"/>' +
+      '<circle cx="5.5" cy="6" r="1"/>' +
+      '<path d="M2.8 11.5l3.4-3.2 2.3 2 2.4-2.3 2.3 2.2"/></svg>';
     title.appendChild(ico);
     var titleText = doc.createElement('span');
     titleText.textContent = CONFIG.title;

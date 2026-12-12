@@ -21,7 +21,11 @@
      等只加载 site-shell 的页面没有这些属性，由此获得免费的主题处理。 */
   var THEME_KEY = 'mrx_theme';
   var THEME_MODES = ['auto', 'light', 'dark'];
-  var THEME_ICON = { auto: '🌗', light: '☀', dark: '🌙' };
+  var THEME_ICON = {
+    auto: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 0 0 16"></path></svg>',
+    light: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>',
+    dark: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.5A8 8 0 1 1 8.5 4a6.5 6.5 0 0 0 11.5 11.5Z"></path></svg>'
+  };
   var THEME_LABEL = { auto: '自动', light: '亮色', dark: '暗色' };
 
   function storedTheme() {
@@ -49,7 +53,10 @@
       if (!btn) continue;
       var m = THEME_MODES.indexOf(mode) >= 0 ? mode : 'auto';
       var next = THEME_MODES[(THEME_MODES.indexOf(m) + 1) % THEME_MODES.length];
-      btn.textContent = THEME_ICON[m];
+      var iconBox = btn.querySelector('.theme-toggle-icon') || btn;
+      iconBox.innerHTML = THEME_ICON[m];
+      iconBox.setAttribute('data-theme-icon', m);
+      btn.setAttribute('data-theme-icon', m);
       btn.setAttribute('data-theme-mode', m);
       btn.setAttribute('data-theme-next', next);
       var tip = '当前主题：' + THEME_LABEL[m] + '（点击切换为' + THEME_LABEL[next] + '）';

@@ -350,6 +350,18 @@ function renderFooter(site, cfg, legacy, lang) {
   return block('footer', html);
 }
 
+function aboutIcon(name) {
+  var paths = {
+    target: '<circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2"></circle>',
+    refresh: '<path d="M20 7v5h-5M4 17v-5h5"></path><path d="M6.3 9A7 7 0 0 1 18 7M17.7 15A7 7 0 0 1 6 17"></path>',
+    book: '<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"></path>',
+    shield: '<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"></path>',
+    alert: '<path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 17h.01"></path>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6"></path>'
+  };
+  return '<svg class="ss-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || paths.target) + '</svg>';
+}
+
 /**
  * 关于页「站点信息」卡（S3 · 六段式信息卡 v2）
  * 六字段固定：站点定位 / 内容与更新 / 数据来源 / 隐私与 Cookie / 免责声明 / 联系方式。
@@ -360,10 +372,10 @@ function renderAbout(site, lang) {
   site = siteView(site, lang);
   const isEn = lang === 'en';
   const rows = [
-    { ico: '🎯', zh: '站点定位', en: 'What this site is', val: site.tagline },
-    { ico: '🔄', zh: '内容与更新', en: 'Content & updates', val: site.update },
-    { ico: '📚', zh: '数据来源', en: 'Data sources', val: site.source },
-    { ico: '🍪', zh: '隐私与 Cookie', en: 'Privacy & cookies',
+    { ico: 'target', zh: '站点定位', en: 'What this site is', val: site.tagline },
+    { ico: 'refresh', zh: '内容与更新', en: 'Content & updates', val: site.update },
+    { ico: 'book', zh: '数据来源', en: 'Data sources', val: site.source },
+    { ico: 'shield', zh: '隐私与 Cookie', en: 'Privacy & cookies',
       val: site.key === 'visitor'
         ? (isEn
           ? 'No account is required and the tool does not build a lookup history. Theme and favourites use local storage; IP results use page memory, session storage and short-lived server-side caching. Anonymous analytics measure traffic.'
@@ -371,15 +383,15 @@ function renderAbout(site, lang) {
         : (isEn
           ? 'No account required. Only local storage is used for theme and favourites; anonymous analytics measure traffic.'
           : '本站不要求注册、不收集账号信息；仅使用本地存储保存主题与收藏偏好，统计用于了解访问量。') },
-    { ico: '⚠️', zh: '免责声明', en: 'Disclaimer',
+    { ico: 'alert', zh: '免责声明', en: 'Disclaimer',
       val: site.disclaimer || (isEn
         ? 'Content is for reference only. Third-party data and prices are subject to the source page.'
         : '内容仅供参考，第三方信息与价格以对方页面为准；因使用本站内容产生的决策请自行判断。') },
-    { ico: '✉️', zh: '联系方式', en: 'Contact', val: R.CONTACT_EMAIL, isMail: true },
+    { ico: 'mail', zh: '联系方式', en: 'Contact', val: R.CONTACT_EMAIL, isMail: true },
   ];
   const items = rows.map(r =>
     '<div class="ss-about-row">' +
-      '<dt><span class="ss-about-ico" aria-hidden="true">' + r.ico + '</span>' +
+      '<dt><span class="ss-about-ico" aria-hidden="true">' + aboutIcon(r.ico) + '</span>' +
       esc(isEn ? r.en : r.zh) + '</dt>' +
       '<dd>' + (r.isMail
         ? '<a href="mailto:' + R.CONTACT_EMAIL + '">' + R.CONTACT_EMAIL + '</a>'

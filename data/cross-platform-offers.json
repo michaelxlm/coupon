@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T01:26:48.223Z",
+  "updatedAt": "2026-12-12T04:08:44.540Z",
   "generatedBy": "scripts/build-cross-platform.js",
   "source": "data/coupon-snapshot.json",
   "note": "仅使用券快照中真实存在的 platform 与到手价；未生成任何缺失平台报价、点击数据或同款猜测。单平台组不构成立足比价。",
-  "totalCoupons": 323,
-  "validOffers": 323,
-  "dedupedOffers": 323,
-  "groupCount": 323,
+  "totalCoupons": 318,
+  "validOffers": 318,
+  "dedupedOffers": 317,
+  "groupCount": 317,
   "comparableGroupCount": 0,
   "platformsSeen": [
     "jd",
@@ -142,90 +142,6 @@
       "diff": 0
     },
     {
-      "key": "安踏儿童运动鞋男童鞋2026夏季网面透气抗菌轻便元气跑步鞋子",
-      "label": "安踏儿童运动鞋男童鞋2026夏季新款网面透气抗菌轻便元气跑步鞋子",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 99.9,
-          "tao_id": "7dBnRa2F4t53wK8eB3h68ViMtV-oKjmO7KfBDPmZZdnuY",
-          "_id": "6b1bb5801efc6dc7b54f81fb",
-          "title": "安踏儿童运动鞋男童鞋2026夏季新款网面透气抗菌轻便元气跑步鞋子"
-        }
-      ],
-      "minPrice": 99.9,
-      "maxPrice": 99.9,
-      "diff": 0
-    },
-    {
-      "key": "安踏男鞋跑步鞋2026男士冬季秋冬鞋子旗舰休闲鞋运动鞋男",
-      "label": "安踏男鞋跑步鞋2026新款男士冬季秋冬鞋子官方旗舰休闲鞋运动鞋男",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 144,
-          "tao_id": "DXn3P6VHDt5Q7R2aYQhR2gtjtn-YJb6epJHdOJaQ49Gtb",
-          "_id": "6b1bb57f1efc6dc7b54f81f1",
-          "title": "安踏男鞋跑步鞋2026新款男士冬季秋冬鞋子官方旗舰休闲鞋运动鞋男"
-        }
-      ],
-      "minPrice": 144,
-      "maxPrice": 144,
-      "diff": 0
-    },
-    {
-      "key": "安踏男鞋运动鞋冬季轻便透气网面休闲鞋中学生青少年跑步鞋男",
-      "label": "安踏男鞋运动鞋冬季新款轻便透气网面休闲鞋中学生青少年跑步鞋男",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 169,
-          "tao_id": "RnNgNwjiZtjJ2nxJ6pckvNcMt6-KqV6okqUn8WOrgNYtv",
-          "_id": "6b1bad581efc6dc7b54f5b6e",
-          "title": "安踏男鞋运动鞋冬季新款轻便透气网面休闲鞋中学生青少年跑步鞋男"
-        }
-      ],
-      "minPrice": 169,
-      "maxPrice": 169,
-      "diff": 0
-    },
-    {
-      "key": "安踏女童运动鞋儿童鞋子2026秋冬轻便跑步鞋大童女孩软底跑鞋",
-      "label": "安踏女童运动鞋儿童鞋子2026秋冬新款轻便跑步鞋大童女孩软底跑鞋",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 129,
-          "tao_id": "kbN3JKzhYtaY7jrpyYUB08uPtJ-Wqx6XwqUNWOzn3VvFdN",
-          "_id": "6b1bb5801efc6dc7b54f8201",
-          "title": "安踏女童运动鞋儿童鞋子2026秋冬新款轻便跑步鞋大童女孩软底跑鞋"
-        }
-      ],
-      "minPrice": 129,
-      "maxPrice": 129,
-      "diff": 0
-    },
-    {
       "key": "奥妙洗衣液持久留香家庭用72小时香氛水专用大师调",
       "label": "奥妙洗衣液官方旗舰店正品持久留香家庭用72小时香氛水专用大师调",
       "platformCount": 1,
@@ -244,27 +160,6 @@
       ],
       "minPrice": 23.9,
       "maxPrice": 23.9,
-      "diff": 0
-    },
-    {
-      "key": "巴布豆双肩包初中生高中生减负护脊超轻书包男46年级大容量背包",
-      "label": "巴布豆双肩包初中生高中生减负护脊超轻书包男4-6年级大容量背包",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 94,
-          "tao_id": "702z94Bi4t53wJmX45h6PZuMtV-YJb6epJHjBwxbMPoTB",
-          "_id": "6b1ba45e1efc6dc7b54f324a",
-          "title": "巴布豆双肩包初中生高中生减负护脊超轻书包男4-6年级大容量背包"
-        }
-      ],
-      "minPrice": 94,
-      "maxPrice": 94,
       "diff": 0
     },
     {
@@ -300,13 +195,34 @@
         {
           "platform": "taobao",
           "price": 11.9,
-          "tao_id": "MOa0R7qCKtXePaZ46wudRVcQtA-36GWN76IX3B9ePVoCRB",
-          "_id": "6b1bae031efc6dc7b54f6091",
+          "tao_id": "RNKPxXMIZtjJ2waPpOSkvrIMt6-36GWN76IX3B9ePVoCRB",
+          "_id": "6b1cbda21efc6dc7b554f55c",
           "title": "保暖抗寒防护手套触屏防风男女冬季跑步骑行防水运动防寒防滑加绒"
         }
       ],
       "minPrice": 11.9,
       "maxPrice": 11.9,
+      "diff": 0
+    },
+    {
+      "key": "保暖绒儿童鞋垫男童女童小孩专用加绒羊毛宝宝婴儿棉防臭冬季防寒",
+      "label": "保暖绒儿童鞋垫男童女童小孩专用加绒羊毛宝宝婴儿棉防臭冬季防寒",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 6.8,
+          "tao_id": "p7q0Pjdsxt6pvODbWPf5Xvhptm-88N7bv8F03k77JAJhq2",
+          "_id": "6b1cbda31efc6dc7b554f5fe",
+          "title": "保暖绒儿童鞋垫男童女童小孩专用加绒羊毛宝宝婴儿棉防臭冬季防寒"
+        }
+      ],
+      "minPrice": 6.8,
+      "maxPrice": 6.8,
       "diff": 0
     },
     {
@@ -328,27 +244,6 @@
       ],
       "minPrice": 158,
       "maxPrice": 158,
-      "diff": 0
-    },
-    {
-      "key": "背包男士双肩包时尚潮流大容量韩版高中初中学生书包大学生旅行包",
-      "label": "背包男士双肩包时尚潮流大容量韩版高中初中学生书包大学生旅行包",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 57.68,
-          "tao_id": "kBnOabvsYtaY7RPMDbFB0PUPtJ-Zr56pNrFGWzjBKWjcRz",
-          "_id": "6b1ba4631efc6dc7b54f3476",
-          "title": "背包男士双肩包时尚潮流大容量韩版高中初中学生书包大学生旅行包"
-        }
-      ],
-      "minPrice": 57.68,
-      "maxPrice": 57.68,
       "diff": 0
     },
     {
@@ -478,6 +373,27 @@
       "diff": 0
     },
     {
+      "key": "波司登羽绒服女连帽中长款加厚保暖防风显气质90绒",
+      "label": "【送妈妈】波司登新款羽绒服女连帽中长款加厚保暖防风显气质90绒",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 459.84,
+          "tao_id": "nj0x6V8tMt3jGAzOamsAw5i0tP-0vGpwkvhBJ7qZvWoUx",
+          "_id": "6b1b9f3b1efc6dc7b54f1abc",
+          "title": "【送妈妈】波司登新款羽绒服女连帽中长款加厚保暖防风显气质90绒"
+        }
+      ],
+      "minPrice": 459.84,
+      "maxPrice": 459.84,
+      "diff": 0
+    },
+    {
       "key": "玻璃球游戏机弹珠跳棋琉璃球配件网袋七彩玩具滚滚怀旧",
       "label": "玻璃球游戏机弹珠跳棋琉璃球配件网袋七彩玩具滚滚怀旧",
       "platformCount": 1,
@@ -520,8 +436,8 @@
       "diff": 0
     },
     {
-      "key": "彩色金属u型门扣钥匙扣龙虾扣diy饰品配件玩偶娃娃包包挂链扣金色",
-      "label": "彩色金属U型门扣钥匙扣龙虾扣DIY饰品配件玩偶娃娃包包挂链扣金色",
+      "key": "踩屎感运动鞋垫男女吸汗防臭乳胶减震气垫久站不累软舒适军训防痛",
+      "label": "踩屎感运动鞋垫男女吸汗防臭乳胶减震气垫久站不累软舒适军训防痛",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -530,14 +446,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 2.61,
-          "tao_id": "2aJ8PQQfotgVAQx2GvT68RtDtD-Q0w6kp0s9p9d96jrhbk",
-          "_id": "6b1bc9771efc6dc7b54ff1be",
-          "title": "彩色金属U型门扣钥匙扣龙虾扣DIY饰品配件玩偶娃娃包包挂链扣金色"
+          "price": 8.8,
+          "tao_id": "7ggWx8H4t53wR37wqc68giMtV-v6nmKo6IBrVeXJQMuQ",
+          "_id": "6b1cbdb01efc6dc7b554f96b",
+          "title": "踩屎感运动鞋垫男女吸汗防臭乳胶减震气垫久站不累软舒适军训防痛"
         }
       ],
-      "minPrice": 2.61,
-      "maxPrice": 2.61,
+      "minPrice": 8.8,
+      "maxPrice": 8.8,
       "diff": 0
     },
     {
@@ -559,27 +475,6 @@
       ],
       "minPrice": 35.8,
       "maxPrice": 35.8,
-      "diff": 0
-    },
-    {
-      "key": "潮牌轻便双肩包男大容量初中生书包女大学生高中休闲旅行电脑背包",
-      "label": "潮牌轻便双肩包男大容量初中生书包女大学生高中休闲旅行电脑背包",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 143,
-          "tao_id": "3y7NnP3fAtYe89G5bQuXemI9tJ-jG4oQqGivonW53q7cn",
-          "_id": "6b1ba4651efc6dc7b54f3575",
-          "title": "潮牌轻便双肩包男大容量初中生书包女大学生高中休闲旅行电脑背包"
-        }
-      ],
-      "minPrice": 143,
-      "maxPrice": 143,
       "diff": 0
     },
     {
@@ -1024,69 +919,6 @@
       "diff": 0
     },
     {
-      "key": "打耳洞神器一次性无菌穿耳器无痛学生专用耳钉枪机穿孔钛钢",
-      "label": "打耳洞神器一次性无菌穿耳器无痛学生专用耳钉枪机穿孔钛钢",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 6.69,
-          "tao_id": "dbmnBKwcZt3vrRBdJkS2ApTet3-KqV6okqUj2xxreXZI6",
-          "_id": "6b1bc9771efc6dc7b54ff1c3",
-          "title": "打耳洞神器一次性无菌穿耳器无痛学生专用耳钉枪机穿孔钛钢"
-        }
-      ],
-      "minPrice": 6.69,
-      "maxPrice": 6.69,
-      "diff": 0
-    },
-    {
-      "key": "大东德训鞋女鞋2026年运动鞋小白鞋情侣板鞋百搭休闲鞋女",
-      "label": "大东德训鞋女鞋2026年新款运动鞋小白鞋情侣同款板鞋百搭休闲鞋女",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 88.35,
-          "tao_id": "meg87k4tktJ7G8rPb6urb8uot3-zDke3nDhoybxDdqbhJp",
-          "_id": "6b1b62891efc6dc7b54e2187",
-          "title": "大东德训鞋女鞋2026年新款运动鞋小白鞋情侣同款板鞋百搭休闲鞋女"
-        }
-      ],
-      "minPrice": 88.35,
-      "maxPrice": 88.35,
-      "diff": 0
-    },
-    {
-      "key": "大卷保色铜丝铜线不褪色不氧化手工古风diy发饰配件",
-      "label": "【一卷100米】大卷保色铜丝铜线不褪色不氧化手工古风diy发饰配件",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 5.02,
-          "tao_id": "Xdynem2iGtXaMxz6nWT0zVtBtg-YJb6epJHdYbMMmOmhv",
-          "_id": "6b1bc9771efc6dc7b54ff1bd",
-          "title": "【一卷100米】大卷保色铜丝铜线不褪色不氧化手工古风diy发饰配件"
-        }
-      ],
-      "minPrice": 5.02,
-      "maxPrice": 5.02,
-      "diff": 0
-    },
-    {
       "key": "大码女装2026春秋胖mm简约下摆显瘦百搭方领正肩长袖t恤上衣",
       "label": "大码女装2026新款春秋胖mm简约下摆显瘦百搭方领正肩长袖T恤上衣",
       "platformCount": 1,
@@ -1098,13 +930,34 @@
         {
           "platform": "taobao",
           "price": 51.9,
-          "tao_id": "nBmY0Z2hMt3jGAz0B8tAwgi0tP-xnam6ZnsOxPqGyb8fk",
-          "_id": "6b1b9f4a1efc6dc7b54f1e87",
+          "tao_id": "bWPp4WOCgtoRNd8kd2tzrpIQt6-xnam6ZnsOxPqGyb8fk",
+          "_id": "6b1cab2e1efc6dc7b554a0cd",
           "title": "大码女装2026新款春秋胖mm简约下摆显瘦百搭方领正肩长袖T恤上衣"
         }
       ],
       "minPrice": 51.9,
       "maxPrice": 51.9,
+      "diff": 0
+    },
+    {
+      "key": "大码女装秋冬纯色半高领打底毛衣女士宽松洋气内搭针织衫上衣",
+      "label": "大码女装秋冬新款纯色半高领打底毛衣女士宽松洋气内搭针织衫上衣",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 37.81,
+          "tao_id": "nBr4kO9tMt3jGk8AW0IA2Bi0tP-0vGpwkvhBw2AM280Txz",
+          "_id": "6b1cab241efc6dc7b5549d9a",
+          "title": "大码女装秋冬新款纯色半高领打底毛衣女士宽松洋气内搭针织衫上衣"
+        }
+      ],
+      "minPrice": 37.81,
+      "maxPrice": 37.81,
       "diff": 0
     },
     {
@@ -1126,6 +979,27 @@
       ],
       "minPrice": 139.9,
       "maxPrice": 139.9,
+      "diff": 0
+    },
+    {
+      "key": "当当网破茧成蝶鱼跃龙门初中生2027日历桌面台历笔记本高中生学习目标规划日历计划本励志语录diy桌面摆件台历笔记湖南教育出版社",
+      "label": "当当网 破茧成蝶鱼跃龙门初中生2027日历桌面台历笔记本高中生学习目标规划日历计划本励志语录DIY桌面摆件台历笔记湖南教育出版社",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 39.8,
+          "tao_id": "pQ96yJwUxt6pv80eNpH5Wgfptm-ANPdJqNCDj9xnxppTDN",
+          "_id": "6b1b7a3a1efc6dc7b54e83d6",
+          "title": "当当网 破茧成蝶鱼跃龙门初中生2027日历桌面台历笔记本高中生学习目标规划日历计划本励志语录DIY桌面摆件台历笔记湖南教育出版社"
+        }
+      ],
+      "minPrice": 39.8,
+      "maxPrice": 39.8,
       "diff": 0
     },
     {
@@ -1255,8 +1129,8 @@
       "diff": 0
     },
     {
-      "key": "电脑包双肩包女游戏笔记本书包通勤全气囊防摔防震背包男手提",
-      "label": "电脑包双肩包女16寸游戏笔记本书包通勤全气囊防摔防震背包男手提",
+      "key": "冬季儿童滑雪玩雪并指防水防滑加绒保暖卡通男女闷子包指手套冬天",
+      "label": "冬季儿童滑雪玩雪并指防水防滑加绒保暖卡通男女闷子包指手套冬天",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1265,19 +1139,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 107.9,
-          "tao_id": "ZKVYg8wc6tPDw7oGyrHJXvSVt6-GKQ6O5KfqVqJmKoBhnY",
-          "_id": "6b1ba4601efc6dc7b54f32d1",
-          "title": "电脑包双肩包女16寸游戏笔记本书包通勤全气囊防摔防震背包男手提"
+          "price": 15.29,
+          "tao_id": "VOPwNWWc6tw5B98MbPcveacvtV-4VGxArVH8MDnKm6Rhpr",
+          "_id": "6b1cbda21efc6dc7b554f560",
+          "title": "冬季儿童滑雪玩雪并指防水防滑加绒保暖卡通男女闷子包指手套冬天"
         }
       ],
-      "minPrice": 107.9,
-      "maxPrice": 107.9,
+      "minPrice": 15.29,
+      "maxPrice": 15.29,
       "diff": 0
     },
     {
-      "key": "东大门韩系麻花针织发箍ins博主女秋冬带齿高颅顶头箍新",
-      "label": "东大门新款~韩系麻花针织发箍ins博主同款女秋冬带齿高颅顶头箍新",
+      "key": "儿童扁平足物理矫正鞋垫足弓支撑宝宝小孩男女童纠正脚型减震运动",
+      "label": "儿童扁平足物理矫正鞋垫足弓支撑宝宝小孩男女童纠正脚型减震运动",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1286,19 +1160,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 13.06,
-          "tao_id": "jy6YqKRI0tJ7aDjyWKiNykUJte-MP2RaWPhAbxBG2PyfRV",
-          "_id": "6b1bc9771efc6dc7b54ff1c1",
-          "title": "东大门新款~韩系麻花针织发箍ins博主同款女秋冬带齿高颅顶头箍新"
+          "price": 34.2,
+          "tao_id": "PdygxMef3t6aj0agJjSxZOCPt6-5nw8WqnsWvA2wPGztNQ",
+          "_id": "6b1cbdb01efc6dc7b554f9e2",
+          "title": "儿童扁平足物理矫正鞋垫足弓支撑宝宝小孩男女童纠正脚型减震运动"
         }
       ],
-      "minPrice": 13.06,
-      "maxPrice": 13.06,
+      "minPrice": 34.2,
+      "maxPrice": 34.2,
       "diff": 0
     },
     {
-      "key": "儿童编发神器拉发针盘发掏发神器宝宝拉头发穿发器女童不伤发头饰",
-      "label": "儿童编发神器拉发针盘发掏发神器宝宝拉头发穿发器女童不伤发头饰",
+      "key": "儿童库洛米美乐蒂滑雪玩雪学生防水防滑加厚加绒保暖男女手套冬",
+      "label": "儿童库洛米美乐蒂滑雪玩雪学生防水防滑加厚加绒保暖男女手套冬",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1307,182 +1181,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 5.22,
-          "tao_id": "Py5qOwwI3t6ajDZbeZUxXoTPt6-BAM9QKAsZvZzx57muDJ",
-          "_id": "6b1bc97b1efc6dc7b54ff28b",
-          "title": "儿童编发神器拉发针盘发掏发神器宝宝拉头发穿发器女童不伤发头饰"
+          "price": 16.6,
+          "tao_id": "V9O07NbF6tw5B98MZJSve6HvtV-GKQ6O5KfqjwngzJ3Fn",
+          "_id": "6b1cbda31efc6dc7b554f5d1",
+          "title": "儿童库洛米美乐蒂滑雪玩雪学生防水防滑加厚加绒保暖男女手套冬"
         }
       ],
-      "minPrice": 5.22,
-      "maxPrice": 5.22,
-      "diff": 0
-    },
-    {
-      "key": "儿童不伤发发夹女孩刘海侧边碎发小夹子头饰女童bb夹婴儿宝宝发卡",
-      "label": "儿童不伤发发夹女孩刘海侧边碎发小夹子头饰女童bb夹婴儿宝宝发卡",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 8.82,
-          "tao_id": "Z3d4q8DC6tPDwzA5ZoFJX6cVt6-D3qV9R3h67354bPpFA",
-          "_id": "6b1bc96c1efc6dc7b54fedd9",
-          "title": "儿童不伤发发夹女孩刘海侧边碎发小夹子头饰女童bb夹婴儿宝宝发卡"
-        }
-      ],
-      "minPrice": 8.82,
-      "maxPrice": 8.82,
-      "diff": 0
-    },
-    {
-      "key": "儿童发箍女2026女童带齿防滑头箍不勒头小学生压碎发发卡头饰",
-      "label": "儿童发箍女2026新款女童带齿防滑头箍不勒头小学生压碎发发卡头饰",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 7.8,
-          "tao_id": "2vqnkNJUotgVAQMdkqi6GbTDtD-VrW6v9rFk3k4BxoXhgA",
-          "_id": "6b1bc96b1efc6dc7b54fed64",
-          "title": "儿童发箍女2026新款女童带齿防滑头箍不勒头小学生压碎发发卡头饰"
-        }
-      ],
-      "minPrice": 7.8,
-      "maxPrice": 7.8,
-      "diff": 0
-    },
-    {
-      "key": "儿童发圈彩色防滑发饰宝宝不伤发毛巾圈女童头绳扎头发橡皮筋头饰",
-      "label": "儿童发圈彩色防滑发饰宝宝不伤发毛巾圈女童头绳扎头发橡皮筋头饰",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 2.01,
-          "tao_id": "X0ZZyOyFGtXaMxGAkQI0ZrfBtg-NO46KBOfzwOxgD6Ahw",
-          "_id": "6b1bc9661efc6dc7b54feb41",
-          "title": "儿童发圈彩色防滑发饰宝宝不伤发毛巾圈女童头绳扎头发橡皮筋头饰"
-        }
-      ],
-      "minPrice": 2.01,
-      "maxPrice": 2.01,
-      "diff": 0
-    },
-    {
-      "key": "儿童发圈可爱毛绒兔子女童皮筋扎发宝宝头绳女孩卡通粉色立体动物",
-      "label": "儿童发圈可爱毛绒兔子女童皮筋扎发宝宝头绳女孩卡通粉色立体动物",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 5.21,
-          "tao_id": "Q65Z4xzHQtB0Qd3kRjIW3ptatQ-eQ9mM0QIzoqDePQoszq",
-          "_id": "6b1bc9761efc6dc7b54ff108",
-          "title": "儿童发圈可爱毛绒兔子女童皮筋扎发宝宝头绳女孩卡通粉色立体动物"
-        }
-      ],
-      "minPrice": 5.21,
-      "maxPrice": 5.21,
-      "diff": 0
-    },
-    {
-      "key": "儿童高弹力耐用头绳高马尾发绳橡皮筋女扎头发宝宝发圈不伤发发饰",
-      "label": "儿童高弹力耐用头绳高马尾发绳橡皮筋女扎头发宝宝发圈不伤发发饰",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 6.12,
-          "tao_id": "oVeyKwOtrtK9aANB2Jt56RTntN-88N7bv8F5nW3QdVwSA",
-          "_id": "6b1bc96b1efc6dc7b54fed2a",
-          "title": "儿童高弹力耐用头绳高马尾发绳橡皮筋女扎头发宝宝发圈不伤发发饰"
-        }
-      ],
-      "minPrice": 6.12,
-      "maxPrice": 6.12,
-      "diff": 0
-    },
-    {
-      "key": "儿童渐变云朵bb夹甜美可爱头饰发夹刘海碎发侧边夹女童发饰夹子",
-      "label": "儿童渐变云朵bb夹甜美可爱头饰发夹刘海碎发侧边夹女童发饰夹子",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 6.95,
-          "tao_id": "q5qq8zPH2t4OGXVBxkSDKehWt0-VrW6v9rFknYZQYvPtR",
-          "_id": "6b1bc97b1efc6dc7b54ff32a",
-          "title": "儿童渐变云朵bb夹甜美可爱头饰发夹刘海碎发侧边夹女童发饰夹子"
-        }
-      ],
-      "minPrice": 6.95,
-      "maxPrice": 6.95,
-      "diff": 0
-    },
-    {
-      "key": "儿童卡通糖果色头绳2026多巴胺高颜值不伤发橡皮筋高弹力发圈",
-      "label": "儿童卡通糖果色头绳2026新款多巴胺高颜值不伤发橡皮筋高弹力发圈",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 4.41,
-          "tao_id": "QgPeGxbIQtB0QdNz4qtW3GCatQ-jG4oQqGidAgd3GYVUO",
-          "_id": "6b1bc96a1efc6dc7b54feccd",
-          "title": "儿童卡通糖果色头绳2026新款多巴胺高颜值不伤发橡皮筋高弹力发圈"
-        }
-      ],
-      "minPrice": 4.41,
-      "maxPrice": 4.41,
-      "diff": 0
-    },
-    {
-      "key": "儿童可爱毛绒发圈头绳不勒发无扎痕高弹力发绳女童不伤发马尾皮筋",
-      "label": "儿童可爱毛绒发圈头绳不勒发无扎痕高弹力发绳女童不伤发马尾皮筋",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 6.96,
-          "tao_id": "AXqqgv6Uzt4XgrBM5VS8j2svtn-MP2RaWPhArB6DNOasB",
-          "_id": "6b1bc97c1efc6dc7b54ff383",
-          "title": "儿童可爱毛绒发圈头绳不勒发无扎痕高弹力发绳女童不伤发马尾皮筋"
-        }
-      ],
-      "minPrice": 6.96,
-      "maxPrice": 6.96,
+      "minPrice": 16.6,
+      "maxPrice": 16.6,
       "diff": 0
     },
     {
@@ -1528,8 +1234,8 @@
       "diff": 0
     },
     {
-      "key": "儿童皮筋百搭头绳毛巾圈公主风小女孩不伤发发圈扎辫子双马尾",
-      "label": "儿童皮筋百搭头绳新款毛巾圈公主风小女孩不伤发发圈扎辫子双马尾",
+      "key": "儿童鞋垫吸汗防臭透气除臭女童软底舒适女运动小孩专用可裁剪34码",
+      "label": "儿童鞋垫吸汗防臭透气除臭女童软底舒适女运动小孩专用可裁剪34码",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1538,19 +1244,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 1.51,
-          "tao_id": "2P27nPGfotgVAQMP0wT6G9IDtD-zDke3nDhB48GWX4RUJ5",
-          "_id": "6b1bc9681efc6dc7b54febcd",
-          "title": "儿童皮筋百搭头绳新款毛巾圈公主风小女孩不伤发发圈扎辫子双马尾"
+          "price": 11.52,
+          "tao_id": "9V8odVnUBtODPvDYjAhZWKuQt6-xnam6ZnsOVGQXbZpsJB",
+          "_id": "6b1cbdaf1efc6dc7b554f93d",
+          "title": "儿童鞋垫吸汗防臭透气除臭女童软底舒适女运动小孩专用可裁剪34码"
         }
       ],
-      "minPrice": 1.51,
-      "maxPrice": 1.51,
+      "minPrice": 11.52,
+      "maxPrice": 11.52,
       "diff": 0
     },
     {
-      "key": "儿童皮筋不伤发小号头绳女童可爱发圈扎头高弹力耐用宝宝发绳头饰",
-      "label": "儿童皮筋不伤发小号头绳女童可爱发圈扎头高弹力耐用宝宝发绳头饰",
+      "key": "儿童行李箱可坐骑男女孩小型学生礼物拉杆旅行登机密码皮箱子",
+      "label": "儿童行李箱可坐骑男女孩小型20寸学生礼物拉杆旅行登机密码皮箱子",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1559,19 +1265,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 6.21,
-          "tao_id": "4qVnOMXcgtNRmQarG5SnvnINtg-nJamVPJHx5463gAQFB5",
-          "_id": "6b1bc9771efc6dc7b54ff1b6",
-          "title": "儿童皮筋不伤发小号头绳女童可爱发圈扎头高弹力耐用宝宝发绳头饰"
+          "price": 128.46,
+          "tao_id": "ZgJvzGNT6tPDwGxRGmCJXnsVt6-Wqx6XwqUQDz7WKNnUmN",
+          "_id": "6b1cb4061efc6dc7b554cb63",
+          "title": "儿童行李箱可坐骑男女孩小型20寸学生礼物拉杆旅行登机密码皮箱子"
         }
       ],
-      "minPrice": 6.21,
-      "maxPrice": 6.21,
+      "minPrice": 128.46,
+      "maxPrice": 128.46,
       "diff": 0
     },
     {
-      "key": "儿童皮筋扎头发宝宝拇指小发圈专用不伤发黑色皮套高弹耐用头绳",
-      "label": "儿童皮筋扎头发宝宝拇指小发圈专用不伤发黑色皮套高弹耐用头绳",
+      "key": "儿童行李箱可坐骑女孩男小型登机遛娃神器旅行拉杆密码箱子母",
+      "label": "儿童行李箱可坐骑女孩男20寸小型登机遛娃神器旅行拉杆密码箱子母",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1580,19 +1286,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 2.95,
-          "tao_id": "BKDbwxWS6t85e9mBYGHd3qUrte-0vGpwkvhBagqjA5vIxz",
-          "_id": "6b1bc9681efc6dc7b54febfb",
-          "title": "儿童皮筋扎头发宝宝拇指小发圈专用不伤发黑色皮套高弹耐用头绳"
+          "price": 128.85,
+          "tao_id": "m98pGn2FktJ7G6kbVOirbrfot3-26GApP6IMJ2eqWemHZQ",
+          "_id": "6b1cb4111efc6dc7b554cf58",
+          "title": "儿童行李箱可坐骑女孩男20寸小型登机遛娃神器旅行拉杆密码箱子母"
         }
       ],
-      "minPrice": 2.95,
-      "maxPrice": 2.95,
+      "minPrice": 128.85,
+      "maxPrice": 128.85,
       "diff": 0
     },
     {
-      "key": "儿童生日头发装饰水钻贴纸happybirthday发饰小女孩拍照头饰装饰",
-      "label": "儿童生日头发装饰水钻贴纸HappyBirthday发饰小女孩拍照头饰装饰",
+      "key": "儿童旋转纽扣鞋带免系神器黑色白色弹力松紧运动鞋固定器boa旋钮",
+      "label": "儿童旋转纽扣鞋带免系神器黑色白色弹力松紧运动鞋固定器boa旋钮",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1601,19 +1307,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 9.31,
-          "tao_id": "x9A0A8gIktqaGNyXkkHRyPfAt9-Wqx6XwqUXroM95nyFd",
-          "_id": "6b1bc9741efc6dc7b54fefd3",
-          "title": "儿童生日头发装饰水钻贴纸HappyBirthday发饰小女孩拍照头饰装饰"
+          "price": 17.37,
+          "tao_id": "Kk5wXRGC3toVexVPrXhOwOhJtW-YJb6epJHjjd2b6ZWtRj",
+          "_id": "6b1cbdaf1efc6dc7b554f8b8",
+          "title": "儿童旋转纽扣鞋带免系神器黑色白色弹力松紧运动鞋固定器boa旋钮"
         }
       ],
-      "minPrice": 9.31,
-      "maxPrice": 9.31,
+      "minPrice": 17.37,
+      "maxPrice": 17.37,
       "diff": 0
     },
     {
-      "key": "儿童圣诞节编发假发夹渐变辫子发饰宝宝蝴蝶结派对拍照打卡饰品",
-      "label": "儿童圣诞节编发假发夹渐变辫子发饰宝宝蝴蝶结派对拍照打卡饰品",
+      "key": "儿童专用保暖口罩冬季防风寒男孩女童学生可水洗运动加绒面罩",
+      "label": "儿童专用保暖口罩冬季防风寒男孩女童学生可水洗运动加绒面罩",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1622,140 +1328,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 16.19,
-          "tao_id": "bVOMOvBIgtoRN2VjyyHzrQsQt6-ANPdJqNCD4wO9JqgiD",
-          "_id": "6b1bc9751efc6dc7b54feffc",
-          "title": "儿童圣诞节编发假发夹渐变辫子发饰宝宝蝴蝶结派对拍照打卡饰品"
+          "price": 11.2,
+          "tao_id": "JP3AVXksRtqr73KPxyhYqyuvta-nJamVPJHj9q3Xq00sBN",
+          "_id": "6b1cbda11efc6dc7b554f4e8",
+          "title": "儿童专用保暖口罩冬季防风寒男孩女童学生可水洗运动加绒面罩"
         }
       ],
-      "minPrice": 16.19,
-      "maxPrice": 16.19,
-      "diff": 0
-    },
-    {
-      "key": "儿童圣诞毛绒星星发夹女童红色蝴蝶结刘海bb夹侧边碎发夹秋冬发饰",
-      "label": "儿童圣诞毛绒星星发夹女童红色蝴蝶结刘海BB夹侧边碎发夹秋冬发饰",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 2.51,
-          "tao_id": "RKr4QRjFZtjJ2zPQ4NFkDwuMt6-36GWN76IXK3r8oz8Un",
-          "_id": "6b1bc96d1efc6dc7b54fee0e",
-          "title": "儿童圣诞毛绒星星发夹女童红色蝴蝶结刘海BB夹侧边碎发夹秋冬发饰"
-        }
-      ],
-      "minPrice": 2.51,
-      "maxPrice": 2.51,
-      "diff": 0
-    },
-    {
-      "key": "儿童头纱女童多巴胺亲子网红拍照道具毕业照头饰生日粉色宝宝公主",
-      "label": "儿童头纱女童多巴胺亲子网红拍照道具毕业照头饰生日粉色宝宝公主",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 7.66,
-          "tao_id": "wJoXwwgsgtDXvWPNaYt3P2Hbtd-ANPdJqNCDgpAvX4ZcJ",
-          "_id": "6b1bc9741efc6dc7b54fefb7",
-          "title": "儿童头纱女童多巴胺亲子网红拍照道具毕业照头饰生日粉色宝宝公主"
-        }
-      ],
-      "minPrice": 7.66,
-      "maxPrice": 7.66,
-      "diff": 0
-    },
-    {
-      "key": "儿童头绳黑色扎头发小皮筋橡皮筋女宝宝扎头发绳拇指圈小揪揪发圈",
-      "label": "儿童头绳黑色扎头发小皮筋橡皮筋女宝宝扎头发绳拇指圈小揪揪发圈",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 3.8,
-          "tao_id": "ykXY94bFRt2KGp34beur36SvtA-djdYPBjhnvMzNGXQcP",
-          "_id": "6b1bc9751efc6dc7b54ff069",
-          "title": "儿童头绳黑色扎头发小皮筋橡皮筋女宝宝扎头发绳拇指圈小揪揪发圈"
-        }
-      ],
-      "minPrice": 3.8,
-      "maxPrice": 3.8,
-      "diff": 0
-    },
-    {
-      "key": "儿童橡皮筋高弹力宝宝发圈耐用发绳女童扎头不伤发马尾发饰扎辫子",
-      "label": "儿童橡皮筋高弹力宝宝发圈耐用发绳女童扎头不伤发马尾发饰扎辫子",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 5.01,
-          "tao_id": "X0ZZyX4IGtXaMxGAkQI029sBtg-aR065jRsj0ewnOavTX",
-          "_id": "6b1bc9671efc6dc7b54feb95",
-          "title": "儿童橡皮筋高弹力宝宝发圈耐用发绳女童扎头不伤发马尾发饰扎辫子"
-        }
-      ],
-      "minPrice": 5.01,
-      "maxPrice": 5.01,
-      "diff": 0
-    },
-    {
-      "key": "儿童橡皮筋高弹力发圈宝宝耐用发绳弹性好女童扎头不伤发马尾发饰",
-      "label": "儿童橡皮筋高弹力发圈宝宝耐用发绳弹性好女童扎头不伤发马尾发饰",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 5.98,
-          "tao_id": "7m9zn7jU4t53wn6rgVF682IMtV-NO46KBOfnko5KOnwIyj",
-          "_id": "6b1bc96a1efc6dc7b54feccc",
-          "title": "儿童橡皮筋高弹力发圈宝宝耐用发绳弹性好女童扎头不伤发马尾发饰"
-        }
-      ],
-      "minPrice": 5.98,
-      "maxPrice": 5.98,
-      "diff": 0
-    },
-    {
-      "key": "儿童云朵发夹女童前额刘海夹小女孩侧边bb夹头饰发卡儿童发夹",
-      "label": "儿童云朵发夹新款女童前额刘海夹小女孩侧边bb夹头饰发卡儿童发夹",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 2.3,
-          "tao_id": "gpe2arAi3t2O4RrnkncYqaFatr-v6nmKo6IBKWV9dzMc4",
-          "_id": "6b1bc97b1efc6dc7b54ff308",
-          "title": "儿童云朵发夹新款女童前额刘海夹小女孩侧边bb夹头饰发卡儿童发夹"
-        }
-      ],
-      "minPrice": 2.3,
-      "maxPrice": 2.3,
+      "minPrice": 11.2,
+      "maxPrice": 11.2,
       "diff": 0
     },
     {
@@ -1822,8 +1402,8 @@
       "diff": 0
     },
     {
-      "key": "防臭气垫运动鞋垫男吸汗减震篮球女加厚乳胶软底舒适久站不累防痛",
-      "label": "防臭气垫运动鞋垫男吸汗减震篮球女加厚乳胶软底舒适久站不累防痛",
+      "key": "丰银1号电池燃气灶电池热水器大号电池煤气灶一号干电池手电筒天然气灶碱性大电池家用防漏液",
+      "label": "【双鹿出品】丰银1号电池燃气灶电池热水器大号电池煤气灶一号干电池手电筒天然气灶碱性大电池家用防漏液",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -1832,35 +1412,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 13.8,
-          "tao_id": "zX8g6mGfetaVvZznwjUzD2hdt4-7np58WnswRAWJmPPTP",
-          "_id": "6b1bae011efc6dc7b54f5f9d",
-          "title": "防臭气垫运动鞋垫男吸汗减震篮球女加厚乳胶软底舒适久站不累防痛"
+          "price": 7.9,
+          "tao_id": "PArnDDYc3t6aj9X5NQsxgVuPt6-bXJm73XUvyodnaPxHWD",
+          "_id": "6b1cc7471efc6dc7b5552b84",
+          "title": "【双鹿出品】丰银1号电池燃气灶电池热水器大号电池煤气灶一号干电池手电筒天然气灶碱性大电池家用防漏液"
         }
       ],
-      "minPrice": 13.8,
-      "maxPrice": 13.8,
-      "diff": 0
-    },
-    {
-      "key": "风琴托特包英国if文创bookaroo学生设计质感手提包收纳节日送礼物",
-      "label": "风琴托特包英国IF文创Bookaroo学生设计质感手提包收纳节日送礼物",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 122,
-          "tao_id": "ZevNX76t6tPDw7o08KSJ3KsVt6-Q0w6kp0sbYaB4V9wSK",
-          "_id": "6b1ba46f1efc6dc7b54f393a",
-          "title": "风琴托特包英国IF文创Bookaroo学生设计质感手提包收纳节日送礼物"
-        }
-      ],
-      "minPrice": 122,
-      "maxPrice": 122,
+      "minPrice": 7.9,
+      "maxPrice": 7.9,
       "diff": 0
     },
     {
@@ -1920,27 +1479,6 @@
           "tao_id": "OjQMY5Tzt6nKk3g5YcVR6cMtJ-Q0w6kp0s9WYQwRa0hbd",
           "_id": "6b1bb27d1efc6dc7b54f73e0",
           "title": "【U先】谷雨发光胶囊片装尝鲜试用美白精华油以油养肤#"
-        }
-      ],
-      "minPrice": 8799,
-      "maxPrice": 8799,
-      "diff": 0
-    },
-    {
-      "key": "谷雨鎏金珠面膜涂抹面膜1颗试用嘭弹美白淡斑",
-      "label": "【U先】谷雨鎏金珠面膜涂抹面膜1颗试用嘭弹美白淡斑",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 8799,
-          "tao_id": "88Kwwo2Rint9Nwbbz8gTOygFbt8-nJamVPJHjbZdmaG3fz",
-          "_id": "6b165e60bdfd91cdbe6af7e3",
-          "title": "【U先】谷雨鎏金珠面膜涂抹面膜1颗试用嘭弹美白淡斑"
         }
       ],
       "minPrice": 8799,
@@ -2011,48 +1549,6 @@
       "diff": 0
     },
     {
-      "key": "韩系温柔百搭高弹力不伤发发圈小肠缎面柔软发绳皮筋高级感粗头绳",
-      "label": "韩系温柔百搭高弹力不伤发发圈小肠缎面柔软发绳皮筋高级感粗头绳",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 2.63,
-          "tao_id": "B4RnKa9H6t85e9kpnzid44trte-26GApP6IMAz2gXzkT3w",
-          "_id": "6b1bc9771efc6dc7b54ff1c4",
-          "title": "韩系温柔百搭高弹力不伤发发圈小肠缎面柔软发绳皮筋高级感粗头绳"
-        }
-      ],
-      "minPrice": 2.63,
-      "maxPrice": 2.63,
-      "diff": 0
-    },
-    {
-      "key": "户外旅行双肩包女儿童春游背包轻便休闲登山包运动骑行包通勤",
-      "label": "户外旅行双肩包女新款儿童春游背包轻便休闲登山包运动骑行包通勤",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 62,
-          "tao_id": "aboq89xSotMJkWr8xWCxmeujty-88N7bv8F0boeNaqKhqq",
-          "_id": "6b1ba4641efc6dc7b54f3504",
-          "title": "户外旅行双肩包女新款儿童春游背包轻便休闲登山包运动骑行包通勤"
-        }
-      ],
-      "minPrice": 62,
-      "maxPrice": 62,
-      "diff": 0
-    },
-    {
       "key": "户外双肩包男士大容量旅行轻便休闲徒步背包女运动防水旅游登山包",
       "label": "户外双肩包男士大容量旅行轻便休闲徒步背包女运动防水旅游登山包",
       "platformCount": 1,
@@ -2064,34 +1560,13 @@
         {
           "platform": "taobao",
           "price": 37.7,
-          "tao_id": "rVDojmfOtVeG8Kn48tKYAUqtZ-pBam27BCgr80eB7JUj",
-          "_id": "6b1ba4651efc6dc7b54f35a5",
+          "tao_id": "QZYzMvgcQtB0QYMKnWFWeahatQ-pBam27BCgr80eB7JUj",
+          "_id": "6b1cb40b1efc6dc7b554cd66",
           "title": "户外双肩包男士大容量旅行轻便休闲徒步背包女运动防水旅游登山包"
         }
       ],
       "minPrice": 37.7,
       "maxPrice": 37.7,
-      "diff": 0
-    },
-    {
-      "key": "华强北电吹风顶配吹风理发店家用高速无叶护发负例子吹风机1000",
-      "label": "华强北电吹风顶配吹风理发店家用高速无叶护发负例子吹风机1000",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 59.9,
-          "tao_id": "YX4A9vYcptX49vA00niKe6h2t6-POon6eOfOYgyvOGOh2",
-          "_id": "6b1b750c1efc6dc7b54e69e4",
-          "title": "华强北电吹风顶配吹风理发店家用高速无叶护发负例子吹风机1000"
-        }
-      ],
-      "minPrice": 59.9,
-      "maxPrice": 59.9,
       "diff": 0
     },
     {
@@ -2116,8 +1591,8 @@
       "diff": 0
     },
     {
-      "key": "回力男鞋运动鞋2026冬季加绒休闲鞋黑色皮面防水鞋男士保暖棉鞋男",
-      "label": "回力男鞋运动鞋2026冬季加绒休闲鞋黑色皮面防水鞋男士保暖棉鞋男",
+      "key": "皇冠头饰儿童公主粉色女孩发饰生日发卡王冠女童演出水晶走秀发箍",
+      "label": "皇冠头饰儿童公主粉色女孩发饰生日发卡王冠女童演出水晶走秀发箍",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2126,19 +1601,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 89.9,
-          "tao_id": "wJ3K54NSgtDXva9YjXs3d3Ubtd-gPVmqnPhA5MO9PMKUG",
-          "_id": "6b1bad591efc6dc7b54f5ccb",
-          "title": "回力男鞋运动鞋2026冬季加绒休闲鞋黑色皮面防水鞋男士保暖棉鞋男"
+          "price": 13.92,
+          "tao_id": "V7edkMF6tw5B98Mo7IvKaSvtV-aR065jRsjpgWrx87Igg",
+          "_id": "6b1cbda41efc6dc7b554f647",
+          "title": "皇冠头饰儿童公主粉色女孩发饰生日发卡王冠女童演出水晶走秀发箍"
         }
       ],
-      "minPrice": 89.9,
-      "maxPrice": 89.9,
+      "minPrice": 13.92,
+      "maxPrice": 13.92,
       "diff": 0
     },
     {
-      "key": "回力男鞋运动鞋男款2026秋季皮面防水休闲鞋子男士轻便跑步鞋",
-      "label": "回力男鞋运动鞋男款2026新款秋季皮面防水休闲鞋子男士轻便跑步鞋",
+      "key": "回力男鞋运动鞋男款2026秋季皮面防水休闲鞋轻便跑步鞋子男款",
+      "label": "回力男鞋运动鞋男款2026新款秋季皮面防水休闲鞋轻便跑步鞋子男款",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2147,19 +1622,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 92.03,
-          "tao_id": "mKokNpTktJ7GvdaQnTrV3uot3-xnam6Zns6AjYp5aGU4",
-          "_id": "6b1bad541efc6dc7b54f5961",
-          "title": "回力男鞋运动鞋男款2026新款秋季皮面防水休闲鞋子男士轻便跑步鞋"
+          "price": 85.9,
+          "tao_id": "Rx94RMDSZtjJ2wnJpvSkmZUMt6-nJamVPJHj9DgqBpOIz",
+          "_id": "6b1cb9321efc6dc7b554e87f",
+          "title": "回力男鞋运动鞋男款2026新款秋季皮面防水休闲鞋轻便跑步鞋子男款"
         }
       ],
-      "minPrice": 92.03,
-      "maxPrice": 92.03,
+      "minPrice": 85.9,
+      "maxPrice": 85.9,
       "diff": 0
     },
     {
-      "key": "回力运动鞋男鞋2026秋冬软底舒适休闲鞋子男士百搭厚底老爹鞋",
-      "label": "回力运动鞋男鞋2026秋冬新款软底舒适休闲鞋子男士百搭厚底老爹鞋",
+      "key": "回力男鞋运动鞋男学生青少年2026秋季休闲鞋子男士跑步鞋男款",
+      "label": "回力男鞋运动鞋男学生青少年2026新款秋季休闲鞋子男士跑步鞋男款",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2168,14 +1643,35 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 109,
-          "tao_id": "XNboD9KCGtXaMOga9zI0zGfBtg-POon6eOfOgz0BO7jFg",
-          "_id": "6b1bad581efc6dc7b54f5c16",
-          "title": "回力运动鞋男鞋2026秋冬新款软底舒适休闲鞋子男士百搭厚底老爹鞋"
+          "price": 84.28,
+          "tao_id": "KxGvkxZT3toVexmVAWTONafJtW-y3awR23hADnyDor5Ty",
+          "_id": "6b1cb9341efc6dc7b554eb94",
+          "title": "回力男鞋运动鞋男学生青少年2026新款秋季休闲鞋子男士跑步鞋男款"
         }
       ],
-      "minPrice": 109,
-      "maxPrice": 109,
+      "minPrice": 84.28,
+      "maxPrice": 84.28,
+      "diff": 0
+    },
+    {
+      "key": "回力跑步鞋女鞋2026冬季网面透气跑鞋轻便软底缓震运动鞋女款",
+      "label": "回力跑步鞋女鞋2026冬季新款网面透气跑鞋轻便软底缓震运动鞋女款",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 84.9,
+          "tao_id": "wwYy2eetgtDXvVMa0BH3daHbtd-wo3mjnoHMWVxROJ9HdW",
+          "_id": "6b1cb8c41efc6dc7b554e12a",
+          "title": "回力跑步鞋女鞋2026冬季新款网面透气跑鞋轻便软底缓震运动鞋女款"
+        }
+      ],
+      "minPrice": 84.9,
+      "maxPrice": 84.9,
       "diff": 0
     },
     {
@@ -2200,27 +1696,6 @@
       "diff": 0
     },
     {
-      "key": "机械革命蛟龙16pro游戏本笔记本电脑5060电竞本极光4060高刷旷世",
-      "label": "机械革命蛟龙16Pro游戏本笔记本电脑5060电竞本极光4060高刷旷世",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 2899,
-          "tao_id": "yK9Pkm2sRt2KGmzwMRUrDdivtA-nJamVPJHjd5Yj3bjfg",
-          "_id": "6b1b60dc1efc6dc7b54e175c",
-          "title": "机械革命蛟龙16Pro游戏本笔记本电脑5060电竞本极光4060高刷旷世"
-        }
-      ],
-      "minPrice": 2899,
-      "maxPrice": 2899,
-      "diff": 0
-    },
-    {
       "key": "肌肤之钥「光耀奢妆」尝鲜礼晶透奢光精粹养肤",
       "label": "【会员专享】肌肤之钥「光耀奢妆」尝鲜礼晶透奢光 精粹养肤",
       "platformCount": 1,
@@ -2232,13 +1707,34 @@
         {
           "platform": "taobao",
           "price": 9399,
-          "tao_id": "PDqd7dzs3t6aj7VZeaUxXquPt6-YJb6epJHBYWBBDDJhW",
-          "_id": "6b1bb2711efc6dc7b54f711b",
+          "tao_id": "redkYxycOtVeG2pvmoFKY5iqtZ-YJb6epJHBYWBBDDJhW",
+          "_id": "6b1cc2161efc6dc7b5550527",
           "title": "【会员专享】肌肤之钥「光耀奢妆」尝鲜礼晶透奢光 精粹养肤"
         }
       ],
       "minPrice": 9399,
       "maxPrice": 9399,
+      "diff": 0
+    },
+    {
+      "key": "加厚儿童行李箱坐骑旅行箱骑行拉杆箱女男学生宝宝神器坐式旅行箱",
+      "label": "加厚儿童行李箱坐骑旅行箱骑行拉杆箱女男学生宝宝神器坐式旅行箱",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 109,
+          "tao_id": "jJ3azBRS0tJ7arkn5XiNDjsJte-pBam27BCRPXRkdMkhj7",
+          "_id": "6b1cb4111efc6dc7b554cf6e",
+          "title": "加厚儿童行李箱坐骑旅行箱骑行拉杆箱女男学生宝宝神器坐式旅行箱"
+        }
+      ],
+      "minPrice": 109,
+      "maxPrice": 109,
       "diff": 0
     },
     {
@@ -2263,27 +1759,6 @@
       "diff": 0
     },
     {
-      "key": "肩包女2026户外运动小书包徒步登山短途轻便旅行背包",
-      "label": "360双肩包女2026新款户外运动小书包徒步登山短途轻便旅行背包",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 50.66,
-          "tao_id": "dJBPkz9sZt3vr82MgRf2A3Iet3-4VGxArVH96RrWxeJcpz",
-          "_id": "6b1ba4651efc6dc7b54f3550",
-          "title": "360双肩包女2026新款户外运动小书包徒步登山短途轻便旅行背包"
-        }
-      ],
-      "minPrice": 50.66,
-      "maxPrice": 50.66,
-      "diff": 0
-    },
-    {
       "key": "剑齿虎冲锋外套秋冬季户外防风防水男士三合一可拆卸保暖女登山服",
       "label": "剑齿虎冲锋外套秋冬季户外防风防水男士三合一可拆卸保暖女登山服",
       "platformCount": 1,
@@ -2295,34 +1770,13 @@
         {
           "platform": "taobao",
           "price": 99.9,
-          "tao_id": "kDYzqgBCYtaY7R3zJVSB0PUPtJ-Wqx6XwqUX5MqWVKVtd",
-          "_id": "6b1b9ff01efc6dc7b54f264d",
+          "tao_id": "AqKBV6Wuzt4XgogRJmS8jxivtn-Wqx6XwqUX5MqWVKVtd",
+          "_id": "6b1caf911efc6dc7b554b065",
           "title": "剑齿虎冲锋外套秋冬季户外防风防水男士三合一可拆卸保暖女登山服"
         }
       ],
       "minPrice": 99.9,
       "maxPrice": 99.9,
-      "diff": 0
-    },
-    {
-      "key": "健身沙袋跑步绑腿舞蹈负重训练学生脚踝隐形腿部手腕运动女男沙包",
-      "label": "健身沙袋跑步绑腿舞蹈负重训练学生脚踝隐形腿部手腕运动女男沙包",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 10.5,
-          "tao_id": "36P3JvNcAtYe8J2Q3QTXN2f9tJ-6RebxvRsywKbo4x9uB",
-          "_id": "6b1bb6e91efc6dc7b54f8a37",
-          "title": "健身沙袋跑步绑腿舞蹈负重训练学生脚踝隐形腿部手腕运动女男沙包"
-        }
-      ],
-      "minPrice": 10.5,
-      "maxPrice": 10.5,
       "diff": 0
     },
     {
@@ -2358,13 +1812,34 @@
         {
           "platform": "taobao",
           "price": 121.9,
-          "tao_id": "QqyJNbPUQtB0QeRYVDTWeXUatQ-Rge63NguX30pXJkpU6X",
-          "_id": "6b1ba4631efc6dc7b54f344c",
+          "tao_id": "b5mZga8hgtoRNd0ZXBIzjySQt6-Rge63NguX30pXJkpU6X",
+          "_id": "6b1cb40b1efc6dc7b554cd73",
           "title": "蕉下2027年春夏新款轻便豆腐软包包袋随身收纳春夏季通勤出游旅行"
         }
       ],
       "minPrice": 121.9,
       "maxPrice": 121.9,
+      "diff": 0
+    },
+    {
+      "key": "金昊电池7号5号碳性高容量儿童玩具闹钟遥控器高性能门锁燃气表体重秤大容量钟表无线智能门计算器",
+      "label": "金昊电池7号5号碳性高容量儿童玩具闹钟遥控器高性能门锁燃气表体重秤大容量钟表无线智能门计算器",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 2.54,
+          "tao_id": "2XaAMMaFotgVAKBMm6f6GXHDtD-Xq83weqU33oV3nz4cB",
+          "_id": "6b1cc7471efc6dc7b5552b85",
+          "title": "金昊电池7号5号碳性高容量儿童玩具闹钟遥控器高性能门锁燃气表体重秤大容量钟表无线智能门计算器"
+        }
+      ],
+      "minPrice": 2.54,
+      "maxPrice": 2.54,
       "diff": 0
     },
     {
@@ -2407,6 +1882,27 @@
       ],
       "minPrice": 1499,
       "maxPrice": 1499,
+      "diff": 0
+    },
+    {
+      "key": "卡尔顿蛋皮吐司芋泥卷夹心面包松软下午茶休闲零食品营养早餐整箱",
+      "label": "卡尔顿蛋皮吐司芋泥卷夹心面包松软下午茶休闲零食品营养早餐整箱",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 11.9,
+          "tao_id": "N98yPVOt5tG6vmOa6bFYjPfRtB-wo3mjnoHQobkWM4ZidM",
+          "_id": "6b1cb2701efc6dc7b554c494",
+          "title": "卡尔顿蛋皮吐司芋泥卷夹心面包松软下午茶休闲零食品营养早餐整箱"
+        }
+      ],
+      "minPrice": 11.9,
+      "maxPrice": 11.9,
       "diff": 0
     },
     {
@@ -2470,6 +1966,27 @@
       ],
       "minPrice": 38.85,
       "maxPrice": 38.85,
+      "diff": 0
+    },
+    {
+      "key": "可爱猫耳儿童耳罩女2026冬季保暖防冻耳耳暖学生防寒毛绒耳包",
+      "label": "可爱猫耳儿童耳罩女2026新款冬季保暖防冻耳耳暖学生防寒毛绒耳包",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 67.5,
+          "tao_id": "kBRjZdGFYtaY7DxQGruBDmFPtJ-BAM9QKAsZmk3okPnFDr",
+          "_id": "6b1cbda91efc6dc7b554f770",
+          "title": "可爱猫耳儿童耳罩女2026新款冬季保暖防冻耳耳暖学生防寒毛绒耳包"
+        }
+      ],
+      "minPrice": 67.5,
+      "maxPrice": 67.5,
       "diff": 0
     },
     {
@@ -2599,6 +2116,27 @@
       "diff": 0
     },
     {
+      "key": "莱夫向羽双肩包女士轻便通勤书包大容量简约商务电脑背包",
+      "label": "莱夫向羽双肩包女士新款轻便通勤书包大容量简约商务14寸电脑背包",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 346.02,
+          "tao_id": "AXobkORtzt4XgoADKVf8j6uvtn-wo3mjnoHMBgMWe8vfyq",
+          "_id": "6b1cb40d1efc6dc7b554ceab",
+          "title": "莱夫向羽双肩包女士新款轻便通勤书包大容量简约商务14寸电脑背包"
+        }
+      ],
+      "minPrice": 346.02,
+      "maxPrice": 346.02,
+      "diff": 0
+    },
+    {
       "key": "蓝牙无线耳机防丢挂绳适用苹果华为airpods1234i防掉神器适用小米漫步者freebuds3pro运动防摔通用硅胶绳",
       "label": "蓝牙无线耳机防丢挂绳适用苹果华为airpods1/2/34i防掉神器适用小米漫步者freebuds3pro运动防摔通用硅胶绳",
       "platformCount": 1,
@@ -2652,55 +2190,13 @@
         {
           "platform": "taobao",
           "price": 199.9,
-          "tao_id": "MPoX3ovNFKtXeeOBGrzIdAnUQtA-36GWN76IXanvdJvvcd",
-          "_id": "6b1a319c1efc6dc7b548002c",
+          "tao_id": "0dDgZeU7t8bZMZZPzc6rPS2t6-36GWN76IXanvdJvvcd",
+          "_id": "6b1caf8f1efc6dc7b554af85",
           "title": "老钱风立领羊毛大衣女中长款双面呢气质国风外套CQ"
         }
       ],
       "minPrice": 199.9,
       "maxPrice": 199.9,
-      "diff": 0
-    },
-    {
-      "key": "冷淡风银色y2k甜酷辣妹发卡发夹刘海夹多巴胺穿搭碎发夹百搭发饰",
-      "label": "冷淡风银色Y2K甜酷辣妹发卡发夹刘海夹多巴胺穿搭碎发夹百搭发饰",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 1.59,
-          "tao_id": "7mpv5keI4t53wnkQo4i68juMtV-pBam27BC2zPBxzXVTjB",
-          "_id": "6b1bc9771efc6dc7b54ff1ba",
-          "title": "冷淡风银色Y2K甜酷辣妹发卡发夹刘海夹多巴胺穿搭碎发夹百搭发饰"
-        }
-      ],
-      "minPrice": 1.59,
-      "maxPrice": 1.59,
-      "diff": 0
-    },
-    {
-      "key": "立久佳雪影z7pro跑步机小型家用款静音折叠室内爬坡机2026",
-      "label": "立久佳雪影Z7pro跑步机小型家用款静音折叠室内爬坡机2026新款",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 1304.1,
-          "tao_id": "qK0JvRJc2t4OGvAXA3TDK2UWt0-v6nmKo6IByNMRaq8fdQ",
-          "_id": "6b1bb6e51efc6dc7b54f88e1",
-          "title": "立久佳雪影Z7pro跑步机小型家用款静音折叠室内爬坡机2026新款"
-        }
-      ],
-      "minPrice": 1304.1,
-      "maxPrice": 1304.1,
       "diff": 0
     },
     {
@@ -2788,6 +2284,27 @@
       "diff": 0
     },
     {
+      "key": "罗宾汉2026年时尚羽绒服外套90%白鸭绒",
+      "label": "罗宾汉2026年新款时尚羽绒服外套90%白鸭绒",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 199,
+          "tao_id": "7e9Ayb7s4t53wXMGrqI6NZtMtV-rXaYmPXUbobqWP7BFR",
+          "_id": "6b1cab301efc6dc7b554a23f",
+          "title": "罗宾汉2026年新款时尚羽绒服外套90%白鸭绒"
+        }
+      ],
+      "minPrice": 199,
+      "maxPrice": 199,
+      "diff": 0
+    },
+    {
       "key": "罗宾汉新国标情侣羽绒服",
       "label": "【明星同款】 【90%白鸭绒】罗宾汉新国标 情侣羽绒服",
       "platformCount": 1,
@@ -2841,8 +2358,8 @@
         {
           "platform": "taobao",
           "price": 338,
-          "tao_id": "GarGGPnf8tYkMX2X6XU6p2IQtJ-nJamVPJHjb0R0aNniZ",
-          "_id": "6b1b59aa1efc6dc7b54dfff9",
+          "tao_id": "jMKdqzqC0tJ7arabartNvPfJte-nJamVPJHjb0R0aNniZ",
+          "_id": "6b1caf9e1efc6dc7b554b538",
           "title": "【明星同款】 【90%白鸭绒】罗宾汉新国标 情侣羽绒服FY1"
         }
       ],
@@ -2862,8 +2379,8 @@
         {
           "platform": "taobao",
           "price": 338,
-          "tao_id": "xjz5zMyUktqaGkvknrsR44cAt9-Wqx6XwqUXJnPJd5rSD",
-          "_id": "6b1b59aa1efc6dc7b54e003e",
+          "tao_id": "zK63yD3tetaVvBvbdZHzDDFdt4-Wqx6XwqUXJnPJd5rSD",
+          "_id": "6b1caf9d1efc6dc7b554b48b",
           "title": "【明星同款】 【90%白鸭绒】罗宾汉新国标 情侣羽绒服FY2"
         }
       ],
@@ -2883,8 +2400,8 @@
         {
           "platform": "taobao",
           "price": 338,
-          "tao_id": "MgbjZGWhKtXePJaJ2MfdRyIQtA-Wqx6XwqUXJGnk4MzfdN",
-          "_id": "6b1b59a91efc6dc7b54dff8e",
+          "tao_id": "XboronJiGtXaMbMqbxi0ZrfBtg-Wqx6XwqUXJGnk4MzfdN",
+          "_id": "6b1caf9c1efc6dc7b554b3c4",
           "title": "【明星同款】 【90%白鸭绒】罗宾汉新国标 情侣羽绒服FY4"
         }
       ],
@@ -2914,8 +2431,8 @@
       "diff": 0
     },
     {
-      "key": "骆驼女装短款冲锋衣小个子女户外三合一羽绒内胆外套防风防水夹克",
-      "label": "骆驼女装短款冲锋衣小个子女户外三合一羽绒内胆外套防风防水夹克",
+      "key": "骆驼动感运动鞋男鞋秋冬季加绒男士大码徒步登山鞋全黑公务通勤鞋",
+      "label": "骆驼动感运动鞋男鞋秋冬季加绒男士大码徒步登山鞋全黑公务通勤鞋",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2924,19 +2441,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 280,
-          "tao_id": "gP5njANXU3t2OOKkknBCY8WUatr-VrW6v9rFkAVqk8rehgy",
-          "_id": "6b1a77f91efc6dc7b549804e",
-          "title": "骆驼女装短款冲锋衣小个子女户外三合一羽绒内胆外套防风防水夹克"
+          "price": 192.59,
+          "tao_id": "qKyBo0Xs2t4OG2vOPPSDvgHWt0-jG4oQqGidOn7xBRMCO",
+          "_id": "6b1cb9321efc6dc7b554e92e",
+          "title": "骆驼动感运动鞋男鞋秋冬季加绒男士大码徒步登山鞋全黑公务通勤鞋"
         }
       ],
-      "minPrice": 280,
-      "maxPrice": 280,
+      "minPrice": 192.59,
+      "maxPrice": 192.59,
       "diff": 0
     },
     {
-      "key": "骆驼女装鹅绒服冬季加厚时尚保暖轻薄短款排骨羽绒服白色女款外套",
-      "label": "骆驼女装鹅绒服冬季加厚时尚保暖轻薄短款排骨羽绒服白色女款外套",
+      "key": "骆驼儿童登山鞋2026低帮防滑运动鞋旋转扣男女童户外徒步鞋子",
+      "label": "骆驼儿童登山鞋2026新款低帮防滑运动鞋旋转扣男女童户外徒步鞋子",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -2945,56 +2462,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 517.44,
-          "tao_id": "p0p4Ko0ixt6pvWqnz5h5MDCptm-Q0w6kp0s9bgJxvpmUbr",
-          "_id": "6b1b9f421efc6dc7b54f1cfe",
-          "title": "骆驼女装鹅绒服冬季加厚时尚保暖轻薄短款排骨羽绒服白色女款外套"
+          "price": 170,
+          "tao_id": "5qGoWBasxtywxnKmOvfQAwsMtV-6RebxvRs6ooyKw54SBW",
+          "_id": "6b1cb2771efc6dc7b554c604",
+          "title": "骆驼儿童登山鞋2026新款低帮防滑运动鞋旋转扣男女童户外徒步鞋子"
         }
       ],
-      "minPrice": 517.44,
-      "maxPrice": 517.44,
-      "diff": 0
-    },
-    {
-      "key": "骆驼女装派克羽绒服中长款冬季蓄热保暖加厚毛领工装羽绒外套男",
-      "label": "骆驼女装派克羽绒服中长款冬季蓄热保暖加厚毛领工装羽绒外套男",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 589.05,
-          "tao_id": "KqJ30JWvh3toVVYRxg6fOwASJtW-nJamVPJHj7amvBNNSBN",
-          "_id": "6b1a77ee1efc6dc7b5497ba1",
-          "title": "骆驼女装派克羽绒服中长款冬季蓄热保暖加厚毛领工装羽绒外套男"
-        }
-      ],
-      "minPrice": 589.05,
-      "maxPrice": 589.05,
-      "diff": 0
-    },
-    {
-      "key": "骆驼女装三防短款羽绒服2026冬季防风保暖加厚面包服羽绒外套",
-      "label": "骆驼女装三防短款羽绒服2026冬季新款防风保暖加厚面包服羽绒外套",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 539,
-          "tao_id": "QdjoNk4cQtB0QeK4VNcW3ptatQ-pBam27BC2DxmQWA5ij6",
-          "_id": "6b1b9f3b1efc6dc7b54f1abe",
-          "title": "骆驼女装三防短款羽绒服2026冬季新款防风保暖加厚面包服羽绒外套"
-        }
-      ],
-      "minPrice": 539,
-      "maxPrice": 539,
+      "minPrice": 170,
+      "maxPrice": 170,
       "diff": 0
     },
     {
@@ -3019,27 +2494,6 @@
       "diff": 0
     },
     {
-      "key": "骆驼女装小太阳羽绒服粉色冬季短款保暖加厚防风面包服羽绒外套",
-      "label": "骆驼女装小太阳羽绒服粉色冬季短款保暖加厚防风面包服羽绒外套",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 509,
-          "tao_id": "djoyWoY6CZt3vvgxo6PT2yNcet3-k3mDd03h83oB7NXYI56",
-          "_id": "6b1a77ee1efc6dc7b5497b76",
-          "title": "骆驼女装小太阳羽绒服粉色冬季短款保暖加厚防风面包服羽绒外套"
-        }
-      ],
-      "minPrice": 509,
-      "maxPrice": 509,
-      "diff": 0
-    },
-    {
       "key": "骆驼女装羽绒服2026冬季户外防风轻薄保暖立领排骨羽绒外套女",
       "label": "骆驼女装羽绒服2026冬季新款户外防风轻薄保暖立领排骨羽绒外套女",
       "platformCount": 1,
@@ -3051,8 +2505,8 @@
         {
           "platform": "taobao",
           "price": 330.24,
-          "tao_id": "ZrgNm8BQs6tPDDWeevbhJ3wTVt6-OqmzjwqU08JPYvMNU8",
-          "_id": "6b1a77f71efc6dc7b5497ed8",
+          "tao_id": "v6JYXpjcZt67aGV3YYS98PT0te-OqmzjwqU08JPYvMNU8",
+          "_id": "6b1cab2d1efc6dc7b5549f79",
           "title": "骆驼女装羽绒服2026冬季新款户外防风轻薄保暖立领排骨羽绒外套女"
         }
       ],
@@ -3061,8 +2515,8 @@
       "diff": 0
     },
     {
-      "key": "马克华菲双肩包男士大容量背包男通勤电脑包休闲大学生书包女",
-      "label": "马克华菲双肩包男士新款大容量背包男通勤电脑包休闲大学生书包女",
+      "key": "骆驼女装羽绒服冬季户外三防女士加厚保暖面包服短款时尚外套女款",
+      "label": "骆驼女装羽绒服冬季户外三防女士加厚保暖面包服短款时尚外套女款",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -3071,19 +2525,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 234,
-          "tao_id": "XZ5x6RrSGtXaMZDbJZt020tBtg-NO46KBOfnMDpBAmKIp7",
-          "_id": "6b1ba4641efc6dc7b54f34c9",
-          "title": "马克华菲双肩包男士新款大容量背包男通勤电脑包休闲大学生书包女"
+          "price": 407.04,
+          "tao_id": "nJKQXdPtMt3jGk8WppuA0qu0tP-ANPdJqNCDG7rJx49cY3",
+          "_id": "6b1cab2d1efc6dc7b5549f46",
+          "title": "骆驼女装羽绒服冬季户外三防女士加厚保暖面包服短款时尚外套女款"
         }
       ],
-      "minPrice": 234,
-      "maxPrice": 234,
+      "minPrice": 407.04,
+      "maxPrice": 407.04,
       "diff": 0
     },
     {
-      "key": "迈高乐运动鞋内增高鞋垫夏季专用舒适防臭吸汗减震篮球超软不累脚",
-      "label": "迈高乐运动鞋内增高鞋垫夏季专用舒适防臭吸汗减震篮球超软不累脚",
+      "key": "骆驼女装羽绒服马甲冬季白色轻薄短款上衣保暖加厚背心外套女款",
+      "label": "骆驼女装羽绒服马甲冬季白色轻薄短款上衣保暖加厚背心外套女款",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -3092,35 +2546,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 42.2,
-          "tao_id": "oJOr8xYUrtK9az4k7ZC56QintN-wo3mjnoHQp8aXX66SN",
-          "_id": "6b1bae181efc6dc7b54f6686",
-          "title": "迈高乐运动鞋内增高鞋垫夏季专用舒适防臭吸汗减震篮球超软不累脚"
+          "price": 282.24,
+          "tao_id": "9zw6z7WuBtODPANkpGuZKXUQt6-aR065jRsd0BeApqehgo",
+          "_id": "6b1cab1b1efc6dc7b5549b4b",
+          "title": "骆驼女装羽绒服马甲冬季白色轻薄短款上衣保暖加厚背心外套女款"
         }
       ],
-      "minPrice": 42.2,
-      "maxPrice": 42.2,
-      "diff": 0
-    },
-    {
-      "key": "麦瑞克小白犀ultra护膝跑步机小型折叠减肥静音大坡度爬坡机家用",
-      "label": "麦瑞克小白犀Ultra护膝跑步机小型折叠减肥静音大坡度爬坡机家用",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 2303.04,
-          "tao_id": "XpXRBz6TGtXaMOnrapT0z9fBtg-eQ9mM0QIG0VAZq6ZU9O",
-          "_id": "6b1bb6f31efc6dc7b54f8c46",
-          "title": "麦瑞克小白犀Ultra护膝跑步机小型折叠减肥静音大坡度爬坡机家用"
-        }
-      ],
-      "minPrice": 2303.04,
-      "maxPrice": 2303.04,
+      "minPrice": 282.24,
+      "maxPrice": 282.24,
       "diff": 0
     },
     {
@@ -3142,6 +2575,27 @@
       ],
       "minPrice": 2447.04,
       "maxPrice": 2447.04,
+      "diff": 0
+    },
+    {
+      "key": "曼柔双肩包女士韩版百搭软皮包包简约时尚背包大容量休闲书包",
+      "label": "曼柔双肩包女士新款韩版百搭软皮包包简约时尚背包大容量休闲书包",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 50.4,
+          "tao_id": "wweXyxNigtDXvgjyx5H3dYHbtd-nJamVPJHQPdvk22VsB3",
+          "_id": "6b1cb40b1efc6dc7b554cd33",
+          "title": "曼柔双肩包女士新款韩版百搭软皮包包简约时尚背包大容量休闲书包"
+        }
+      ],
+      "minPrice": 50.4,
+      "maxPrice": 50.4,
       "diff": 0
     },
     {
@@ -3439,6 +2893,48 @@
       "diff": 0
     },
     {
+      "key": "南孚控股益圆5号电池五号aa玩具电视空调遥控器碳性7号干电池七号",
+      "label": "南孚控股益圆5号电池五号AA玩具电视空调遥控器碳性7号干电池七号",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 3.9,
+          "tao_id": "2XaAMM7iotgVAKBMm6f6GwiDtD-KqV6okqUjWKB8bwdunN",
+          "_id": "6b1cc7471efc6dc7b5552b80",
+          "title": "南孚控股益圆5号电池五号AA玩具电视空调遥控器碳性7号干电池七号"
+        }
+      ],
+      "minPrice": 3.9,
+      "maxPrice": 3.9,
+      "diff": 0
+    },
+    {
+      "key": "能适适用小米手环11109pro充电线磁吸式底座红米智能运动手表88pro快充配件nfc版专用充电座免拆卸闪充线",
+      "label": "能适适用小米手环11/10/9/pro充电线磁吸式底座红米智能运动手表8/8PRO快充配件NFC版专用充电座免拆卸闪充线",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 16.58,
+          "tao_id": "KOx6QQmT3toVek3DRYcONjSJtW-oKjmO7KfeJyRzRzJi7",
+          "_id": "6b1cc7471efc6dc7b5552b81",
+          "title": "能适适用小米手环11/10/9/pro充电线磁吸式底座红米智能运动手表8/8PRO快充配件NFC版专用充电座免拆卸闪充线"
+        }
+      ],
+      "minPrice": 16.58,
+      "maxPrice": 16.58,
+      "diff": 0
+    },
+    {
       "key": "能适typec耳机转接头二合一转换器适用苹果华为小米vivo手机直播有线ipad充电安卓一分二接口转换头圆孔音频",
       "label": "能适typec耳机转接头二合一转换器适用苹果华为小米vivo手机直播有线ipad充电安卓一分二接口转换头圆孔音频",
       "platformCount": 1,
@@ -3478,27 +2974,6 @@
       ],
       "minPrice": 29.9,
       "maxPrice": 29.9,
-      "diff": 0
-    },
-    {
-      "key": "品牌真皮双肩包女2026时尚百搭妈咪休闲背包头层牛皮旅游包软",
-      "label": "品牌真皮双肩包女2026新款时尚百搭妈咪休闲背包头层牛皮旅游包软",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 39.91,
-          "tao_id": "4MQz9wYUgtNRmJoxzNUnvGtNtg-wo3mjnoHQ9Ak5MY4f8",
-          "_id": "6b1ba45f1efc6dc7b54f329c",
-          "title": "品牌真皮双肩包女2026新款时尚百搭妈咪休闲背包头层牛皮旅游包软"
-        }
-      ],
-      "minPrice": 39.91,
-      "maxPrice": 39.91,
       "diff": 0
     },
     {
@@ -3544,6 +3019,27 @@
       "diff": 0
     },
     {
+      "key": "品胜typec数据线6a快充100w适用华为小米vivooppo荣耀mate70安卓88w66w充电线tpyec手机车载平板笔记本",
+      "label": "品胜type-c数据线6A超级快充100W适用华为小米vivoOPPO荣耀mate70安卓88W66W充电线tpyec手机车载平板笔记本",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 13.43,
+          "tao_id": "VrpDzARh6tw5Bd09DouvePFvtV-6RebxvRsvZROM5J2I2",
+          "_id": "6b1bbb591efc6dc7b54f9cf7",
+          "title": "品胜type-c数据线6A超级快充100W适用华为小米vivoOPPO荣耀mate70安卓88W66W充电线tpyec手机车载平板笔记本"
+        }
+      ],
+      "minPrice": 13.43,
+      "maxPrice": 13.43,
+      "diff": 0
+    },
+    {
       "key": "企鹅女装雪泡芙羽绒服2026冬季加厚户外保暖面包服情侣羽绒女外套",
       "label": "企鹅女装雪泡芙羽绒服2026冬季加厚户外保暖面包服情侣羽绒女外套",
       "platformCount": 1,
@@ -3554,14 +3050,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 421.44,
-          "tao_id": "75OnKR9S4t533vggwQt6NMUMtV-OqmzjwqU0xvm8zn3cX",
-          "_id": "6b1a77f81efc6dc7b5497fd9",
+          "price": 407.04,
+          "tao_id": "nnvBNQeuMt3jGk8yZJUAwrT0tP-OqmzjwqU0xvm8zn3cX",
+          "_id": "6b1cab301efc6dc7b554a29b",
           "title": "企鹅女装雪泡芙羽绒服2026冬季加厚户外保暖面包服情侣羽绒女外套"
         }
       ],
-      "minPrice": 421.44,
-      "maxPrice": 421.44,
+      "minPrice": 407.04,
+      "maxPrice": 407.04,
       "diff": 0
     },
     {
@@ -3628,48 +3124,6 @@
       "diff": 0
     },
     {
-      "key": "轻便双肩包女超轻减负户外登山旅游骑行背包通勤大容量防泼水书包",
-      "label": "轻便双肩包女超轻减负户外登山旅游骑行背包通勤大容量防泼水书包",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 45.9,
-          "tao_id": "zjMBr2GTetaVv54B0PFzkNcdt4-NO46KBOfnBAPz2nBhpW",
-          "_id": "6b1ba4631efc6dc7b54f345d",
-          "title": "轻便双肩包女超轻减负户外登山旅游骑行背包通勤大容量防泼水书包"
-        }
-      ],
-      "minPrice": 45.9,
-      "maxPrice": 45.9,
-      "diff": 0
-    },
-    {
-      "key": "轻便双肩包女户外旅游小书包男牛津布旅行女士登山大容量背包",
-      "label": "轻便双肩包女新款户外旅游小书包男牛津布旅行女士登山大容量背包",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 138,
-          "tao_id": "nBoD9r8fMt3jGAqkrAsA0mf0tP-mPamBQPh7aQBYa64TY9",
-          "_id": "6b1ba4641efc6dc7b54f34bb",
-          "title": "轻便双肩包女新款户外旅游小书包男牛津布旅行女士登山大容量背包"
-        }
-      ],
-      "minPrice": 138,
-      "maxPrice": 138,
-      "diff": 0
-    },
-    {
       "key": "轻便双肩包女士时尚运动登山大容量旅行包双肩背包男旅游书包",
       "label": "轻便双肩包女士新款时尚运动登山大容量旅行包双肩背包男旅游书包",
       "platformCount": 1,
@@ -3681,8 +3135,8 @@
         {
           "platform": "taobao",
           "price": 57.6,
-          "tao_id": "BoNeO42I6t85eJvXx8Cd35frte-Zr56pNrFAaRJaO4dTRy",
-          "_id": "6b1ba45e1efc6dc7b54f325a",
+          "tao_id": "Q5m6MeyUQtB0QYMb6pSWepTatQ-Zr56pNrFAaRJaO4dTRy",
+          "_id": "6b1cb4041efc6dc7b554cada",
           "title": "轻便双肩包女士新款时尚运动登山大容量旅行包双肩背包男旅游书包"
         }
       ],
@@ -3817,8 +3271,8 @@
       "diff": 0
     },
     {
-      "key": "瑞牌户外双肩包女旅游轻便高颜值大学生通勤书包防水运动背包2025",
-      "label": "瑞牌户外双肩包女旅游轻便高颜值大学生通勤书包防水运动背包2025",
+      "key": "锐步休闲双肩包男大容量出差旅行包背包通勤电脑包大学生书包",
+      "label": "锐步休闲双肩包男大容量出差旅行包背包通勤16寸电脑包大学生书包",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -3827,19 +3281,19 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 133,
-          "tao_id": "6PgabGQh8tGRvX74JYTVy6Cot3-y3awR23hA6G4wrORtyv",
-          "_id": "6b1ba46e1efc6dc7b54f383f",
-          "title": "瑞牌户外双肩包女旅游轻便高颜值大学生通勤书包防水运动背包2025"
+          "price": 159,
+          "tao_id": "d2mD92YhZt3vrM4ePdu2yQUet3-djdYPBjh0PAwxraNtWR",
+          "_id": "6b1cb4181efc6dc7b554d29d",
+          "title": "锐步休闲双肩包男大容量出差旅行包背包通勤16寸电脑包大学生书包"
         }
       ],
-      "minPrice": 133,
-      "maxPrice": 133,
+      "minPrice": 159,
+      "maxPrice": 159,
       "diff": 0
     },
     {
-      "key": "润滑油跑步机硅油通用皮带椭圆机健身器材保养机油家用真亿健",
-      "label": "润滑油跑步机硅油通用皮带椭圆机健身器材保养机油家用真特价亿健",
+      "key": "赛鲸al阅读桌学习桌床上折叠升降床上桌小桌子学生宝宝绘本阅读架",
+      "label": "赛鲸AL阅读桌学习桌床上折叠升降床上桌小桌子学生宝宝绘本阅读架",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -3848,14 +3302,56 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 9.96,
-          "tao_id": "bBV3e4ghgtoRNYmkN0hz2mtQt6-bXJm73XUbPRDPR0CWB",
-          "_id": "6b1bb5441efc6dc7b54f7f07",
-          "title": "润滑油跑步机硅油通用皮带椭圆机健身器材保养机油家用真特价亿健"
+          "price": 93.96,
+          "tao_id": "bVxmOOZHgtoRNaBwQnczjgFQt6-J5B6mP5hMJ8mVZMwiV",
+          "_id": "6b1cc7471efc6dc7b5552b7f",
+          "title": "赛鲸AL阅读桌学习桌床上折叠升降床上桌小桌子学生宝宝绘本阅读架"
         }
       ],
-      "minPrice": 9.96,
-      "maxPrice": 9.96,
+      "minPrice": 93.96,
+      "maxPrice": 93.96,
+      "diff": 0
+    },
+    {
+      "key": "闪魔适用vivoxfold6钢化膜xfold5手机膜软膜外屏fold3pro保护膜折叠屏fold外屏高清vivo全胶内外保护贴膜",
+      "label": "闪魔适用vivoxfold6钢化膜新款Xfold5手机膜软膜外屏fold3pro保护膜折叠屏fold外屏高清vivo全胶内外保护贴膜",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 18.9,
+          "tao_id": "p708Wgztxt6pvy7bvru5XeIptm-MP2RaWPhVkVwx277iRb",
+          "_id": "6b1cc7471efc6dc7b5552b7d",
+          "title": "闪魔适用vivoxfold6钢化膜新款Xfold5手机膜软膜外屏fold3pro保护膜折叠屏fold外屏高清vivo全胶内外保护贴膜"
+        }
+      ],
+      "minPrice": 18.9,
+      "maxPrice": 18.9,
+      "diff": 0
+    },
+    {
+      "key": "生日圣诞礼物toutou线条小狗男士钱包卡包收纳旅行护照夹女款情侣",
+      "label": "生日圣诞礼物TOUTOU线条小狗男士钱包卡包收纳旅行护照夹女款情侣",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 116.85,
+          "tao_id": "oV4QxzOSrtK9amB4XxS5dOCntN-0vGpwkvhBmbky48Qhx9",
+          "_id": "6b1cb40b1efc6dc7b554cd52",
+          "title": "生日圣诞礼物TOUTOU线条小狗男士钱包卡包收纳旅行护照夹女款情侣"
+        }
+      ],
+      "minPrice": 116.85,
+      "maxPrice": 116.85,
       "diff": 0
     },
     {
@@ -3922,8 +3418,8 @@
       "diff": 0
     },
     {
-      "key": "适配特步运动鞋垫透气减震zoom篮球跑步男女软底弹力冬季跑步鞋垫",
-      "label": "适配特步运动鞋垫透气减震zoom篮球跑步男女软底弹力冬季跑步鞋垫",
+      "key": "适用苹果手表iwatchs11s12液态硅胶s10高级苹果手表带iwatchs987运动腕带ultra4男女se3",
+      "label": "【亲肤硅胶款】适用苹果手表iwatchS11新款S12液态硅胶s10高级苹果手表带iwatchS9/8/7运动腕带ultra4男女se3",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -3932,14 +3428,35 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 16.8,
-          "tao_id": "ky6nvZaIYtaY7jkm4qIBDrHPtJ-pBam27BCR2qmJqgAUq",
-          "_id": "6b1bae0f1efc6dc7b54f633e",
-          "title": "适配特步运动鞋垫透气减震zoom篮球跑步男女软底弹力冬季跑步鞋垫"
+          "price": 34.1,
+          "tao_id": "y240ygNiRt2KGknZGWSrDOCvtA-gPVmqnPhpRox9knYCG",
+          "_id": "6b1cc7471efc6dc7b5552b7c",
+          "title": "【亲肤硅胶款】适用苹果手表iwatchS11新款S12液态硅胶s10高级苹果手表带iwatchS9/8/7运动腕带ultra4男女se3"
         }
       ],
-      "minPrice": 16.8,
-      "maxPrice": 16.8,
+      "minPrice": 34.1,
+      "maxPrice": 34.1,
+      "diff": 0
+    },
+    {
+      "key": "适用苹果duo18pro充电器充电线保护套40w快充苹果17pro17air防折断缠绕绳iphone161514通用数据线套ipad壳",
+      "label": "适用苹果duo/18Pro充电器充电线保护套40W快充苹果17Pro17Air防折断缠绕绳iPhone16/15/14通用数据线套iPad壳",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 8.62,
+          "tao_id": "dBA6g00hZt3vr90brxC2X2Iet3-9zAr5VzC53dx6RZyhXk",
+          "_id": "6b1cc7471efc6dc7b5552b7b",
+          "title": "适用苹果duo/18Pro充电器充电线保护套40W快充苹果17Pro17Air防折断缠绕绳iPhone16/15/14通用数据线套iPad壳"
+        }
+      ],
+      "minPrice": 8.62,
+      "maxPrice": 8.62,
       "diff": 0
     },
     {
@@ -4363,8 +3880,8 @@
       "diff": 0
     },
     {
-      "key": "手套男冬季保暖加绒加厚触屏户外跑步开车骑行防风防滑防水手套女",
-      "label": "手套男冬季保暖加绒加厚触屏户外跑步开车骑行防风防滑防水手套女",
+      "key": "手套儿童男孩骑行冬季保暖防寒加绒学生骑自行车青少年男童骑车冬",
+      "label": "手套儿童男孩骑行冬季保暖防寒加绒学生骑自行车青少年男童骑车冬",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -4373,14 +3890,35 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 21.66,
-          "tao_id": "v3452KbhZt67anOAZRU9pjH0te-v6nmKo6IAYVp9oXACQ",
-          "_id": "6b1bae101efc6dc7b54f6389",
-          "title": "手套男冬季保暖加绒加厚触屏户外跑步开车骑行防风防滑防水手套女"
+          "price": 32.22,
+          "tao_id": "bwk4ojwigtoRNqGwmrCzrQsQt6-GKQ6O5Kfr5dwwxAphG",
+          "_id": "6b1cbdaa1efc6dc7b554f80d",
+          "title": "手套儿童男孩骑行冬季保暖防寒加绒学生骑自行车青少年男童骑车冬"
         }
       ],
-      "minPrice": 21.66,
-      "maxPrice": 21.66,
+      "minPrice": 32.22,
+      "maxPrice": 32.22,
+      "diff": 0
+    },
+    {
+      "key": "书包背包双肩包2026高中生高颜值初中生轻便大容量电脑上课",
+      "label": "书包背包双肩包2026新款高中生高颜值初中生轻便大容量电脑上课",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 26.8,
+          "tao_id": "8o7kaNmunt9N5DeArXtOQbcbt8-y3awR23hADN7G38vcD",
+          "_id": "6b1cb40c1efc6dc7b554cdcc",
+          "title": "书包背包双肩包2026新款高中生高颜值初中生轻便大容量电脑上课"
+        }
+      ],
+      "minPrice": 26.8,
+      "maxPrice": 26.8,
       "diff": 0
     },
     {
@@ -4468,8 +4006,8 @@
       "diff": 0
     },
     {
-      "key": "双肩包旅行笔记本背包大容量通勤电脑包女大学生书包轻便",
-      "label": "双肩包旅行14寸笔记本背包大容量通勤电脑包16寸女大学生书包轻便",
+      "key": "双肩包大容量男士商务休闲旅行背包防水抗震减压学生电脑扩容书包",
+      "label": "双肩包大容量男士商务休闲旅行背包防水抗震减压学生电脑扩容书包",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -4478,14 +4016,161 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 43.1,
-          "tao_id": "vY3XjrUZt67aBxGkBi9pnU0te-D3qV9R3hPY2XpmexF65",
-          "_id": "6b1ba4641efc6dc7b54f3514",
-          "title": "双肩包旅行14寸笔记本背包大容量通勤电脑包16寸女大学生书包轻便"
+          "price": 19.8,
+          "tao_id": "64ADY3rI8tGRv3jd7XsV3Yiot3-POon6eOfO7dAxDgWFn",
+          "_id": "6b1cb4111efc6dc7b554cf97",
+          "title": "双肩包大容量男士商务休闲旅行背包防水抗震减压学生电脑扩容书包"
         }
       ],
-      "minPrice": 43.1,
-      "maxPrice": 43.1,
+      "minPrice": 19.8,
+      "maxPrice": 19.8,
+      "diff": 0
+    },
+    {
+      "key": "双肩包男大容量初中高生书包2025大学生旅游背包女电脑旅行包",
+      "label": "双肩包男大容量初中高生书包2025新款大学生旅游背包女电脑旅行包",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 56.9,
+          "tao_id": "djeYwYnhZt3vrM4P3rT2Avhet3-0vGpwkvhBZ8PxBp0Tn",
+          "_id": "6b1cb40b1efc6dc7b554cd70",
+          "title": "双肩包男大容量初中高生书包2025新款大学生旅游背包女电脑旅行包"
+        }
+      ],
+      "minPrice": 56.9,
+      "maxPrice": 56.9,
+      "diff": 0
+    },
+    {
+      "key": "双肩包男女高中初中学生书包大学生大容量小学生简约电脑旅行背包",
+      "label": "双肩包男女高中初中学生书包大学生大容量小学生简约电脑旅行背包",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 17.69,
+          "tao_id": "6wA3qz5I8tGRv3jBZeCVyWfot3-eQ9mM0QIzxQ9wxB2Uj",
+          "_id": "6b1cb40c1efc6dc7b554ce22",
+          "title": "双肩包男女高中初中学生书包大学生大容量小学生简约电脑旅行背包"
+        }
+      ],
+      "minPrice": 17.69,
+      "maxPrice": 17.69,
+      "diff": 0
+    },
+    {
+      "key": "双肩包男士大容量商务背包轻便旅游电脑出差初高中大学生书包",
+      "label": "双肩包男士大容量商务新款背包轻便旅游电脑出差初高中大学生书包",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 69,
+          "tao_id": "DK6VwqyuDt5Q7Np6xBuRXjcjtn-ANPdJqNCG6d8PvBcD",
+          "_id": "6b1cb4021efc6dc7b554ca59",
+          "title": "双肩包男士大容量商务新款背包轻便旅游电脑出差初高中大学生书包"
+        }
+      ],
+      "minPrice": 69,
+      "maxPrice": 69,
+      "diff": 0
+    },
+    {
+      "key": "双肩包男士大容量商务旅行包电脑背包登山包初中高中大学生书包新",
+      "label": "双肩包男士大容量商务旅行包电脑背包登山包初中高中大学生书包新",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 29.88,
+          "tao_id": "7BOJXPdT4t53wXr0Gdt6NNsMtV-Zr56pNrFAZYWWZomTq",
+          "_id": "6b1cb40c1efc6dc7b554ce7d",
+          "title": "双肩包男士大容量商务旅行包电脑背包登山包初中高中大学生书包新"
+        }
+      ],
+      "minPrice": 29.88,
+      "maxPrice": 29.88,
+      "diff": 0
+    },
+    {
+      "key": "双肩包男士简约百搭大容量电脑旅行背包女初中生高中大学生书包男",
+      "label": "双肩包男士简约百搭大容量电脑旅行背包女初中生高中大学生书包男",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 62.1,
+          "tao_id": "N4DNbABS5tG6vmJpJKiYjDIRtB-YJb6epJHBjND4pk6uR",
+          "_id": "6b1cb4061efc6dc7b554cbd0",
+          "title": "双肩包男士简约百搭大容量电脑旅行背包女初中生高中大学生书包男"
+        }
+      ],
+      "minPrice": 62.1,
+      "maxPrice": 62.1,
+      "diff": 0
+    },
+    {
+      "key": "双肩包女2026潮韩版百搭时尚软皮女士背包网红旅行书包女小包",
+      "label": "双肩包女2026新款潮韩版百搭时尚软皮女士背包网红旅行书包女小包",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 30.7,
+          "tao_id": "y8nQbR9iRt2KG6ey6PhrDWcvtA-Wqx6XwqUQo5NaXYOFm8",
+          "_id": "6b1cb4061efc6dc7b554cbb6",
+          "title": "双肩包女2026新款潮韩版百搭时尚软皮女士背包网红旅行书包女小包"
+        }
+      ],
+      "minPrice": 30.7,
+      "maxPrice": 30.7,
+      "diff": 0
+    },
+    {
+      "key": "双肩包女2026时尚百搭书包大容量轻便尼龙布极简耐磨旅行背包",
+      "label": "双肩包女2026新款时尚百搭书包大容量轻便尼龙布极简耐磨旅行背包",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 61.2,
+          "tao_id": "egbyAn8FDtdJNRAzxnf62aSzt0-GKQ6O5Kfq5m74GerUn",
+          "_id": "6b1cb40c1efc6dc7b554ce81",
+          "title": "双肩包女2026新款时尚百搭书包大容量轻便尼龙布极简耐磨旅行背包"
+        }
+      ],
+      "minPrice": 61.2,
+      "maxPrice": 61.2,
       "diff": 0
     },
     {
@@ -4500,13 +4185,34 @@
         {
           "platform": "taobao",
           "price": 49,
-          "tao_id": "Mv49geviKtXePyGowXCdAJiQtA-KqV6okqUjwVgZrnmcn",
-          "_id": "6b1ba45f1efc6dc7b54f3296",
+          "tao_id": "0yP5DY7h7t8bZM4xMAs6rvF2t6-KqV6okqUjwVgZrnmcn",
+          "_id": "6b1cb4051efc6dc7b554cb5e",
           "title": "双肩包女2026新款双肩背包时尚旅行小包时尚轻便牛津布百搭女包包"
         }
       ],
       "minPrice": 49,
       "maxPrice": 49,
+      "diff": 0
+    },
+    {
+      "key": "双肩包女士短途轻便大容量旅行背包户外旅游登山电脑包大学生书包",
+      "label": "双肩包女士短途轻便大容量旅行背包户外旅游登山电脑包大学生书包",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 65.55,
+          "tao_id": "4kyMe2kUgtNRmxbpxVFnv9cNtg-nJamVPJHxNq7QAxJFBb",
+          "_id": "6b1cb4061efc6dc7b554cb90",
+          "title": "双肩包女士短途轻便大容量旅行背包户外旅游登山电脑包大学生书包"
+        }
+      ],
+      "minPrice": 65.55,
+      "maxPrice": 65.55,
       "diff": 0
     },
     {
@@ -4521,8 +4227,8 @@
         {
           "platform": "taobao",
           "price": 30.7,
-          "tao_id": "3P0zvXKUAtYe89G50YHXN4u9tJ-88N7bv8FYZ9nk5gVuqx",
-          "_id": "6b1ba45f1efc6dc7b54f327e",
+          "tao_id": "kMOAzZmcYtaY7MK5MXiBDvuPtJ-88N7bv8FYZ9nk5gVuqx",
+          "_id": "6b1cb4051efc6dc7b554cb3f",
           "title": "双肩包女士新款韩版百搭潮牛津布妈妈背包时尚休闲大容量旅行书包"
         }
       ],
@@ -4531,8 +4237,8 @@
       "diff": 0
     },
     {
-      "key": "水晶公主皇冠头饰女十八岁生日新娘王冠女神高级感发箍儿童道具",
-      "label": "水晶公主皇冠头饰女十八岁生日新娘王冠女神高级感发箍儿童道具",
+      "key": "双肩包女士韩版牛津布小背包女士百搭时尚大容量帆布书包包",
+      "label": "双肩包女士新款韩版牛津布小背包女士百搭时尚大容量帆布书包包",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -4541,14 +4247,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 14.8,
-          "tao_id": "aWOnjXMuotMJk437pzUxMaujty-36GWN76I0mzm9V30IRB",
-          "_id": "6b1bc9771efc6dc7b54ff1c0",
-          "title": "水晶公主皇冠头饰女十八岁生日新娘王冠女神高级感发箍儿童道具"
+          "price": 29.9,
+          "tao_id": "NZYJ7k2u5tG6vmJyW0TYPPiRtB-MP2RaWPh4q4pjnANcRV",
+          "_id": "6b1cb40b1efc6dc7b554cd3a",
+          "title": "双肩包女士新款韩版牛津布小背包女士百搭时尚大容量帆布书包包"
         }
       ],
-      "minPrice": 14.8,
-      "maxPrice": 14.8,
+      "minPrice": 29.9,
+      "maxPrice": 29.9,
       "diff": 0
     },
     {
@@ -4573,6 +4279,69 @@
       "diff": 0
     },
     {
+      "key": "斯凯奇户外2026年秋冬季款云谷男鞋复古老爹鞋登山徒步运动跑步鞋",
+      "label": "斯凯奇户外2026年秋冬季款云谷男鞋复古老爹鞋登山徒步运动跑步鞋",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 210.55,
+          "tao_id": "gpMj7p0i3t2O4BzJAWsYMoFatr-v6nmKo6IBaAzwxZ7id6",
+          "_id": "6b1cb92b1efc6dc7b554e41f",
+          "title": "斯凯奇户外2026年秋冬季款云谷男鞋复古老爹鞋登山徒步运动跑步鞋"
+        }
+      ],
+      "minPrice": 210.55,
+      "maxPrice": 210.55,
+      "diff": 0
+    },
+    {
+      "key": "斯凯奇老爹鞋2026秋冬季女鞋低帮云朵泡芙透气休闲运动跑步鞋",
+      "label": "斯凯奇老爹鞋2026秋冬季新款女鞋低帮云朵泡芙透气休闲运动跑步鞋",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 254,
+          "tao_id": "VZJQopmh6tw5B9ZdDeHvKgcvtV-Xq83weqU0rVb0qjKHww",
+          "_id": "6b1cb8c41efc6dc7b554e0f7",
+          "title": "斯凯奇老爹鞋2026秋冬季新款女鞋低帮云朵泡芙透气休闲运动跑步鞋"
+        }
+      ],
+      "minPrice": 254,
+      "maxPrice": 254,
+      "diff": 0
+    },
+    {
+      "key": "斯凯奇女2026年秋冬季款足弓支撑健步鞋休闲运动减震回弹跑步鞋",
+      "label": "斯凯奇女2026年秋冬季款足弓支撑健步鞋休闲运动减震回弹跑步鞋",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 240.05,
+          "tao_id": "Odx5QoxCzt6nK5rkyPfVXWsMtJ-bXJm73XUvbn2pd0eiWD",
+          "_id": "6b1cb8c81efc6dc7b554e31c",
+          "title": "斯凯奇女2026年秋冬季款足弓支撑健步鞋休闲运动减震回弹跑步鞋"
+        }
+      ],
+      "minPrice": 240.05,
+      "maxPrice": 240.05,
+      "diff": 0
+    },
+    {
       "key": "斯凯奇运动鞋男士2026休闲鞋日常通勤百搭缓震休闲健步鞋",
       "label": "斯凯奇运动鞋男士2026新款休闲鞋日常通勤百搭缓震休闲健步鞋",
       "platformCount": 1,
@@ -4583,14 +4352,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 314,
-          "tao_id": "5rRkDgNsxtywx5RbwNiQAbIMtV-YJb6epJHjeMjGK7vSb",
-          "_id": "6b1bad541efc6dc7b54f5992",
+          "price": 294,
+          "tao_id": "x9ojQYoCktqaGPvaBXIRy8sAt9-YJb6epJHjeMjGK7vSb",
+          "_id": "6b1cb9321efc6dc7b554e874",
           "title": "斯凯奇运动鞋男士2026新款休闲鞋日常通勤百搭缓震休闲健步鞋"
         }
       ],
-      "minPrice": 314,
-      "maxPrice": 314,
+      "minPrice": 294,
+      "maxPrice": 294,
       "diff": 0
     },
     {
@@ -4738,27 +4507,6 @@
       ],
       "minPrice": 18.5,
       "maxPrice": 18.5,
-      "diff": 0
-    },
-    {
-      "key": "台式电脑主机拉杆箱收纳箱设备航空箱设备行李箱铝合金仪器箱定制",
-      "label": "台式电脑主机拉杆箱收纳箱设备航空箱设备行李箱铝合金仪器箱定制",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 192,
-          "tao_id": "qWZ33JF2t4OGye6oacDKwCWt0-Q0w6kp0sbwezy4J0hbj",
-          "_id": "6b1ba46c1efc6dc7b54f3703",
-          "title": "台式电脑主机拉杆箱收纳箱设备航空箱设备行李箱铝合金仪器箱定制"
-        }
-      ],
-      "minPrice": 192,
-      "maxPrice": 192,
       "diff": 0
     },
     {
@@ -4920,8 +4668,8 @@
         {
           "platform": "taobao",
           "price": 130,
-          "tao_id": "Ow04DGWCzt6nKrqw8vUVXdSMtJ-zDke3nDho94dBQVQhJX",
-          "_id": "6b1ba46c1efc6dc7b54f36a2",
+          "tao_id": "m3vOrzrTktJ7G6kb7GirV9iot3-zDke3nDho94dBQVQhJX",
+          "_id": "6b1cb4131efc6dc7b554d0b7",
           "title": "头层植鞣牛皮收纳盒真皮文玩核桃收纳包纯牛皮手工缝线高品质皮盒"
         }
       ],
@@ -4948,6 +4696,48 @@
       ],
       "minPrice": 128,
       "maxPrice": 128,
+      "diff": 0
+    },
+    {
+      "key": "兔耳朵双肩包蕾丝飞鸟君韩系ins风双肩痛包翻盖大容量蝴蝶结娃包",
+      "label": "兔耳朵双肩包蕾丝飞鸟君韩系ins风双肩痛包翻盖大容量蝴蝶结娃包",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 188,
+          "tao_id": "jD2RKJDU0tJ7arkngkcNDdCJte-36GWN76IXRA0YvakfR",
+          "_id": "6b1cb41a1efc6dc7b554d307",
+          "title": "兔耳朵双肩包蕾丝飞鸟君韩系ins风双肩痛包翻盖大容量蝴蝶结娃包"
+        }
+      ],
+      "minPrice": 188,
+      "maxPrice": 188,
+      "diff": 0
+    },
+    {
+      "key": "托特电脑包大容量女单肩手提笔记本大学生上班通勤好用包",
+      "label": "托特电脑包大容量女单肩手提14寸16寸笔记本大学生上班通勤好用包",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 139.9,
+          "tao_id": "XqW3PQeTGtXaMbABXMT0zkuBtg-v6nmKo6I893KvWBAFOQ",
+          "_id": "6b1cb40d1efc6dc7b554ceec",
+          "title": "托特电脑包大容量女单肩手提14寸16寸笔记本大学生上班通勤好用包"
+        }
+      ],
+      "minPrice": 139.9,
+      "maxPrice": 139.9,
       "diff": 0
     },
     {
@@ -5053,27 +4843,6 @@
       ],
       "minPrice": 18.9,
       "maxPrice": 18.9,
-      "diff": 0
-    },
-    {
-      "key": "王小卤鸡爪虎皮凤爪香辣卤虎皮鸡爪休闲零食解馋食品追剧小吃",
-      "label": "王小卤鸡爪虎皮凤爪香辣卤虎皮鸡爪500g休闲零食解馋食品追剧小吃",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 23.8,
-          "tao_id": "noJPb9yCMt3jGMj24AIAwrT0tP-Rge63NguVPRxk3vPcO",
-          "_id": "6b1bc50b1efc6dc7b54fdb7f",
-          "title": "王小卤鸡爪虎皮凤爪香辣卤虎皮鸡爪500g休闲零食解馋食品追剧小吃"
-        }
-      ],
-      "minPrice": 23.8,
-      "maxPrice": 23.8,
       "diff": 0
     },
     {
@@ -5319,8 +5088,8 @@
         {
           "platform": "taobao",
           "price": 5.8,
-          "tao_id": "6vQgRRWs8tGRRrnG7WsVyjsot3-MP2RaWPhV4RGxMm7URJ",
-          "_id": "6b1a63bc1efc6dc7b548f427",
+          "tao_id": "XMJo57wFGtXaMbYxaNT0zPuBtg-MP2RaWPhV4RGxMm7URJ",
+          "_id": "6b1cb2701efc6dc7b554c48f",
           "title": "鲜朗低温烘焙猫粮天然无谷幼猫成猫蓝猫全阶段专用试吃装"
         }
       ],
@@ -5347,6 +5116,48 @@
       ],
       "minPrice": 28499,
       "maxPrice": 28499,
+      "diff": 0
+    },
+    {
+      "key": "小天才电话手表旗舰z9z10z11z6pro少年版闪扣表带适用z系列q系列d",
+      "label": "小天才电话手表旗舰Z9Z10Z11Z6pro少年版闪扣表带适用Z系列Q系列D",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 31.7,
+          "tao_id": "ryVY77yfOtVeGdxpBZhKnmSqtZ-26GApP6IMVjngewbS3B",
+          "_id": "6b1cc7471efc6dc7b5552b86",
+          "title": "小天才电话手表旗舰Z9Z10Z11Z6pro少年版闪扣表带适用Z系列Q系列D"
+        }
+      ],
+      "minPrice": 31.7,
+      "maxPrice": 31.7,
+      "diff": 0
+    },
+    {
+      "key": "小型化妆箱轻便迷你2026女手提收纳箱旅行登机耐用子母箱",
+      "label": "14寸小型化妆箱轻便迷你2026新款女手提收纳箱旅行登机耐用子母箱",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 38,
+          "tao_id": "djnPxnZCZt3vrM4W4oF2y6Uet3-9zAr5VzC585Mx3mrFR",
+          "_id": "6b1cb4091efc6dc7b554cc8f",
+          "title": "14寸小型化妆箱轻便迷你2026新款女手提收纳箱旅行登机耐用子母箱"
+        }
+      ],
+      "minPrice": 38,
+      "maxPrice": 38,
       "diff": 0
     },
     {
@@ -5455,8 +5266,8 @@
       "diff": 0
     },
     {
-      "key": "旭平满天星网球手链简约通勤包镶时髦轻奢设计感手饰",
-      "label": "旭平【浪漫泡泡】满天星网球手链简约通勤包镶时髦轻奢设计感手饰",
+      "key": "意尔康运动鞋男鞋秋冬季加绒棉靴爸爸中老年人防滑防寒雪地登山鞋",
+      "label": "意尔康运动鞋男鞋秋冬季加绒棉靴爸爸中老年人防滑防寒雪地登山鞋",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -5465,14 +5276,35 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 38.5,
-          "tao_id": "VJPM9mNS6tw5BAKnrJtvKMivtV-k3mDd03hRMOwR7Pbh52",
-          "_id": "6b1bc9771efc6dc7b54ff1bb",
-          "title": "旭平【浪漫泡泡】满天星网球手链简约通勤包镶时髦轻奢设计感手饰"
+          "price": 183,
+          "tao_id": "drYZwb0IZt3vroGZ3Pt2Avhet3-oKjmO7KfBjpkbzy2IJz",
+          "_id": "6b1cb92d1efc6dc7b554e5f8",
+          "title": "意尔康运动鞋男鞋秋冬季加绒棉靴爸爸中老年人防滑防寒雪地登山鞋"
         }
       ],
-      "minPrice": 38.5,
-      "maxPrice": 38.5,
+      "minPrice": 183,
+      "maxPrice": 183,
+      "diff": 0
+    },
+    {
+      "key": "英伦复古双肩包女2026时尚百搭单肩斜挎包高级感手提学生背包",
+      "label": "英伦复古双肩包女2026新款时尚百搭单肩斜挎包高级感手提学生背包",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 37.7,
+          "tao_id": "GKX6d62F8tYkMyxZYMT6RpiQtJ-9zAr5VzCO6Y3YjGoIrQ",
+          "_id": "6b1cb40c1efc6dc7b554ce7b",
+          "title": "英伦复古双肩包女2026新款时尚百搭单肩斜挎包高级感手提学生背包"
+        }
+      ],
+      "minPrice": 37.7,
+      "maxPrice": 37.7,
       "diff": 0
     },
     {
@@ -5560,6 +5392,27 @@
       "diff": 0
     },
     {
+      "key": "羽绒服男女短款冬外套骨折易穿脱衣服手臂打石膏拉链侧开袖",
+      "label": "羽绒服男女短款冬外套骨折易穿脱衣服手臂打石膏拉链侧开袖",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 305,
+          "tao_id": "5AkZ3MNuxtywxnxeO4hQAKtMtV-NO46KBOfz2Da9wqeS2",
+          "_id": "6b1caf9f1efc6dc7b554b628",
+          "title": "羽绒服男女短款冬外套骨折易穿脱衣服手臂打石膏拉链侧开袖"
+        }
+      ],
+      "minPrice": 305,
+      "maxPrice": 305,
+      "diff": 0
+    },
+    {
       "key": "原本记忆平江豆干湖南特产香辣豆腐干零食",
       "label": "【所有女生直播间】原本记忆平江豆干245g湖南特产香辣豆腐干零食",
       "platformCount": 1,
@@ -5581,8 +5434,8 @@
       "diff": 0
     },
     {
-      "key": "运动鞋垫男减震吸汗防臭透气poron加厚高弹篮球缓震aj1气垫超软女",
-      "label": "运动鞋垫男减震吸汗防臭透气poron加厚高弹篮球缓震aj1气垫超软女",
+      "key": "运动鞋垫加厚柔软舒适透气吸汗防臭男女运动篮球减震皮鞋鞋垫夏秋",
+      "label": "运动鞋垫加厚柔软舒适透气吸汗防臭男女运动篮球减震皮鞋鞋垫夏秋",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -5591,14 +5444,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 33.4,
-          "tao_id": "wwmq3NmugtDXvayOnQU3ddTbtd-6RebxvRsvrZqjaYyhKm",
-          "_id": "6b1bae071efc6dc7b54f61d2",
-          "title": "运动鞋垫男减震吸汗防臭透气poron加厚高弹篮球缓震aj1气垫超软女"
+          "price": 2.68,
+          "tao_id": "jxdXpVu0tJ7a2gPBvFNowtJte-OqmzjwqUZgNNmpjOu8Z",
+          "_id": "6b1cbda51efc6dc7b554f678",
+          "title": "运动鞋垫加厚柔软舒适透气吸汗防臭男女运动篮球减震皮鞋鞋垫夏秋"
         }
       ],
-      "minPrice": 33.4,
-      "maxPrice": 33.4,
+      "minPrice": 2.68,
+      "maxPrice": 2.68,
       "diff": 0
     },
     {
@@ -5613,8 +5466,8 @@
         {
           "platform": "taobao",
           "price": 11.08,
-          "tao_id": "DrQekG9iDt5Q7ROx0KuR20Hjtn-KqV6okqUwZppNpBQC63",
-          "_id": "6b1bae101efc6dc7b54f6376",
+          "tao_id": "9gZZGpXiBtODPv8prQcZKkSQt6-KqV6okqUwZppNpBQC63",
+          "_id": "6b1cbdaa1efc6dc7b554f7bf",
           "title": "运动鞋垫男女士透气除防臭吸汗减震舒适软鞋垫加厚皮鞋垫秋冬季"
         }
       ],
@@ -5634,8 +5487,8 @@
         {
           "platform": "taobao",
           "price": 5.9,
-          "tao_id": "6bkZrnNh8tGRvmBO4YIVy9hot3-djdYPBjhna3KGqqwcP",
-          "_id": "6b1bae0f1efc6dc7b54f6324",
+          "tao_id": "M033qWjUKtXePO3ARwidA8iQtA-djdYPBjhna3KGqqwcP",
+          "_id": "6b1cbdaa1efc6dc7b554f799",
           "title": "运动鞋垫男士女款吸汗女士防臭踩屎感软底舒适透气减震跑步鞋垫子"
         }
       ],
@@ -5644,8 +5497,8 @@
       "diff": 0
     },
     {
-      "key": "运动鞋垫女男款吸汗防臭足弓支撑久站不累脚气垫减震乳胶软底舒适",
-      "label": "运动鞋垫女男款吸汗防臭足弓支撑久站不累脚气垫减震乳胶软底舒适",
+      "key": "运动鞋后跟磨损修复防磨贴脚后垫内破洞修补自粘补丁布内衬补鞋贴",
+      "label": "运动鞋后跟磨损修复防磨贴脚后垫内破洞修补自粘补丁布内衬补鞋贴",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -5654,56 +5507,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 9.8,
-          "tao_id": "ma3Jq8gFktJ7GvBDOZCrDvsot3-GKQ6O5KfqX2XmWR5unG",
-          "_id": "6b1bae081efc6dc7b54f6296",
-          "title": "运动鞋垫女男款吸汗防臭足弓支撑久站不累脚气垫减震乳胶软底舒适"
+          "price": 4.93,
+          "tao_id": "5rmQ44mHxtywxWwZKqSQAbIMtV-9zAr5VzCOobWqX3ZFQ",
+          "_id": "6b1cbdb11efc6dc7b554fa37",
+          "title": "运动鞋后跟磨损修复防磨贴脚后垫内破洞修补自粘补丁布内衬补鞋贴"
         }
       ],
-      "minPrice": 9.8,
-      "maxPrice": 9.8,
-      "diff": 0
-    },
-    {
-      "key": "运动鞋垫透气减震加厚高弹减震吸汗足弓支撑男女款跑步羽毛球鞋垫",
-      "label": "运动鞋垫透气减震加厚高弹减震吸汗足弓支撑男女款跑步羽毛球鞋垫",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 8.71,
-          "tao_id": "pdOj6Ojhxt6pvYq9rBU5XnSptm-7np58WnsORk3aY93f04",
-          "_id": "6b1bae111efc6dc7b54f6456",
-          "title": "运动鞋垫透气减震加厚高弹减震吸汗足弓支撑男女款跑步羽毛球鞋垫"
-        }
-      ],
-      "minPrice": 8.71,
-      "maxPrice": 8.71,
-      "diff": 0
-    },
-    {
-      "key": "运动鞋后跟磨损修复破洞修补防磨贴脚后垫内自粘补丁布内衬补鞋贴",
-      "label": "运动鞋后跟磨损修复破洞修补防磨贴脚后垫内自粘补丁布内衬补鞋贴",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 9.8,
-          "tao_id": "75vjPnGs4t53wK0vNbf68juMtV-ANPdJqNCK0dAR3BAiDz",
-          "_id": "6b1bae0f1efc6dc7b54f62e5",
-          "title": "运动鞋后跟磨损修复破洞修补防磨贴脚后垫内自粘补丁布内衬补鞋贴"
-        }
-      ],
-      "minPrice": 9.8,
-      "maxPrice": 9.8,
+      "minPrice": 4.93,
+      "maxPrice": 4.93,
       "diff": 0
     },
     {
@@ -5718,8 +5529,8 @@
         {
           "platform": "taobao",
           "price": 9.8,
-          "tao_id": "9zwyYGNTBtODPBXKdmIZOJFQt6-GKQ6O5KfrVAyGwomU9",
-          "_id": "6b1badff1efc6dc7b54f5ee4",
+          "tao_id": "o75qrZDhrtK9avbN3nf5dOCntN-GKQ6O5KfrVAyGwomU9",
+          "_id": "6b1cbda31efc6dc7b554f600",
           "title": "运动鞋后跟磨损修复破洞修补防磨贴内衬补鞋贴脚后垫跟内自粘补丁"
         }
       ],
@@ -5738,14 +5549,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 3.9,
-          "tao_id": "3jqJOgBtAtYe8Jq6BQsXeVh9tJ-Xq83weqU0mppbgM6sw",
-          "_id": "6b1bae031efc6dc7b54f607d",
+          "price": 8.9,
+          "tao_id": "p4473BUxt6pvOpPvgh5XKuptm-J5B6mP5hanB7P0YVtv2",
+          "_id": "6b1cbdb01efc6dc7b554f970",
           "title": "运动鞋头自粘补丁网面补鞋贴鞋面破损修补修鞋内衬鞋子破补洞修复"
         }
       ],
-      "minPrice": 3.9,
-      "maxPrice": 3.9,
+      "minPrice": 8.9,
+      "maxPrice": 8.9,
       "diff": 0
     },
     {
@@ -5760,8 +5571,8 @@
         {
           "platform": "taobao",
           "price": 14.7,
-          "tao_id": "bewROkzugtoRNYZr36tzrQsQt6-GKQ6O5KfqqAoxapptnj",
-          "_id": "6b1bae081efc6dc7b54f6228",
+          "tao_id": "2eJ9YpjhotgVAbyM9NU68BUDtD-GKQ6O5KfqqAoxapptnj",
+          "_id": "6b1cbdaa1efc6dc7b554f7ff",
           "title": "运动鞋鞋子大了一码磨脚后跟贴防掉跟鞋大改小神器缩鞋码偏大调节"
         }
       ],
@@ -5830,27 +5641,6 @@
       ],
       "minPrice": 15268.63,
       "maxPrice": 15268.63,
-      "diff": 0
-    },
-    {
-      "key": "折叠发箍女2024便携洗脸可伸缩头箍外出旅行防滑压发碎发发捆",
-      "label": "折叠发箍女2024新款便携洗脸可伸缩头箍外出旅行防滑压发碎发发捆",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 2.9,
-          "tao_id": "52wg8V0ixtywxJd4bOhQeasMtV-GKQ6O5Kfq0JWw3zYhnP",
-          "_id": "6b1bc9771efc6dc7b54ff1b8",
-          "title": "折叠发箍女2024新款便携洗脸可伸缩头箍外出旅行防滑压发碎发发捆"
-        }
-      ],
-      "minPrice": 2.9,
-      "maxPrice": 2.9,
       "diff": 0
     },
     {
@@ -6043,8 +5833,8 @@
       "diff": 0
     },
     {
-      "key": "足弓支撑运动鞋垫男女久站不累防臭气垫减震扁平足ox型腿直腿神器",
-      "label": "足弓支撑运动鞋垫男女久站不累防臭气垫减震扁平足OX型腿直腿神器",
+      "key": "足弓支撑鞋垫运动缓震男女石墨烯吸汗防臭抗菌高弹跑步不累脚zf",
+      "label": "足弓支撑鞋垫运动缓震男女石墨烯吸汗防臭抗菌高弹跑步不累脚ZF",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -6053,14 +5843,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 15.8,
-          "tao_id": "PZn0od0T3t6aj72vyQUxZwiPt6-5nw8Wqns67eB2YydhNB",
-          "_id": "6b1bae081efc6dc7b54f61e7",
-          "title": "足弓支撑运动鞋垫男女久站不累防臭气垫减震扁平足OX型腿直腿神器"
+          "price": 19.9,
+          "tao_id": "OZDkqwizt6nK5n6ZDUVRJSMtJ-YJb6epJHjGo6mdVMiRA",
+          "_id": "6b1cbdb31efc6dc7b554fb84",
+          "title": "足弓支撑鞋垫运动缓震男女石墨烯吸汗防臭抗菌高弹跑步不累脚ZF"
         }
       ],
-      "minPrice": 15.8,
-      "maxPrice": 15.8,
+      "minPrice": 19.9,
+      "maxPrice": 19.9,
       "diff": 0
     },
     {
@@ -6232,8 +6022,8 @@
       "diff": 0
     },
     {
-      "key": "cuisee崔氏老花系列微笑包旅行包手提大容量无性别通勤斜跨包包",
-      "label": "Cuisee/崔氏老花系列微笑包旅行包手提大容量无性别通勤斜跨包包",
+      "key": "cr1220汽车钥匙遥控器电池cr1220适用于亚悦达手表计算器起智能电子遥控器汽车钥匙单反1220圆形钮扣电池3v锂",
+      "label": "CR1220汽车钥匙遥控器电池cr1220适用于亚悦达手表计算器起智能电子遥控器汽车钥匙单反1220圆形钮扣电池3v锂",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -6242,35 +6032,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 1690,
-          "tao_id": "DAPqvAxHDt5Q7AXvKeHR2PTjtn-oKjmO7KfeemK9O5DHJA",
-          "_id": "6b1b5e151efc6dc7b54e0cf2",
-          "title": "Cuisee/崔氏老花系列微笑包旅行包手提大容量无性别通勤斜跨包包"
+          "price": 5.19,
+          "tao_id": "gNrmoods3t2O43q6kKCY8kIatr-v6nmKo6I89Rv5qg7HOR",
+          "_id": "6b1cc7471efc6dc7b5552b83",
+          "title": "CR1220汽车钥匙遥控器电池cr1220适用于亚悦达手表计算器起智能电子遥控器汽车钥匙单反1220圆形钮扣电池3v锂"
         }
       ],
-      "minPrice": 1690,
-      "maxPrice": 1690,
-      "diff": 0
-    },
-    {
-      "key": "cuisee崔氏随意机车吐司包老花包休闲通勤大容量腋下包包",
-      "label": "Cuisee/崔氏新款随意机车吐司包老花包休闲通勤大容量腋下包包",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 1790,
-          "tao_id": "X4ya7YvTGtXaM3PD2Gu0zySBtg-88N7bv8F5GGJw0d8CA",
-          "_id": "6b1b5e181efc6dc7b54e0e60",
-          "title": "Cuisee/崔氏新款随意机车吐司包老花包休闲通勤大容量腋下包包"
-        }
-      ],
-      "minPrice": 1790,
-      "maxPrice": 1790,
+      "minPrice": 5.19,
+      "maxPrice": 5.19,
       "diff": 0
     },
     {
@@ -6369,8 +6138,8 @@
         {
           "platform": "taobao",
           "price": 9399,
-          "tao_id": "9Ae6YGjSBtODPBNJYkiZWYhQt6-OqmzjwqUZB5wDYwGU8X",
-          "_id": "6b1bb2731efc6dc7b54f71a4",
+          "tao_id": "oVPdY6WUrtK9avNzaZS56vSntN-OqmzjwqUZB5wDYwGU8X",
+          "_id": "6b1cc2171efc6dc7b555059d",
           "title": "【顺买】EviDenS de Beauté伊菲丹第二代超级面膜JOUR*1.5mL×3"
         }
       ],
@@ -6411,8 +6180,8 @@
         {
           "platform": "taobao",
           "price": 99,
-          "tao_id": "kYyvdj2sYtaY7vjp5BCBD5CPtJ-7np58WnsOjBw0ZNWCVQ",
-          "_id": "6b1b59ac1efc6dc7b54e011c",
+          "tao_id": "4OgDdWpUgtNRmxme7Rhn3gsNtg-7np58WnsOjBw0ZNWCVQ",
+          "_id": "6b1caf9f1efc6dc7b554b642",
           "title": "FOG DUNK加厚立领棉服男女冬季夹克保暖情侣棉袄美式棉衣外套"
         }
       ],
@@ -6463,6 +6232,48 @@
       "diff": 0
     },
     {
+      "key": "hm女装t恤夏季时尚洋气内搭休闲圆领修身短袖简约风t恤1260200",
+      "label": "HM女装T恤夏季时尚洋气内搭休闲圆领修身短袖简约风T恤1260200",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 43.1,
+          "tao_id": "mY4xMAriktJ7GOBqvatrV4fot3-jG4oQqGiXzNv9VOyHzn",
+          "_id": "6b1b9f4c1efc6dc7b54f1f81",
+          "title": "HM女装T恤夏季时尚洋气内搭休闲圆领修身短袖简约风T恤1260200"
+        }
+      ],
+      "minPrice": 43.1,
+      "maxPrice": 43.1,
+      "diff": 0
+    },
+    {
+      "key": "jundali苹果取卡针手机sim取卡器通用多功能iphone华为荣耀vivo耳机清洁刷防丢钥匙圈随身合金细针头",
+      "label": "JUNDALI苹果取卡针手机SIM取卡器通用多功能iphone华为荣耀vivo耳机清洁刷防丢钥匙圈随身合金细针头旗舰店",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 5.12,
+          "tao_id": "QWP6oojiQtB0QDjNp6IWOPhatQ-VrW6v9rFQzoNRr0nFgy",
+          "_id": "6b1cc7471efc6dc7b5552b82",
+          "title": "JUNDALI苹果取卡针手机SIM取卡器通用多功能iphone华为荣耀vivo耳机清洁刷防丢钥匙圈随身合金细针头旗舰店"
+        }
+      ],
+      "minPrice": 5.12,
+      "maxPrice": 5.12,
+      "diff": 0
+    },
+    {
       "key": "kissport弹射益生菌含片无糖清口果味薄荷糖口香糖维c零食",
       "label": "kissport弹射益生菌含片无糖清口果味薄荷糖口香糖维c零食",
       "platformCount": 1,
@@ -6494,14 +6305,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 274,
-          "tao_id": "pA84QwySxt6pvWKQ8VI5XnSptm-aR065jRsj5RqDowMtN",
-          "_id": "6b1ba4601efc6dc7b54f3317",
+          "price": 254,
+          "tao_id": "X8KpQBzIGtXaMbAwAWT02auBtg-aR065jRsj5RqDowMtN",
+          "_id": "6b1cb4071efc6dc7b554cc1e",
           "title": "Léanfier南风 高端系列栖芮托特包包女大容量老花通勤单肩斜挎包"
         }
       ],
-      "minPrice": 274,
-      "maxPrice": 274,
+      "minPrice": 254,
+      "maxPrice": 254,
       "diff": 0
     },
     {
@@ -6631,6 +6442,27 @@
       "diff": 0
     },
     {
+      "key": "mikihouse日本制学步鞋男童女宝宝稳步鞋刺绣爆炸头小黑鞋doubleb",
+      "label": "MIKIHOUSE日本制学步鞋男童女宝宝稳步鞋刺绣爆炸头小黑鞋DoubleB",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 1114,
+          "tao_id": "y2yKRk3hRt2KG6YBgRUrD8HvtA-KqV6okqUjZgq96DmH5",
+          "_id": "6b1cb2771efc6dc7b554c5f0",
+          "title": "MIKIHOUSE日本制学步鞋男童女宝宝稳步鞋刺绣爆炸头小黑鞋DoubleB"
+        }
+      ],
+      "minPrice": 1114,
+      "maxPrice": 1114,
+      "diff": 0
+    },
+    {
       "key": "my鸭绒服百搭时尚宽松保暖羽绒服秋冬男女户外通勤外套dfl",
       "label": "MY鸭绒服百搭时尚宽松保暖羽绒服秋冬男女同款户外通勤外套DFL",
       "platformCount": 1,
@@ -6642,8 +6474,8 @@
         {
           "platform": "taobao",
           "price": 179.9,
-          "tao_id": "vaYjgkKIZt67a0n0b8U9pJs0te-oKjmO7KfeQvvb83DhJX",
-          "_id": "6b1b59a91efc6dc7b54dff43",
+          "tao_id": "gOokoDyf3t2O4V4KVRtY8xUatr-oKjmO7KfeQvvb83DhJX",
+          "_id": "6b1caf9c1efc6dc7b554b389",
           "title": "MY鸭绒服百搭时尚宽松保暖羽绒服秋冬男女同款户外通勤外套DFL"
         }
       ],
@@ -6673,6 +6505,48 @@
       "diff": 0
     },
     {
+      "key": "ponchioe半高领德绒打底衫男秋季长袖t恤高级感美式卫衣",
+      "label": "[两件装]ponchioe半高领德绒打底衫男秋季长袖t恤高级感美式卫衣",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 79,
+          "tao_id": "rwAeezgSOtVeGnGWGaUKn8FqtZ-mPamBQPhjP0omGvyiYe",
+          "_id": "6b1caf971efc6dc7b554b2d3",
+          "title": "[两件装]ponchioe半高领德绒打底衫男秋季长袖t恤高级感美式卫衣"
+        }
+      ],
+      "minPrice": 79,
+      "maxPrice": 79,
+      "diff": 0
+    },
+    {
+      "key": "ponchioe夹克外套男女三合一可拆卸外套秋冬季户外防风防水登山服",
+      "label": "ponchioe夹克外套男女三合一可拆卸外套秋冬季户外防风防水登山服",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 99,
+          "tao_id": "W8oOoydCot2ByxyOxztX6rUQta-Zr56pNrFRevAdBrKiR",
+          "_id": "6b1caf9c1efc6dc7b554b3c3",
+          "title": "ponchioe夹克外套男女三合一可拆卸外套秋冬季户外防风防水登山服"
+        }
+      ],
+      "minPrice": 99,
+      "maxPrice": 99,
+      "diff": 0
+    },
+    {
       "key": "rnw面霜保湿滋润补水女修复干皮紧致抗皱抗氧大白罐提亮男保湿霜",
       "label": "RNW面霜保湿滋润补水女修复干皮紧致抗皱抗氧大白罐提亮男保湿霜",
       "platformCount": 1,
@@ -6694,8 +6568,8 @@
       "diff": 0
     },
     {
-      "key": "s999纯银耳钉女2026小巧耳环睡觉免摘养耳洞耳饰耳骨钉",
-      "label": "s999纯银耳钉女2026新款爆款小巧耳环睡觉免摘养耳洞耳饰耳骨钉",
+      "key": "skechers斯凯奇云野鞋秋冬季女鞋跑步鞋厚底增高休闲运动户外登山",
+      "label": "Skechers斯凯奇云野鞋秋冬季女鞋跑步鞋厚底增高休闲运动户外登山",
       "platformCount": 1,
       "comparable": false,
       "platforms": [
@@ -6704,14 +6578,35 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 8.79,
-          "tao_id": "gravnKXs3t2O4RrnxpfYq7Satr-aR065jRsd3We97wNfz",
-          "_id": "6b1bc9771efc6dc7b54ff1bc",
-          "title": "s999纯银耳钉女2026新款爆款小巧耳环睡觉免摘养耳洞耳饰耳骨钉"
+          "price": 274,
+          "tao_id": "KVwxPJvi3toVexymgbtOwZtJtW-Q0w6kp0sby5JeQzYIbe",
+          "_id": "6b1cb8c61efc6dc7b554e29c",
+          "title": "Skechers斯凯奇云野鞋秋冬季女鞋跑步鞋厚底增高休闲运动户外登山"
         }
       ],
-      "minPrice": 8.79,
-      "maxPrice": 8.79,
+      "minPrice": 274,
+      "maxPrice": 274,
+      "diff": 0
+    },
+    {
+      "key": "tagi.《塔皮星》想象海滩护照夹卡包收纳彩格纹手提便携生日礼物",
+      "label": "Tagi.《塔皮星》想象海滩护照夹卡包收纳彩格纹手提便携生日礼物",
+      "platformCount": 1,
+      "comparable": false,
+      "platforms": [
+        "taobao"
+      ],
+      "offers": [
+        {
+          "platform": "taobao",
+          "price": 113,
+          "tao_id": "APDkBnDszt4XgoAYAZc87Qfvtn-Rge63NguVY0YYzdAi6X",
+          "_id": "6b1cb4071efc6dc7b554cc1a",
+          "title": "Tagi.《塔皮星》想象海滩护照夹卡包收纳彩格纹手提便携生日礼物"
+        }
+      ],
+      "minPrice": 113,
+      "maxPrice": 113,
       "diff": 0
     },
     {
@@ -6757,27 +6652,6 @@
       "diff": 0
     },
     {
-      "key": "typec充电线fivi适用华为小米oppovivo荣耀mate120w快充数据线100w88w66w闪安卓充typc手机6a笔记本",
-      "label": "type-c充电线FIVI适用华为小米OPPOvivo荣耀mate120W超级快充数据线100w88w66w闪安卓充typc手机6A笔记本2米",
-      "platformCount": 1,
-      "comparable": false,
-      "platforms": [
-        "taobao"
-      ],
-      "offers": [
-        {
-          "platform": "taobao",
-          "price": 25.8,
-          "tao_id": "YNoa75xIptX49vArYOTKegi2t6-v6nmKo6I8Onaqy7XuO",
-          "_id": "6b1b750b1efc6dc7b54e694c",
-          "title": "type-c充电线FIVI适用华为小米OPPOvivo荣耀mate120W超级快充数据线100w88w66w闪安卓充typc手机6A笔记本2米"
-        }
-      ],
-      "minPrice": 25.8,
-      "maxPrice": 25.8,
-      "diff": 0
-    },
-    {
       "key": "ugg冬季女士时尚舒适纯色平底保暖茸茸短靴懒人毛毛鞋1158224",
       "label": "UGG冬季女士时尚舒适纯色平底保暖茸茸短靴懒人毛毛鞋 1158224",
       "platformCount": 1,
@@ -6788,14 +6662,14 @@
       "offers": [
         {
           "platform": "taobao",
-          "price": 809,
-          "tao_id": "ndKYVgVfMt3jGAaPPqcAgmu0tP-rXaYmPXUMnG80O6Wtk",
-          "_id": "6b1ba8d31efc6dc7b54f4330",
+          "price": 789,
+          "tao_id": "R9r3aK8iZtjJ2wpjd3skvXTMt6-rXaYmPXUMnG80O6Wtk",
+          "_id": "6b1cb8b81efc6dc7b554dd67",
           "title": "UGG冬季女士时尚舒适纯色平底保暖茸茸短靴懒人毛毛鞋 1158224"
         }
       ],
-      "minPrice": 809,
-      "maxPrice": 809,
+      "minPrice": 789,
+      "maxPrice": 789,
       "diff": 0
     }
   ]

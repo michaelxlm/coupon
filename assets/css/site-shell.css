@@ -103,7 +103,7 @@ footer.ss-footer {
 .ss-footer a:hover,
 .ss-footer a:focus-visible { color: var(--ss-brand) !important; text-decoration: underline !important; }
 .ss-footer ul { list-style: none !important; margin: 0 !important; padding: 0 !important; }
-.ss-footer h2, .ss-footer h3, .ss-footer h4 { margin: 0 !important; font-weight: 650 !important; color: var(--ss-fg) !important; }
+.ss-footer h2, .ss-footer h3, .ss-footer h4 { margin: 0 !important; font-weight: 600 !important; color: var(--ss-fg) !important; }
 
 .ss-wrap {
   max-width: var(--ss-maxw);
@@ -119,12 +119,12 @@ footer.ss-footer {
 .ss-related > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px !important; }
 .ss-related li { min-width: 0; }
 .ss-related li a {
-  display: block; height: 100%; padding: 14px 16px;
+  display: block; height: 100%; padding: 12px 16px;
   border: 1px solid var(--ss-line) !important; border-radius: var(--ss-radius);
   background: var(--ss-surface) !important; box-shadow: var(--ss-shadow);
-  transition: border-color 200ms ease, transform 200ms ease;
+  transition: border-color 200ms ease;
 }
-.ss-related li a:hover { border-color: var(--ss-brand) !important; transform: translateY(-2px); }
+.ss-related li a:hover { border-color: var(--ss-brand) !important; }
 .ss-related strong { display: block; font-size: 15px; color: var(--ss-fg) !important; }
 .ss-related span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.55; color: var(--ss-muted) !important; }
 .ss-related em { display: block; margin-top: 8px; font-size: 12px; font-style: normal; color: var(--ss-brand) !important; }
@@ -137,8 +137,8 @@ footer.ss-footer {
 .ss-contact { margin-top: 12px !important; }
 .ss-contact span { display: block; font-size: 12px; color: var(--ss-muted) !important; }
 .ss-contact a { color: var(--ss-brand) !important; }
-.ss-col ul { display: grid; gap: 6px; }
-.ss-col ul.ss-sister { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; }
+.ss-col ul { display: grid; gap: 8px; }
+.ss-col ul.ss-sister { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
 .ss-col li { font-size: 13px; line-height: 1.6; }
 .ss-col li a { color: var(--ss-muted) !important; }
 
@@ -157,7 +157,7 @@ footer.ss-footer {
 /* 采集/第三方信息免责声明：仅配置了 site.disclaimer 的站点输出 */
 .ss-disclaimer {
   margin: 20px 0 0 !important;
-  padding: 10px 12px;
+  padding: 12px;
   border: 1px solid var(--ss-line);
   border-radius: 8px;
   font-size: 12px; line-height: 1.6;
@@ -170,14 +170,14 @@ footer.ss-footer {
   gap: 8px 20px; margin-top: 24px; padding-top: 16px;
   border-top: 1px solid var(--ss-line); font-size: 12px; color: var(--ss-muted) !important;
 }
-.ss-bottom nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.ss-bottom nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .ss-bottom a { font-size: 12px; color: var(--ss-muted) !important; }
 
 /* ---------------------------- 关于页信息卡（S3 · v2） ---------------------------- */
 .ss-about {
   max-width: 860px;
   margin: 44px auto 0;
-  padding: 28px 30px 26px;
+  padding: 28px 32px 24px;
   border: 1px solid var(--ss-line);
   border-radius: var(--ss-radius);
   background: var(--ss-surface);
@@ -187,50 +187,50 @@ footer.ss-footer {
   line-height: 1.7;
 }
 .ss-about-head {
-  display: flex; align-items: center; gap: 14px;
-  padding-bottom: 18px; margin-bottom: 18px;
+  display: flex; align-items: center; gap: 16px;
+  padding-bottom: 16px; margin-bottom: 16px;
   border-bottom: 1px solid var(--ss-line);
 }
 .ss-about-badge {
   flex: 0 0 auto;
   display: grid; place-items: center;
-  width: 42px; height: 42px; border-radius: 12px;
+  width: 44px; height: 44px; border-radius: 12px;
   background: color-mix(in srgb, var(--ss-brand) 14%, transparent);
   color: var(--ss-brand);
-  font-weight: 700; font-size: 19px;
+  font-weight: 700; font-size: 20px;
 }
-.ss-about-titles h2 { margin: 0 !important; font-size: 21px !important; color: var(--ss-fg) !important; }
-.ss-about-sub { margin: 4px 0 0 !important; font-size: 13.5px; color: var(--ss-muted) !important; }
+.ss-about-titles h2 { margin: 0 !important; font-size: 20px !important; color: var(--ss-fg) !important; }
+.ss-about-sub { margin: 4px 0 0 !important; font-size: 14px; color: var(--ss-muted) !important; }
 .ss-about-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px; margin: 0 !important;
 }
 .ss-about-row {
-  display: flex; flex-direction: column; gap: 6px;
-  padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 12px 16px;
   border: 1px solid var(--ss-line);
-  border-radius: calc(var(--ss-radius) - 2px);
+  border-radius: var(--ss-radius);
   background: var(--ss-bg);
 }
 .ss-about-row dt {
   display: flex; align-items: center; gap: 8px;
-  margin: 0 !important; font-weight: 600; color: var(--ss-fg) !important; font-size: 14.5px;
+  margin: 0 !important; font-weight: 600; color: var(--ss-fg) !important; font-size: 14px;
 }
 .ss-about-ico { font-size: 15px; line-height: 1; }
-.ss-about-row dd { margin: 0 !important; color: var(--ss-muted) !important; font-size: 13.5px; line-height: 1.6; }
+.ss-about-row dd { margin: 0 !important; color: var(--ss-muted) !important; font-size: 14px; line-height: 1.6; }
 .ss-about a { color: var(--ss-brand) !important; }
 .ss-about-contact {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  margin-top: 18px; padding: 14px 16px;
-  border-radius: calc(var(--ss-radius) - 2px);
+  margin-top: 16px; padding: 16px;
+  border-radius: var(--ss-radius);
   background: color-mix(in srgb, var(--ss-brand) 10%, var(--ss-surface));
   border: 1px solid color-mix(in srgb, var(--ss-brand) 24%, transparent);
 }
 .ss-about-contact-text { color: var(--ss-fg) !important; font-size: 14px; }
 .ss-about-mail {
   font-weight: 600; color: var(--ss-brand) !important;
-  padding: 6px 14px; border: 1px solid color-mix(in srgb, var(--ss-brand) 34%, transparent);
-  border-radius: 999px; white-space: nowrap;
+  padding: 8px 16px; border: 1px solid color-mix(in srgb, var(--ss-brand) 34%, transparent);
+  border-radius: var(--ss-radius); white-space: nowrap;
 }
 .ss-about-links { margin: 16px 0 0 !important; font-size: 13px; text-align: center; color: var(--ss-muted) !important; }
 .ss-about-links a { margin: 0 4px; }
@@ -263,18 +263,18 @@ footer.ss-footer {
 /* ------------------------------ 站群页 ------------------------------ */
 .ss-hub { margin: 0; background: var(--ss-bg); color: var(--ss-fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
 .ss-hub-main { max-width: var(--ss-maxw); margin: 0 auto; padding: 40px 20px 64px; }
-.ss-hub-head h1 { margin: 20px 0 6px !important; font-size: 30px !important; }
+.ss-hub-head h1 { margin: 20px 0 8px !important; font-size: 30px !important; }
 .ss-hub-head p { margin: 0 !important; color: var(--ss-muted); font-size: 15px; }
 .ss-hub-back, .ss-hub a { color: var(--ss-brand) !important; text-decoration: none; }
-.ss-hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; list-style: none; margin: 28px 0 0 !important; padding: 0 !important; }
-.ss-hub-card a { position: relative; display: block; height: 100%; padding: 18px; border: 1px solid var(--ss-line); border-radius: var(--ss-radius); background: var(--ss-surface); color: var(--ss-fg) !important; }
+.ss-hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 28px 0 0 !important; padding: 0 !important; }
+.ss-hub-card a { position: relative; display: block; height: 100%; padding: 20px; border: 1px solid var(--ss-line); border-radius: var(--ss-radius); background: var(--ss-surface); color: var(--ss-fg) !important; }
 .ss-hub-card a:hover { border-color: var(--ss-brand); }
 .ss-hub-card.is-self a { border-color: var(--ss-brand); }
 .ss-hub-dot { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--ss-card-brand, var(--ss-brand)); }
 .ss-hub-card strong { font-size: 16px; }
-.ss-hub-card em { display: block; margin: 4px 0 10px; font-size: 12px; font-style: normal; color: var(--ss-brand); }
+.ss-hub-card em { display: block; margin: 4px 0 12px; font-size: 12px; font-style: normal; color: var(--ss-brand); }
 .ss-hub-card .ss-hub-desc { display: block; font-size: 13px; color: var(--ss-muted); line-height: 1.6; }
-.ss-hub-card b { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--ss-brand); }
+.ss-hub-card b { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--ss-brand); }
 .ss-hub-foot { margin-top: 32px !important; font-size: 13px; color: var(--ss-muted); }
 .ss-hub-foot a { margin: 0 4px; }
 
@@ -285,7 +285,7 @@ footer.ss-footer {
   .ss-related > ul, .ss-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
-  .ss-wrap { padding: 26px 16px 20px; }
+  .ss-wrap { padding: 28px 16px 20px; }
   .ss-related > ul, .ss-hub-grid { grid-template-columns: 1fr; }
   .ss-grid { grid-template-columns: 1fr; gap: 20px; }
   .ss-col ul.ss-sister { grid-template-columns: 1fr; }
@@ -296,7 +296,7 @@ footer.ss-footer {
 }
 @media (max-width: 420px) {
   .ss-related li a { padding: 12px; }
-  .ss-wrap { padding: 22px 12px 16px; }
+  .ss-wrap { padding: 24px 12px 16px; }
   /* 紧凑档保留字面量：令牌体系无 sm 档（--float-* 只有 24/12/44 三档），不为此新增单源令牌 */
   #site-shell-top { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: 40px; height: 40px; line-height: 38px; }
   #site-shell-top.has-corner-float { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }

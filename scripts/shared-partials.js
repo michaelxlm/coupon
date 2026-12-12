@@ -40,8 +40,8 @@ function escapeAttr(input) {
  *   直接把 localStorage 原值写进 data-theme 的旧写法有真实缺陷：新访客默认态就是
  *   auto，于是首屏落 data-theme="auto" 命中不了任何 CSS 选择器（CSS 只认 light/dark），
  *   暗色系统用户每帧先看到亮色、等运行期 JS 再翻色 —— 等于 auto 跟随系统在首屏失效。
- * - renderThemeToggle()：控件骨架，全站统一 class="theme-toggle"（图标 🌗/☀/🌙 由运行期
- *   JS 按「模式」写，静态默认给 auto 态图标，保证无 JS 时观感与默认态一致）。
+ * - renderThemeToggle()：控件骨架，全站统一 class="theme-toggle"（三态线性 SVG 由运行期
+ *   JS 按「模式」写入图标容器，静态默认给 auto 态，保证无 JS 时观感与默认态一致）。
  *
  * legacy 参数：各站历史主题键不同（notes 系 __theme；visitor / color-tool 系 theme
  * 与 cs-color-tool:theme），只迁移不回迁；localStorage 按域隔离，各站只需读自己的旧键，
@@ -49,7 +49,12 @@ function escapeAttr(input) {
  */
 const THEME_KEY = 'mrx_theme';
 const THEME_MODES = ['auto', 'light', 'dark'];
-const THEME_ICON = { auto: '🌗', light: '☀', dark: '🌙' };
+const THEME_ICON = {
+  auto: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 0 0 16"></path></svg>',
+  light: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>',
+  dark: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15.5A8 8 0 1 1 8.5 4a6.5 6.5 0 0 0 11.5 11.5Z"></path></svg>'
+};
+const NAV_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>';
 const THEME_LABEL = { auto: '自动', light: '亮色', dark: '暗色' };
 
 /** 首屏主题预置脚本（含旧键迁移 + auto 解析），输出单行 <script> */
@@ -77,8 +82,10 @@ function renderThemeToggle(opts) {
   const cls = ['theme-toggle', o.extraClass].filter(Boolean).join(' ');
   const id = o.id === false ? '' : ` id="${escapeAttr(o.id || 'themeToggle')}"`;
   const label = o.label || '切换主题';
-  const inner = o.wrapIcon ? `<span class="theme-toggle-icon">${THEME_ICON.auto}</span>` : THEME_ICON.auto;
-  return `<button class="${cls}"${id} type="button" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}">${inner}</button>`;
+  const inner = o.wrapIcon
+    ? `<span class="theme-toggle-icon" data-theme-icon="auto">${THEME_ICON.auto}</span>`
+    : THEME_ICON.auto;
+  return `<button class="${cls}"${id} data-theme-icon="auto" type="button" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}">${inner}</button>`;
 }
 
 /* ------------------------------ 顶部推广条 ------------------------------ */
@@ -144,7 +151,7 @@ function renderHeader(site, page, links, opts) {
     ${navBlock}
     <div class="header-actions">
       ${renderThemeToggle({ extraClass: 'icon-btn' })}
-      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="展开菜单" aria-expanded="false">☰</button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="展开菜单" aria-expanded="false">${NAV_ICON}</button>
     </div>
   </div>
 </header>`;

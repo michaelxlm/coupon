@@ -1,0 +1,244 @@
+/* ==========================================================================
+   editorial-grid.css · 九站内容排版第三轮 unslop 单源
+   目标：国际内容站常用的编辑式栅格——非对称首屏、明确的主次栏、
+   4px 间距节奏、CJK 专用行高、按站点品牌色收敛的唯一强调色。
+   只作用于 [data-editorial] 作用域，不改业务逻辑与内容顺序。
+   ========================================================================== */
+
+@charset "UTF-8";
+
+:root {
+  --ed-max: 1140px;
+  --ed-read: 720px;
+  --ed-brand: var(--ss-brand, #3b6cff);
+  --ed-bg: var(--ss-bg, #fff);
+  --ed-surface: var(--ss-surface, #f6f8fc);
+  --ed-fg: var(--ss-fg, #1f2937);
+  --ed-muted: var(--ss-muted, #64748b);
+  --ed-line: var(--ss-line, rgba(15, 23, 42, 0.12));
+  --ed-step: 4px;
+  --ed-gutter: 32px;
+  --ed-section: 64px;
+  --ed-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-editorial] {
+  /* 中文优先：正文字号/行高按 CJK 设计，数字统一等宽 */
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+[data-editorial] h1,
+[data-editorial] h2,
+[data-editorial] h3 {
+  line-height: 1.25;
+  font-weight: 700;
+  text-wrap: balance;
+  letter-spacing: 0;
+}
+[data-editorial] h1 { font-size: clamp(28px, 4vw, 44px); }
+[data-editorial] h2 { font-size: clamp(20px, 2.4vw, 26px); }
+[data-editorial] h3 { font-size: 17px; }
+[data-editorial] p { line-height: 1.7; }
+[data-editorial] .wrap,
+[data-editorial] .container,
+[data-editorial] .main-inner,
+[data-editorial] .ss-wrap {
+  max-width: var(--ed-max);
+  margin-inline: auto;
+  padding-inline: var(--ed-gutter);
+}
+
+/* 首屏：左文右视觉，标题靠上、内容不堆在正中 */
+/* 首屏：只对明确带视觉侧的 hero 做两栏；纯文字 hero 保持站点原布局，
+   仅收敛标题宽度与文字节奏，避免把紧凑的工具首页拉成空白大横幅。 */
+[data-editorial] .home-hero:has(.hero-figure),
+[data-editorial] .home-hero:has(.hero-visual),
+[data-editorial] .home-hero:has(.hero-preview),
+[data-editorial] .wizard-hero:has(.hero-figure),
+[data-editorial] .wizard-hero:has(.hero-visual),
+[data-editorial] .hero:has(.hero-figure),
+[data-editorial] .hero:has(.hero-visual),
+[data-editorial] .hero:has(.hero-preview) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr) !important;
+  gap: 48px !important;
+  align-items: center;
+  padding-block: 64px 72px !important;
+}
+[data-editorial] .home-hero h1,
+[data-editorial] .wizard-hero h1,
+[data-editorial] .hero h1 {
+  max-width: 16em;
+  text-align: left;
+}
+[data-editorial] .home-hero .hero-sub,
+[data-editorial] .wizard-hero .lead,
+[data-editorial] .hero .hero-sub,
+[data-editorial] .hero .lead {
+  max-width: 34em;
+  margin-block: 16px 24px;
+  color: var(--ed-muted);
+  font-size: 16px;
+}
+[data-editorial] .hero-badge,
+[data-editorial] .eyebrow {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ed-brand) 8%, transparent);
+  color: var(--ed-brand);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* 首屏视觉：用站点真实内容构成，无装饰性色块或发光 */
+[data-editorial] .hero-figure,
+[data-editorial] .hero-visual,
+[data-editorial] .hero-preview {
+  min-height: 320px;
+  border: 1px solid var(--ed-line);
+  border-radius: 16px;
+  background: var(--ed-surface);
+  padding: 24px;
+}
+[data-editorial] .hero-figure > * + *,
+[data-editorial] .hero-visual > * + *,
+[data-editorial] .hero-preview > * + * { margin-top: 16px; }
+
+/* 区块与栅格：一组内的间距小于组间间距 */
+[data-editorial] .home-section,
+[data-editorial] .section,
+[data-editorial] .ss-related {
+  padding-block: var(--ed-section) !important;
+  border-top: 1px solid var(--ed-line);
+}
+[data-editorial] .section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+[data-editorial] .section-title .count,
+[data-editorial] .count {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--ed-muted);
+}
+[data-editorial] .section-sub,
+[data-editorial] .section-lead {
+  margin-bottom: 24px;
+  color: var(--ed-muted);
+}
+[data-editorial] .tool-card,
+[data-editorial] .card,
+[data-editorial] .static-scenario,
+[data-editorial] .stat-card {
+  padding: 20px !important;
+  border: 1px solid var(--ed-line) !important;
+  border-radius: 12px !important;
+  background: var(--ed-bg) !important;
+  box-shadow: none !important;
+  transition: border-color 140ms var(--ed-ease), background-color 140ms var(--ed-ease) !important;
+}
+[data-editorial] .tool-card:hover,
+[data-editorial] .card:hover,
+[data-editorial] .static-scenario:hover {
+  border-color: color-mix(in srgb, var(--ed-brand) 55%, var(--ed-line)) !important;
+  text-decoration: none !important;
+}
+
+/* 内容型页面：正文栏 720px，侧栏 260px，杂志式首段 */
+[data-editorial] .article-layout,
+[data-editorial] .content-layout {
+  display: grid;
+  grid-template-columns: minmax(0, var(--ed-read)) minmax(220px, 260px);
+  gap: 48px;
+  align-items: start;
+}
+[data-editorial] .article-body,
+[data-editorial] .content-main { max-width: var(--ed-read); }
+[data-editorial] .article-body p,
+[data-editorial] .content-main p { margin-block: 0 16px; }
+[data-editorial] .article-body h2,
+[data-editorial] .content-main h2 { margin-block: 32px 12px; }
+[data-editorial] .article-side,
+[data-editorial] .content-side {
+  position: sticky;
+  top: 88px;
+  border-left: 1px solid var(--ed-line);
+  padding-left: 20px;
+  font-size: 13px;
+  color: var(--ed-muted);
+}
+
+/* 紧凑数据行：表格与时间线让数值与日期各成一列 */
+[data-editorial] .data-list li,
+[data-editorial] .event-row,
+[data-editorial] .coupon-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--ed-line);
+}
+[data-editorial] .data-list time,
+[data-editorial] .event-row time {
+  color: var(--ed-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+/* 按钮与焦点：一个强调色，控制半径一致 */
+[data-editorial] .btn,
+[data-editorial] .button,
+[data-editorial] .btn-primary {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 140ms var(--ed-ease), color 140ms var(--ed-ease), border-color 140ms var(--ed-ease) !important;
+}
+[data-editorial] :focus-visible {
+  outline: 2px solid var(--ed-brand);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  [data-editorial] .home-hero:has(.hero-figure),
+  [data-editorial] .home-hero:has(.hero-visual),
+  [data-editorial] .home-hero:has(.hero-preview),
+  [data-editorial] .wizard-hero:has(.hero-figure),
+  [data-editorial] .wizard-hero:has(.hero-visual),
+  [data-editorial] .hero:has(.hero-figure),
+  [data-editorial] .hero:has(.hero-visual),
+  [data-editorial] .hero:has(.hero-preview),
+  [data-editorial] .article-layout,
+  [data-editorial] .content-layout {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+    padding-block: 48px !important;
+  }
+  [data-editorial] .hero-figure,
+  [data-editorial] .hero-visual,
+  [data-editorial] .hero-preview { min-height: 220px; }
+  [data-editorial] .article-side,
+  [data-editorial] .content-side { position: static; border-left: 0; padding-left: 0; }
+  [data-editorial] .data-list li,
+  [data-editorial] .event-row,
+  [data-editorial] .coupon-row { grid-template-columns: 1fr auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-editorial] *,
+  [data-editorial] *::before,
+  [data-editorial] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

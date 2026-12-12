@@ -60,6 +60,7 @@ const SITE = R.get(SITE_KEY);
 
 const CSS_FILE = path.join(ROOT, 'assets', 'css', 'site-shell.css');
 const UI_CSS_FILE = path.join(ROOT, 'assets', 'css', 'ui-baseline.css');
+const EDITORIAL_CSS_FILE = path.join(ROOT, 'assets', 'css', 'editorial-grid.css');
 const JS_FILE = path.join(ROOT, 'assets', 'js', 'site-shell.js');
 const HUB_FILE = path.join(ROOT, 'sites.html');
 const SITEMAP_FILE = path.join(ROOT, 'sitemap.xml');
@@ -219,7 +220,8 @@ function sisterView(item, lang) {
 
 function renderCss(refs) {
   return block('css', '<link rel="stylesheet" href="' + refs.css + '" data-site-shell="css">\n' +
-    '<link rel="stylesheet" href="' + refs.ui + '" data-ui-baseline="css">');
+    '<link rel="stylesheet" href="' + refs.ui + '" data-ui-baseline="css">\n' +
+    '<link rel="stylesheet" href="' + refs.editorial + '" data-editorial-grid="css">');
 }
 // WO-368 / WO-375：tokens 落点单一判定。color-tool 把 tokens.css 放仓根，其余八站在 assets/css 下。
 // hub 与错误页都不能只挂 site-shell.css + ui-baseline.css：ui-baseline 的 --space-* / --color-* /
@@ -580,6 +582,8 @@ function injectHtml(html, ctx) {
     out = out.replace(/<script\b[^>]*\bsrc=["'][^"']*(?:\/|^)mp-slot(?:\.[A-Za-z0-9_-]+)?\.js(?:[?#][^"']*)?["'][^>]*>\s*<\/script>/gi, '');
   }
   if (ctx.isError) out = out.replace(/<body(\s[^>]*)?>/i, tag => /data-site-shell-error=/.test(tag) ? tag : tag.replace(/>$/, ' data-site-shell-error="1">'));
+  // 第三轮 unslop：编辑式栅格以 body 级 opt-in 生效，内容顺序与业务标记不变。
+  out = out.replace(/<body(\s[^>]*)?>/i, (tag) => /data-editorial=/.test(tag) ? tag : tag.replace(/>$/, ' data-editorial="1">'));
   out = replaceOrInsert(out, 'css', renderCss(ctx.refs), /<\/head>/i);
   out = replaceOrInsert(out, 'runtime', renderRuntime(ctx.cfg, ctx.refs, ctx.lang), /<\/body>/i);
   if (!ctx.isHub && !ctx.isError) {
@@ -644,12 +648,12 @@ function main() {
     process.exit(2);
   }
   const cfg = R.configFor(SITE.key);
-  const missing = [CSS_FILE, UI_CSS_FILE, JS_FILE].filter(f => !fs.existsSync(f));
+  const missing = [CSS_FILE, UI_CSS_FILE, EDITORIAL_CSS_FILE, JS_FILE].filter(f => !fs.existsSync(f));
   if (missing.length) {
     console.error('✗ 缺少共享资源：' + missing.map(f => path.relative(ROOT, f)).join(', ') + '（先跑 sync-shell.js）');
     process.exit(2);
   }
-  const refs = { css: fingerprintAsset(CSS_FILE), ui: fingerprintAsset(UI_CSS_FILE), js: fingerprintAsset(JS_FILE) };
+  const refs = { css: fingerprintAsset(CSS_FILE), ui: fingerprintAsset(UI_CSS_FILE), editorial: fingerprintAsset(EDITORIAL_CSS_FILE), js: fingerprintAsset(JS_FILE) };
   const errorFiles = [
       ensureErrorPage(SITE, cfg, refs, 404),
       ensureErrorPage(SITE, cfg, refs, 500),
@@ -675,6 +679,7 @@ function main() {
       if (cssHits > 1) problems.push(rel + ' CSS 标记重复');
       if (!/name=["']viewport["'][^>]*viewport-fit=cover/i.test(raw)) problems.push(rel + ' viewport 缺 viewport-fit=cover');
       if (!raw.includes('data-ui-baseline="css"')) problems.push(rel + ' 缺共享 UI 基线');
+      if (!raw.includes('data-editorial-grid="css"')) problems.push(rel + ' 缺共享编辑式栅格');
       continue;
     }
 

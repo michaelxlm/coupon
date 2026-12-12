@@ -18,6 +18,8 @@
   /* 等值消费平台阴影令牌（tokens.css 分发）；令牌缺失时 fallback 到同值字面量 */
   --ss-shadow: var(--shadow-sm, 0 1px 2px rgba(18, 23, 42, 0.06));
   --ss-z: 1030;
+  /* 编辑式栅格（第三轮 unslop）默认品牌色，运行时按立站注册表覆盖 */
+  --ss-editorial-brand: var(--ss-brand);
 }
 
 [data-theme="dark"] {

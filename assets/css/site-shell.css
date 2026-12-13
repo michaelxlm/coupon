@@ -168,31 +168,20 @@ footer.ss-footer {
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 
-/* 链接栅格：由原「三栏」压成两条等权列，宽度比 1 : 1.7 */
-.ss-grid {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
-  gap: 40px; padding: 24px 0;
-}
-.ss-col h3, .ss-col h4 { font-size: 12px !important; margin-bottom: 12px !important; color: var(--ss-muted) !important; }
-.ss-col ul { display: grid; gap: 4px; }
-.ss-col ul.ss-sister { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; }
-.ss-col li { font-size: 13px; line-height: 1.6; }
-.ss-col li a { color: var(--ss-fg) !important; }
+/* S2 v2.1：原「站内导航 / 更多站点」两列已移除——它们与顶部主导航、底栏链接、
+   接着逛互链重复。跨站入口只保留 .ss-head 里的「接着逛」文字条 + 全部站点链接。 */
 
 /* 推广位收纳（隐藏）；旧版 mp-slot 落在外层时收进定宽列 */
 .ss-slots { display: none !important; }
-/* 运行时二维码位：两张并排成一条「手机端」工具带，不再各占一整行把页脚撑高一倍。
-   影子 DOM 内部不可从外部改样式，故只收宿主列宽与竖向间距，二维码尺寸保持原值可扫。 */
+/* 运行时二维码位：S2 v2.1 只保留一个（话题活动位由 autoTopic:false 关闭），
+   收进定宽列并压缩竖向留白；影子 DOM 内二维码尺寸不变，仍可扫。 */
 .ss-wrap > .mp-slot {
   box-sizing: border-box;
-  display: inline-block;
-  width: calc(50% - 8px);
-  vertical-align: top;
+  display: block;
+  width: 100%;
   max-width: calc(var(--ss-maxw, 1140px) - 48px) !important;
   margin-block: -12px;
 }
-/* 只有一张时占满整行，避免半宽留白 */
-.ss-wrap:not(:has(> .mp-slot ~ .mp-slot)) > .mp-slot { width: 100%; }
 .ss-footer > .mp-slot {
   box-sizing: border-box;
   width: calc(100% - 48px);
@@ -333,18 +322,13 @@ footer.ss-footer {
 
 /* ------------------------------ 响应式（980/720/420） ------------------------------ */
 @media (max-width: 980px) {
-  .ss-head, .ss-grid { grid-template-columns: 1fr; gap: 24px; }
-  .ss-head { padding-bottom: 20px; }
-  .ss-grid { padding: 20px 0; }
+  .ss-head { grid-template-columns: 1fr; gap: 24px; padding-bottom: 20px; }
   .ss-related > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ss-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
   .ss-wrap { padding: 32px 16px 20px; }
   .ss-related > ul, .ss-hub-grid { grid-template-columns: 1fr; }
-  .ss-col ul.ss-sister { grid-template-columns: 1fr; }
-  /* 窄屏二维码位改单列，避免两张并排把标题挤成竖排 */
-  .ss-wrap > .mp-slot { display: block; width: 100%; }
   .ss-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
   .ss-about { margin: 28px 12px 0; padding: 20px; }
   .ss-about-grid { grid-template-columns: 1fr; }

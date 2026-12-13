@@ -236,7 +236,9 @@ function renderRuntime(cfg, refs, lang) {
   const json = JSON.stringify(cfg).replace(/</g, '\\u003c');
   const cfgTag = '<script id="site-shell-config" type="application/json">' + json + '</' + 'script>';
   // 小程序码配置与 Site Shell 同源，避免完整构建重生成 HTML 后丢失；英文页按 WO-140 不加载。
-  const mpCfg = lang === 'en' ? '' : '<script>window.MpSlotConfig={site:' + JSON.stringify(cfg.mpSite) + '};</script>\n';
+  // S2 v2.1：小程序码九站同一个，只留页脚常驻位；关掉话题活动位，避免同一码重复铺两张卡。
+  const mpCfg = lang === 'en' ? '' :
+    '<script>window.MpSlotConfig={site:' + JSON.stringify(cfg.mpSite) + ',autoTopic:false};</script>\n';
   return block('runtime', cfgTag + '\n' + mpCfg +
     '<script src="' + refs.js + '" data-site-shell="js" defer></' + 'script>');
 }
@@ -307,7 +309,6 @@ function footIcon(name) {
 
 function renderFooter(site, cfg, legacy, lang) {
   site = siteView(site, lang);
-  const nav = legacyNav(legacy, site, lang);
   const icp = ((legacy || '').match(/[\u4e00-\u9fa5]{0,2}ICP备\d+号-\d+/) || [])[0] || site.icp;
   // WO-194 公安备案号：缺省（尚未申请到号码）不输出任何链接，不得写占位号
   const gongan = resolveGongan(site, legacy);
@@ -322,12 +323,8 @@ function renderFooter(site, cfg, legacy, lang) {
       '<span class="ss-dot" style="--ss-dot:' + dot + '" aria-hidden="true"></span>' +
       '<strong>' + esc(view.name) + '</strong><em>' + esc(view.domain) + '</em></a></li>';
   }).join('\n        ');
-  const navLinks = nav.map(l =>
-    '<li><a href="' + esc(l.url) + '">' + esc(l.label) + '</a></li>').join('\n          ');
-  const sisterLinks = cfg.sister.map(s => {
-    const view = sisterView(s, lang);
-    return '<li><a href="' + esc(view.url) + '" target="_blank" rel="noopener">' + esc(view.label) + '</a></li>';
-  }).join('\n          ');
+  // S2 v2.1：原「站内导航 / 更多站点」两列与顶部主导航、底栏链接、接着逛互链重复，整块移除。
+  // 被移除页脚项的页面仍由顶部导航 / 正文内链 / sitemap 覆盖，不做孤岛。
 
   const html =
     '<footer id="site-shell-footer" class="ss-footer" data-site-shell-footer="1" data-shell-version="' + R.SHELL_VERSION + '">\n' +
@@ -344,12 +341,6 @@ function renderFooter(site, cfg, legacy, lang) {
     '        <ul>\n        ' + related + '\n        </ul>\n' +
     '      </section>\n' +
     '    </div>\n' +
-    '    <div class="ss-grid">\n' +
-    '      <div class="ss-col"><h3>' + esc(i18n(lang, '站内导航', 'Site navigation')) + '</h3>' +
-    '<ul>\n          ' + navLinks + '\n        </ul></div>\n' +
-    '      <div class="ss-col"><h4>' + esc(i18n(lang, '更多站点', 'More sites')) + '</h4>' +
-    '<ul class="ss-sister">\n          ' + sisterLinks + '\n        </ul></div>\n' +
-    '    </div>\n' +
     (promo.length ? '    <div class="ss-slots" data-shell-muted="1">' + promo.join('') + '</div>\n' : '') +
     '    <p class="ss-disclosure">' + esc(i18n(lang,
       '本站部分推荐为合作内容，点击后可能跳转第三方；付费投放已标注「广告」。',
@@ -361,7 +352,6 @@ function renderFooter(site, cfg, legacy, lang) {
     '<a href="' + esc(site.about) + '">' + esc(i18n(lang, '关于', 'About')) + '</a>' +
     '<a href="' + esc(site.privacy) + '">' + esc(i18n(lang, '隐私', 'Privacy')) + '</a>' +
     '<a href="' + esc(site.sitemap) + '">' + esc(i18n(lang, '站点地图', 'Sitemap')) + '</a>' +
-    '<a href="' + R.HUB_PATH + '">' + esc(i18n(lang, '全部站点', 'All sites')) + '</a>' +
     '<a href="' + R.ICP_URL + '" target="_blank" rel="noopener">' + esc(icp) + '</a>' +
     (gongan ? '<a href="' + R.GONGAN_URL + gongan.replace(/\D/g, '') + '" target="_blank" rel="noopener noreferrer">' + esc(gongan) + '</a>' : '') +
     '<a href="#top" class="ss-top-link" data-site-shell-top="1">' + esc(i18n(lang, '回到顶部', 'Back to top')) + footIcon('up') + '</a>' +

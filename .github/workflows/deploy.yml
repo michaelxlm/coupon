@@ -128,10 +128,12 @@ jobs:
         # fail-soft：拉取失败保留上一次 data/seo-enhance.json（或缺省），build.js 端也 fail-soft，绝不阻断部署。
         run: |
           mkdir -p data
-          curl -fsSL --retry 3 -o data/seo-enhance.json.tmp \
-            https://antucao.oss-cn-beijing.aliyuncs.com/json/seoEnhance.json \
-            && mv data/seo-enhance.json.tmp data/seo-enhance.json \
-            || echo "[warn] SEO enhance 拉取失败，沿用本地 data/seo-enhance.json（或留空）"
+          if curl -fsSL --retry 3 -o data/seo-enhance.json.tmp \
+            https://antucao.oss-cn-beijing.aliyuncs.com/json/seoEnhance.json; then
+            mv data/seo-enhance.json.tmp data/seo-enhance.json
+          else
+            echo "[warn] SEO enhance 拉取失败，沿用本地 data/seo-enhance.json（或留空）"
+          fi
       - name: Pre-render coupons (SEO / 百度可索引)
         shell: bash
         # 八站统一 Node 口径：优先用服务器已装 Node，避免 setup-node 在 self-hosted 上重复下载

@@ -104,6 +104,29 @@ function hashOf(files) {
 }
 
 // WO-358：共享展示层资源也使用文件名内容哈希，不再下发 ?v= 查询串。
+// 旧 hash 副本若不清，会在 CI 的 tar 增量同步里累积到线上成为死资源；
+// 这里按 fingerprint.js 的 pruneStaleVariants 口径清理同 stem 变体（精确前缀 + 后缀校验）。
+function pruneStaleFingerprints(file, dest) {
+  if (CHECK || DRY) return;
+  const dir = path.dirname(file);
+  const srcBase = path.basename(file);
+  const destBase = path.basename(dest);
+  const ext = path.extname(destBase);
+  const hashedBase = path.basename(destBase, ext);
+  const m = hashedBase.match(/^(.*)\.([A-Za-z0-9_-]{8,12})$/);
+  if (!m) return;
+  const stem = m[1];
+  for (const name of fs.readdirSync(dir)) {
+    if (name === srcBase || name === destBase) continue;
+    if (path.extname(name) !== ext) continue;
+    const base = path.basename(name, ext);
+    if (base.slice(0, stem.length + 1) !== stem + '.') continue;
+    if (!/^\.[A-Za-z0-9_-]{8,12}$/.test(base.slice(stem.length))) continue;
+    const stale = path.join(dir, name);
+    try { fs.unlinkSync(stale); } catch (e) { /* 只读/占用不影响构建 */ }
+  }
+}
+
 function fingerprintAsset(file) {
   const buf = fs.readFileSync(file);
   const hash = crypto.createHash('sha256').update(buf).digest('base64url').slice(0, 10);
@@ -111,6 +134,7 @@ function fingerprintAsset(file) {
   const stem = ext ? path.basename(file, ext) : path.basename(file);
   const dest = path.join(path.dirname(file), stem + '.' + hash + (ext || ''));
   if (!CHECK && !DRY && (!fs.existsSync(dest) || !fs.readFileSync(dest).equals(buf))) fs.copyFileSync(file, dest);
+  pruneStaleFingerprints(file, dest);
   return '/' + path.relative(ROOT, dest).replace(/\\/g, '/');
 }
 

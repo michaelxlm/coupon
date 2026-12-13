@@ -118,18 +118,10 @@ jobs:
       - name: Single-site single-source gate (WO-447)
         shell: bash
         run: |
-          # 构建前闸：单站可独立执行的单源/主题/容器漂移门禁；全站 wiring/layout-width 仍由 main-api 周度门禁覆盖。
-          NODE=/www/server/nodejs/v20.18.3/bin/node
-          [ -x "$NODE" ] || NODE=node
           TOP="$(dirname "$GITHUB_WORKSPACE")"
-          "$NODE" "$TOP/packages/check-all.js" --site=coupon
-      - name: Encoding gate (UTF-8 only)
-        shell: bash
-        run: |
-          # 十站统一编码门禁（静态网站字符编码规范）：非 UTF-8/带 BOM 即中断部署，防乱码上线
-          NODE=/www/server/nodejs/v20.18.3/bin/node
-          [ -x "$NODE" ] || NODE=node
-          $NODE scripts/check-encoding.js
+          bash "$TOP/packages/static-build-kit/deploy/common-gates.sh" coupon
+
+
       - name: Fetch SEO enhance JSON (M4 / WO-227~230)
         shell: bash
         # 中台已采纳建议（seoContentLog adopted + seoSchemaLog valid）→ 构建期注入 title/meta/内链/JSON-LD。

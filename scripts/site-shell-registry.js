@@ -15,7 +15,9 @@ const path = require('path');
    漂移门禁会红。品牌展示名用 name 字段（canonical），两者允许不同。
    ========================================================================== */
 
-const SHELL_VERSION = '1.0.3';
+// 2.0.0 · 页脚重排（S2 v2）：相关站点改文字条、品牌收为单点、三栏改扁平非对称栅格。
+// 版本号递增是让已注入旧页脚的存量页重新生成（injectFooter 按版本判幂等）。
+const SHELL_VERSION = '2.0.0';
 
 /** 顺序与 main-api/shared/partials/index.js 的 SISTER_SITES 保持一致 */
 const SITES = [

@@ -293,6 +293,18 @@ function resolveGongan(site, legacy) {
   return /^[\u4e00-\u9fa5]{0,2}公网安备\d+号$/.test(candidate) ? candidate : '';
 }
 
+/* S2 v2 · 页脚线性图标：统一 16px / 1.5 stroke / currentColor，不引入字体图标或 emoji。 */
+function footIcon(name) {
+  const paths = {
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"></path>',
+    up: '<path d="M12 19V5M6 11l6-6 6 6"></path>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6"></path>',
+  };
+  return '<svg class="ss-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" ' +
+    'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ' +
+    'aria-hidden="true">' + (paths[name] || paths.arrow) + '</svg>';
+}
+
 function renderFooter(site, cfg, legacy, lang) {
   site = siteView(site, lang);
   const nav = legacyNav(legacy, site, lang);
@@ -300,11 +312,15 @@ function renderFooter(site, cfg, legacy, lang) {
   // WO-194 公安备案号：缺省（尚未申请到号码）不输出任何链接，不得写占位号
   const gongan = resolveGongan(site, legacy);
   const promo = legacyPromoHosts(legacy);
+
+  // 高光时刻：相关站点改成文字条，每站前一枚该站品牌实心点（签名细节）。
   const related = cfg.related.map(s => {
     const view = relatedView(s, lang);
+    const peer = R.get(view.domain);
+    const dot = peer && /^#[0-9a-fA-F]{6}$/.test(peer.brand) ? peer.brand : 'var(--ss-brand)';
     return '<li><a href="' + esc(view.url) + '" target="_blank" rel="noopener">' +
-      '<strong>' + esc(view.name) + '</strong><span>' + esc(view.tagline) + '</span>' +
-      '<em>' + esc(view.domain) + '</em></a></li>';
+      '<span class="ss-dot" style="--ss-dot:' + dot + '" aria-hidden="true"></span>' +
+      '<strong>' + esc(view.name) + '</strong><em>' + esc(view.domain) + '</em></a></li>';
   }).join('\n        ');
   const navLinks = nav.map(l =>
     '<li><a href="' + esc(l.url) + '">' + esc(l.label) + '</a></li>').join('\n          ');
@@ -316,18 +332,19 @@ function renderFooter(site, cfg, legacy, lang) {
   const html =
     '<footer id="site-shell-footer" class="ss-footer" data-site-shell-footer="1" data-shell-version="' + R.SHELL_VERSION + '">\n' +
     '  <div class="ss-wrap">\n' +
-    '    <section class="ss-related" aria-label="' + esc(i18n(lang, '相关站点', 'Related sites')) + '">\n' +
-    '      <div class="ss-related-head"><h2>' + esc(i18n(lang, '换个站点继续逛', 'More from this network')) + '</h2>' +
-    '<a class="ss-all" href="' + R.HUB_PATH + '">' + esc(i18n(lang, '全部 ' + R.SITES.length + ' 个站点 →', 'All ' + R.SITES.length + ' sites →')) + '</a></div>\n' +
-    '      <ul>\n        ' + related + '\n      </ul>\n' +
-    '    </section>\n' +
-    '    <div class="ss-grid">\n' +
-    '      <div class="ss-col ss-brand">\n' +
+    '    <div class="ss-head">\n' +
+    '      <div class="ss-brand">\n' +
     '        <a class="ss-brand-link" href="/">' + esc(site.name) + '</a>\n' +
-    '        <p>' + esc(site.tagline) + '</p>\n' +
-    '        <p class="ss-contact"><span>' + esc(i18n(lang, '联系', 'Contact')) + '</span>' +
-    '<a href="mailto:' + R.CONTACT_EMAIL + '">' + R.CONTACT_EMAIL + '</a></p>\n' +
+    '        <p class="ss-tagline">' + esc(site.tagline) + '</p>\n' +
+    '        <p class="ss-contact">' + footIcon('mail') + '<a href="mailto:' + R.CONTACT_EMAIL + '">' + R.CONTACT_EMAIL + '</a></p>\n' +
     '      </div>\n' +
+    '      <section class="ss-related" aria-label="' + esc(i18n(lang, '相关站点', 'Related sites')) + '">\n' +
+    '        <div class="ss-related-head"><h2>' + esc(i18n(lang, '接着逛', 'Keep exploring')) + '</h2>' +
+    '<a class="ss-all" href="' + R.HUB_PATH + '">' + esc(i18n(lang, '全部 ' + R.SITES.length + ' 个站点', 'All ' + R.SITES.length + ' sites')) + footIcon('arrow') + '</a></div>\n' +
+    '        <ul>\n        ' + related + '\n        </ul>\n' +
+    '      </section>\n' +
+    '    </div>\n' +
+    '    <div class="ss-grid">\n' +
     '      <div class="ss-col"><h3>' + esc(i18n(lang, '站内导航', 'Site navigation')) + '</h3>' +
     '<ul>\n          ' + navLinks + '\n        </ul></div>\n' +
     '      <div class="ss-col"><h4>' + esc(i18n(lang, '更多站点', 'More sites')) + '</h4>' +
@@ -347,7 +364,7 @@ function renderFooter(site, cfg, legacy, lang) {
     '<a href="' + R.HUB_PATH + '">' + esc(i18n(lang, '全部站点', 'All sites')) + '</a>' +
     '<a href="' + R.ICP_URL + '" target="_blank" rel="noopener">' + esc(icp) + '</a>' +
     (gongan ? '<a href="' + R.GONGAN_URL + gongan.replace(/\D/g, '') + '" target="_blank" rel="noopener noreferrer">' + esc(gongan) + '</a>' : '') +
-    '<a href="#top" data-site-shell-top="1">' + esc(i18n(lang, '回到顶部 ↑', 'Back to top ↑')) + '</a>' +
+    '<a href="#top" class="ss-top-link" data-site-shell-top="1">' + esc(i18n(lang, '回到顶部', 'Back to top')) + footIcon('up') + '</a>' +
     '</nav>\n' +
     '    </div>\n' +
     '  </div>\n' +

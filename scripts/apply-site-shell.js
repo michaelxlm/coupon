@@ -263,8 +263,12 @@ function renderRuntime(cfg, refs, lang) {
   // S2 v2.1：小程序码九站同一个，只留页脚常驻位；关掉话题活动位，避免同一码重复铺两张卡。
   const mpCfg = lang === 'en' ? '' :
     '<script>window.MpSlotConfig={site:' + JSON.stringify(cfg.mpSite) + ',autoTopic:false};</script>\n';
+  // 域名售卖脚本：全站加载，按管理端开关显示页脚转让按钮 / 售卖专区；无配置时零 UI。
+  // 走裸路径（不带指纹），与 mp-slot 直连脚本一致；src 在 assets/js/ 由 site-sdk 分发。
+  var domainSale = lang === 'en' ? '' :
+    '<script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></' + 'script>\n';
   return block('runtime', cfgTag + '\n' + mpCfg +
-    '<script src="' + refs.js + '" data-site-shell="js" defer></' + 'script>');
+    '<script src="' + refs.js + '" data-site-shell="js" defer></' + 'script>\n' + domainSale);
 }
 
 function legacyNav(legacy, site, lang) {

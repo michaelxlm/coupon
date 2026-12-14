@@ -109,6 +109,9 @@ BLK="$SRC/block.conf"
 ( PRUNE_LIB_ONLY=1 bash -c "source '$SCRIPT'; write_block '$BLK' 0" >/dev/null 2>&1 )
 ( PRUNE_LIB_ONLY=1 bash -c "source '$SCRIPT'; vhost_insert_block '$VH' '$BLK'" >/dev/null 2>&1 )
 grep -q 'location \^~ /p/' "$VH" && ok "路线2：块已插入 vhost" || bad "路线2：块未插入 vhost"
+grep -q '^BLOCK_TMP=$(mktemp)' "$SCRIPT" \
+  && ok "路线2：块临时文件已初始化（否则 write_block 写空路径静默失败）" \
+  || bad "路线2：BLOCK_TMP 未初始化，修复腿会静默失效"
 grep -q 'access_log /www/wwwlogs/coupon.zangeng.com.log;' "$VH" && ok "路线2：原有指令未被破坏" || bad "路线2：原有指令丢失"
 [ "$(grep -c '^}' "$VH")" = "1" ] && ok "路线2：server 块闭合括号唯一（插入块已缩进）" || bad "路线2：闭合括号数量异常"
 awk '/location \^~ \/p\//{f=1} f&&/^    \}/{exit} f{print}' "$VH" | grep -q 'try_files \$uri /p/_shell.html;' \

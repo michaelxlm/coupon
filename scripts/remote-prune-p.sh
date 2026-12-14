@@ -44,7 +44,9 @@ SKIP_NGINX="${PRUNE_SKIP_NGINX:-0}"
 KEEP_LIST=$(mktemp)
 STALE_LIST=$(mktemp)
 CONF_BAK=$(mktemp)
-trap 'rm -f "$KEEP_LIST" "$STALE_LIST" "$CONF_BAK"' EXIT
+# 路线 2 插入 vhost 用的块临时文件（此前未定义，write_block 写到空路径被 set -uo pipefail 静默吞掉）
+BLOCK_TMP=$(mktemp)
+trap 'rm -f "$KEEP_LIST" "$STALE_LIST" "$CONF_BAK" "$BLOCK_TMP"' EXIT
 
 # ------------------------------------------------------------------ 工具函数
 find_nginx_bin() {

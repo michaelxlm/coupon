@@ -309,7 +309,7 @@ footer.ss-footer {
 .ss-hub-head p { margin: 0 !important; color: var(--ss-muted); font-size: 15px; }
 .ss-hub-back, .ss-hub a { color: var(--ss-brand) !important; text-decoration: none; }
 .ss-hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 28px 0 0 !important; padding: 0 !important; }
-.ss-hub-card a { position: relative; display: block; height: 100%; padding: 20px; border: 1px solid var(--ss-line); border-radius: var(--ss-radius); background: var(--ss-surface); color: var(--ss-fg) !important; }
+.ss-hub-card a { position: relative; display: block; box-sizing: border-box; height: 100%; padding: 20px; border: 1px solid var(--ss-line); border-radius: var(--ss-radius); background: var(--ss-surface); color: var(--ss-fg) !important; }
 .ss-hub-card a:hover { border-color: var(--ss-brand); }
 .ss-hub-card.is-self a { border-color: var(--ss-brand); }
 .ss-hub-dot { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--ss-card-brand, var(--ss-brand)); }

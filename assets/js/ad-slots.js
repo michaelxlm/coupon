@@ -83,7 +83,7 @@
     '.adsl-stack .adsl-card.is-active{position:relative;opacity:1;pointer-events:auto;}',
     '.adsl-list{display:flex;flex-wrap:wrap;gap:12px;}',
     '.adsl-card{position:relative;display:flex;flex-direction:column;justify-content:center;gap:3px;box-sizing:border-box;',
-    'height:88px;padding:10px 56px 10px 16px;border:1px solid rgba(128,128,128,.28);border-radius:12px;text-decoration:none;',
+    'min-height:88px;line-height:1.45;padding:10px 56px 10px 16px;border:1px solid rgba(128,128,128,.28);border-radius:12px;text-decoration:none;',
     'color:inherit;background:rgba(128,128,128,.05);box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden;}',
     '.adsl-card:hover{border-color:rgba(128,128,128,.5);}',
     '.adsl-badge{position:absolute;top:8px;right:10px;font-size:11px;line-height:1;padding:3px 7px;border-radius:999px;',

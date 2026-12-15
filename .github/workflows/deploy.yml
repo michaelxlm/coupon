@@ -184,7 +184,16 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          tar cf - --exclude=.git --exclude=.github --exclude=.user.ini --exclude=.workbuddy --exclude=deploy --exclude=node_modules --exclude=package-lock.json . | ssh -i /root/.ssh/id_rsa -o StrictHostKeyChecking=accept-new root@60.205.214.88 "mkdir -p /www/wwwroot/coupon.zangeng.com ; cd /www/wwwroot/coupon.zangeng.com ; tar xmf -"
+          # *-template.html 是 build-topics.js / build-commercial.js 的纯构建源件（CI 读盘生成
+          # topic/*.html、buy/*.html），运行期无人请求；文件头注释亦标注「不应对外服务」。
+          # 历史泄漏到生产后带 noindex 被 Search Console 报「noindex 排除」并浪费抓取，故 sync 时排除。
+          tar cf - --exclude=.git --exclude=.github --exclude=.user.ini --exclude=.workbuddy --exclude=deploy --exclude=node_modules --exclude=package-lock.json --exclude='*-template.html' . | ssh -i /root/.ssh/id_rsa -o StrictHostKeyChecking=accept-new root@60.205.214.88 "mkdir -p /www/wwwroot/coupon.zangeng.com ; cd /www/wwwroot/coupon.zangeng.com ; tar xmf -"
+      - name: Prune leaked build-source templates on remote
+        shell: bash
+        # tar xmf 只增不删：历史已上传的纯构建源件模板会残留对外 200。本步精确点名删除这 4 个
+        # 模板（非运行期文件，rm -f 幂等），与上面的 --exclude 配合彻底消除泄漏。
+        run: |
+          ssh -i /root/.ssh/id_rsa -o StrictHostKeyChecking=accept-new root@60.205.214.88 'cd /www/wwwroot/coupon.zangeng.com && rm -f topic-template.html topic-index-template.html commercial-template.html buy-index-template.html && echo pruned-leaked-templates'
       - name: Prune stale /p/ shells on remote (sitemap diff)
         shell: bash
         # tar xmf - 只新增/覆盖、不删除远端多余文件，故 build.js 在 CI 工作区删掉的

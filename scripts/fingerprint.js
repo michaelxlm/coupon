@@ -161,7 +161,7 @@ function runManifest() {
       // 四个 slot 模块（ad/coupon/img/mp）非 .min 形态统一纳入，名单与 site-sdk 的 SLOT_MODULES 对齐。
       const isJsonLd = path.dirname(file) === path.join(ASSETS, 'jsonld') && f.endsWith('.json');
       const isShell = /^(?:site-shell|ui-baseline)\.css$/.test(f) || f === 'site-shell.js';
-      // domain-sale.js 由 apply-site-shell 在指纹步骤之后注入裸路径引用（与 site-shell.js 同构），
+      // domain-sale.js（网站转让入口）由 apply-site-shell 在指纹步骤之后注入裸路径引用（与 site-shell.js 同构），
       // 纳入 isShell 直连白名单：不生成哈希副本、门禁也不要求哈希，避免部署顺序造成的断链。
       const isDirect = isShell || f === 'domain-sale.js';
       if (!isJsonLd && !isDirect && !/\.min\.(css|js)$/.test(f) && !/^(ad-slots|coupon-slot|img-slot|slot-loader|mp-slot|tracker|combo-popularity|site-registry)\.js$/.test(f)) return;

@@ -1995,6 +1995,7 @@
   /* ---------------- 到期/大额提醒引导：公众号（服务号）网页授权订阅（web-push / 带参小程序码均已退役） ---------------- */
   var RS_ID = 'coupon-remind-modal';
   var rsKeyHandler = null;
+  var rsLastFocus = null;
 
   function oaConfigUrl(type) {
     return API_BASE + '/api/v1/front/coupon/oa/config?type=' + encodeURIComponent(type || 'expiry') +
@@ -2017,14 +2018,23 @@
     var m = doc.getElementById(RS_ID);
     if (m && m.parentNode) m.parentNode.removeChild(m);
     if (rsKeyHandler) { doc.removeEventListener('keydown', rsKeyHandler); rsKeyHandler = null; }
+    // 关闭后焦点回到触发按钮，避免落回 BODY（可访问性 F2）
+    if (rsLastFocus && typeof rsLastFocus.focus === 'function') {
+      try { rsLastFocus.focus(); } catch (e) { /* 忽略已移除的节点 */ }
+    }
+    rsLastFocus = null;
   }
   // 通用提示弹窗（标题 + 说明 + 可选服务号关注二维码）
   function openRemindModal(titleText, subText, qrImg) {
+    var trigger = doc.activeElement; // 记录触发元素，关闭时回焦
     closeRemindModal();
+    rsLastFocus = trigger;
     var mask = doc.createElement('div'); mask.className = 'rs-mask'; mask.id = RS_ID;
     var card = doc.createElement('div'); card.className = 'rs-card';
+    var titleId = RS_ID + '-title';
     card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true');
-    var title = doc.createElement('div'); title.className = 'rs-title'; title.textContent = titleText;
+    card.setAttribute('aria-labelledby', titleId);
+    var title = doc.createElement('div'); title.className = 'rs-title'; title.id = titleId; title.textContent = titleText;
     var sub = doc.createElement('p'); sub.className = 'rs-sub'; sub.textContent = subText;
     card.appendChild(title); card.appendChild(sub);
     if (qrImg) {
@@ -2036,7 +2046,17 @@
     card.appendChild(closeBtn);
     mask.appendChild(card);
     doc.body.appendChild(mask);
-    rsKeyHandler = function (e) { if (e.key === 'Escape') closeRemindModal(); };
+    // 焦点进入弹层并做 Tab 陷阱（可访问性 F1/F2）
+    closeBtn.focus();
+    rsKeyHandler = function (e) {
+      if (e.key === 'Escape') { closeRemindModal(); return; }
+      if (e.key === 'Tab') {
+        var focusables = [closeBtn];
+        var first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
     doc.addEventListener('keydown', rsKeyHandler);
     mask.addEventListener('click', function (e) { if (e.target === mask) closeRemindModal(); });
     closeBtn.addEventListener('click', closeRemindModal);

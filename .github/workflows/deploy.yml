@@ -180,6 +180,14 @@ jobs:
           TOP="$(dirname "$GITHUB_WORKSPACE")"
           bash "$TOP/packages/static-build-kit/deploy/run-e2e.sh" https://coupon.zangeng.com
 
+      - name: Inject orphan internal links (WO-220)
+        shell: bash
+        run: |
+          # 孤儿页自动补链：构建尾、同步前从 main-api 公开端点拉本站内链注入承接页正文
+          # fail-open：无内链（autoLink 未开）或端点异常时产物不变，绝不阻断静态站部署
+          NODE=/www/server/nodejs/v20.18.3/bin/node
+          [ -x "$NODE" ] || NODE=node
+          $NODE scripts/inject-internal-links.js --site-key=coupon
       - name: Sync to /www/wwwroot/coupon.zangeng.com
         shell: bash
         run: |

@@ -225,8 +225,8 @@ footer.ss-footer {
   background: var(--ss-surface);
   color: var(--ss-fg);
   box-shadow: var(--ss-shadow);
-  font-size: 15px;
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: var(--leading-body, 1.75);
 }
 .ss-about-head {
   display: flex; align-items: center; gap: 16px;
@@ -236,7 +236,7 @@ footer.ss-footer {
 .ss-about-badge {
   flex: 0 0 auto;
   display: grid; place-items: center;
-  width: 44px; height: 44px; border-radius: 12px;
+  width: 44px; height: 44px; border-radius: var(--ss-radius);
   background: color-mix(in srgb, var(--ss-brand) 14%, transparent);
   color: var(--ss-brand);
   font-weight: 700; font-size: 20px;
@@ -258,8 +258,8 @@ footer.ss-footer {
   display: flex; align-items: center; gap: 8px;
   margin: 0 !important; font-weight: 600; color: var(--ss-fg) !important; font-size: 14px;
 }
-.ss-about-ico { font-size: 15px; line-height: 1; }
-.ss-about-row dd { margin: 0 !important; color: var(--ss-muted) !important; font-size: 14px; line-height: 1.6; }
+.ss-about-ico { font-size: 14px; line-height: 1; }
+.ss-about-row dd { margin: 0 !important; color: var(--ss-muted) !important; font-size: 14px; line-height: 1.75; }
 .ss-about a { color: var(--ss-brand) !important; }
 .ss-about-contact {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
@@ -306,7 +306,7 @@ footer.ss-footer {
 .ss-hub { margin: 0; background: var(--ss-bg); color: var(--ss-fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
 .ss-hub-main { max-width: var(--ss-maxw); margin: 0 auto; padding: 40px 20px 64px; }
 .ss-hub-head h1 { margin: 20px 0 8px !important; font-size: 30px !important; }
-.ss-hub-head p { margin: 0 !important; color: var(--ss-muted); font-size: 15px; }
+.ss-hub-head p { margin: 0 !important; color: var(--ss-muted); font-size: 14px; }
 .ss-hub-back, .ss-hub a { color: var(--ss-brand) !important; text-decoration: none; }
 .ss-hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 28px 0 0 !important; padding: 0 !important; }
 .ss-hub-card a { position: relative; display: block; box-sizing: border-box; height: 100%; padding: 20px; border: 1px solid var(--ss-line); border-radius: var(--ss-radius); background: var(--ss-surface); color: var(--ss-fg) !important; }

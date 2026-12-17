@@ -140,7 +140,7 @@
 .cp-compare-mini .cp-compare-mini-name { flex: 1 1 240px; min-width: 0; color: var(--text, #12172a); }
 .cp-compare-mini .cp-compare-mini-meta { color: var(--text-muted, #5a6478); font-size: var(--text-xs, 12px); }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .cp-compare-head { display: none; }
   .cp-compare-row {
     grid-template-columns: 1fr 1fr;

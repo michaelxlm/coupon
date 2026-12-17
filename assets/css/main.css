@@ -85,7 +85,7 @@ body {
   margin: 0;
   font-family: var(--font);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: var(--leading-body, 1.75);
   color: var(--text);
   background: var(--bg);
   overflow-wrap: break-word;
@@ -632,8 +632,8 @@ details.faq .faq-body { padding: 0 var(--space-4, 16px) var(--space-3, 12px); co
   .plan.is-featured { transform: none; }
 }
 
-/* 导航折叠断点 900px：7 项主导航在 720–900px 会折行撑出 header，提前收进抽屉 */
-@media (max-width: 900px) {
+/* 导航折叠断点 980px：7 项主导航在 720–980px 会折行撑出 header，提前收进抽屉 */
+@media (max-width: 980px) {
   .nav {
     position: absolute;
     top: var(--header-h);
@@ -691,7 +691,7 @@ details.faq .faq-body { padding: 0 var(--space-4, 16px) var(--space-3, 12px); co
 .cp-card { transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease); }
 .cp-card:hover, .cp-card:focus-within { box-shadow: var(--shadow-lg); border-color: var(--accent); }
 .btn-primary, .btn-accent { box-shadow: 0 8px 22px -12px var(--accent); }
-@media (max-width: 600px) {
+@media (max-width: 720px) {
   .hero { padding-top: var(--space-6, 32px); padding-bottom: 20px; }
   .section { padding-top: var(--space-6, 32px); padding-bottom: var(--space-6, 32px); }
 }

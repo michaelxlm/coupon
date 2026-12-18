@@ -38,6 +38,9 @@ const SITE_URL_DEFAULT = (process.env.COUPON_SITE_URL || 'https://coupon.zangeng
 const TOP_N = 8;   // 比价表行数（验收下限：每场景 ≥5 张比价券卡）
 const GRID_TOP = 12; // 卡片网格张数
 const MIN_SHOW = 3;  // 低于此匹配数则回落热门池，避免场景页空壳
+// og:image 必须是绝对图片 URL（爬虫不保证能解析相对路径，站内手写页也一律用绝对形）。
+// 此前 topic/commercial 模板把 og:image 填成 {{CANONICAL}}（页面 HTML 地址），属无效图片。
+const OG_IMAGE_PATH = '/assets/img/og-cover.png';
 
 // 模板标记（与 topic-template.html 一一对应）：标记内整段覆盖，标记外不动
 const BLOCKS = {
@@ -246,17 +249,26 @@ function renderGrid(list) {
   return list.slice(0, GRID_TOP).map(buildCard).join('\n          ');
 }
 
-function faqItems(kw) {
-  return [
+function faqItems(kw, extras) {
+  const generic = [
     { q: `${kw}优惠券在哪里领？`, a: `本页已按省钱力度实时聚合 ${kw} 相关在券好物，点击任意券卡或比价行即跳转商家活动页领取，全页免费、无需登录、无解锁门槛。` },
     { q: `${kw}券领了怎么用更省？`, a: '先比价再凑单：对比到手价与券力度（满减门槛），把可用券叠加到商家活动页的满减/满赠上，最终优惠以商家活动页为准。' },
     { q: '页面价格会变动吗？', a: '券力度与到手价由各平台联盟实时同步，可能随时调整；本站按构建期最近一次快照排序展示，下单前请以商家活动页实时价格为准。' },
     { q: '本站参与交易或收费吗？', a: '不参与。本站仅作优惠券内容聚合与跳转，展示与核销由各平台官方活动页完成，不设付费墙、不收取任何费用。' },
   ];
+  // 条目自带 faq（品类专属问答）置顶替换前两条「只换关键词」的通用问答，保留后两条全站合规披露。
+  // 动因：Search Console「重复网页，Google 选择的规范网页与用户指定的不同」——buy/topic 页 FAQ 此前
+  // 逐页仅 kw 不同，是页面主体最大的逐字重复块；改此处必须与 jsonLdBlock 同源，否则可见问答与
+  // FAQPage 结构化数据不一致，触发富结果违规。
+  const custom = (Array.isArray(extras) ? extras : [])
+    .filter(f => f && String(f.q || '').trim() && String(f.a || '').trim())
+    .slice(0, 2)
+    .map(f => ({ q: String(f.q).trim(), a: String(f.a).trim() }));
+  return custom.length ? custom.concat(generic.slice(custom.length)) : generic;
 }
 
-function renderFaq(kw) {
-  const items = faqItems(kw);
+function renderFaq(kw, extras) {
+  const items = faqItems(kw, extras);
   return `<dl class="cp-faq">\n          ` + items.map(f => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join('\n          ') + '\n        </dl>';
 }
 
@@ -301,6 +313,7 @@ function buildTopicIndex(topics, counts, siteUrl) {
   const tpl = fs.readFileSync(path.join(ROOT, 'topic-index-template.html'), 'utf8');
   let html = tpl
     .split('{{CANONICAL}}').join(canonical)
+    .split('{{OG_IMAGE}}').join(siteUrl + OG_IMAGE_PATH)
     .split('content="noindex, nofollow"').join('content="index, follow"');
   html = replaceBlock(html, BLOCKS.jsonld, indexJsonLd(topics, canonical, siteUrl));
   html = replaceBlock(html, BLOCKS.index, renderIndexCards(topics, counts));
@@ -314,7 +327,7 @@ function jsonLdBlock(list, scene, url, siteUrl, sceneIntro) {
     const link = cardLink(c) || url;
     return LD.buildCouponListItem(c, i + 1, link);
   });
-  const faq = faqItems(scene.kw).map(f => ({
+  const faq = faqItems(scene.kw, scene.faq).map(f => ({
     '@type': 'Question',
     name: f.q,
     acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -434,6 +447,7 @@ function buildTopics(snapshot, siteUrlOpt, options) {
       .split('{{TITLE}}').join(t.title)
       .split('{{DESC}}').join(t.desc || '')
       .split('{{CANONICAL}}').join(canonical)
+      .split('{{OG_IMAGE}}').join(SITE_URL + OG_IMAGE_PATH)
       // 模板源件默认 noindex（防裸模板泄漏被收录）；生成的真实专题落地页恢复 index, follow 照常收录
       .split('content="noindex, nofollow"').join('content="index, follow"');
     // 结构化数据 / 导语 / 比价表 / 卡片网格 / FAQ —— 标记内整段覆盖，幂等
@@ -458,7 +472,7 @@ function buildTopics(snapshot, siteUrlOpt, options) {
 module.exports = { buildTopics, __helpers: {
   // 供 build-commercial.js（WO-121 高商业意图页）复用同一取数/渲染/口径，避免卡片、比价、JSON-LD 漂移
   buildPool, sceneList, sortScene, sortByValue, buildCard, renderCompare, renderGrid, renderFaq,
-  jsonLdBlock, applyChrome, replaceBlock, esc, safeUrl, cardLink, isLinkable, isExpired, BLOCKS, discountRange, shareSvg, shareLanding, checkText,
+  jsonLdBlock, applyChrome, replaceBlock, esc, safeUrl, cardLink, isLinkable, isExpired, BLOCKS, discountRange, shareSvg, shareLanding, checkText, OG_IMAGE_PATH,
 } };
 
 // 独立运行：读盘上快照后生成

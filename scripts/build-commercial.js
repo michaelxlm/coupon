@@ -44,6 +44,12 @@ const RELATED = ['<!-- COMMERCIAL:RELATED:START -->', '<!-- COMMERCIAL:RELATED:E
 const BUY_INDEX = ['<!-- COMMERCIAL:INDEX:START -->', '<!-- COMMERCIAL:INDEX:END -->'];
 const BUY_NAV = '/buy/index.html'; // 省钱攻略页在主菜单中的高亮落点（与 TOPIC_NAV 同机制）
 
+// 可索引下限：快照实证命中券数低于此值视为空壳/薄页，保持模板默认 noindex 且不进 sitemap。
+// 与中台 config.couponFront.commercialMinMatch（默认 3）同数不同用：中台那道闸跑在**生成期实时采样的券池**上，
+// 本闸跑在**构建期 coupon-snapshot.json 经 isLinkable/isExpired 过滤后的池子**上，两侧口径不一致
+// → 生成时 ≥3 命中、构建时 0 命中是常态（2026-12-18 实测 60 页中 25 页 cards=0），故构建端必须再设一道。
+const MIN_INDEX_CARDS = 3;
+
 // 省钱攻略页内链（区别于场景导购的 /topic/ 相关）：链到其他高商业意图页 + 攻略索引页
 function renderRelated(items, currentSlug) {
   const links = items.filter(t => t.slug !== currentSlug)
@@ -119,6 +125,7 @@ function buildBuyIndex(items, counts, siteUrl) {
   const tpl = fs.readFileSync(path.join(ROOT, 'buy-index-template.html'), 'utf8');
   let html = tpl
     .split('{{CANONICAL}}').join(canonical)
+    .split('{{OG_IMAGE}}').join(siteUrl + H.OG_IMAGE_PATH)
     // 模板源件默认 noindex；生成的真实索引页恢复 index, follow 照常收录
     .split('content="noindex, nofollow"').join('content="index, follow"');
   html = H.replaceBlock(html, H.BLOCKS.jsonld, buyIndexJsonLd(items, canonical, siteUrl));
@@ -143,40 +150,91 @@ function buildCommercial(snapshot, siteUrlOpt, options) {
   const outDir = path.join(ROOT, OUT_DIR);
   if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
 
-  const slugs = [];
+  /* 第一遍：取数 + 质量闸 + 重复组归并（根治 Search Console「重复网页，Google 选择的规范网页与用户指定的不同」）
+   * ① 空壳/薄页（cards < MIN_INDEX_CARDS）：保持模板 noindex、退出 sitemap，但文件仍写盘——
+   *    tar 增量同步不删远端旧文件（见 coupon pitfalls §一），停写只会留下旧版可索引的孤儿壳，noindex 覆盖才是正解。
+   * ② 命中券集合逐字相同的页互为重复：券数多者（同数取 slug 序前）为规范页，其余页 canonical 指向规范页
+   *    并退出 sitemap——把声明的 canonical 对齐到 Google 会自选的那个，而不是硬扛自指 canonical。
+   */
   const counts = {};
+  const prepared = [];
   items.forEach(function (t) {
     if (!t || !t.slug) return;
     const list = strictSceneList(pool, buckets, t); // buy 页严格取数：不灌热门、同品去重
     counts[t.slug] = list.length;
-    // AI 导语优先（构建期拉取）；未命中回落 commercial.json 静态导语/desc
+    prepared.push({ t: t, list: list, indexable: list.length >= MIN_INDEX_CARDS });
+  });
+
+  const couponSig = function (list) {
+    return list.map(c => String(c.tao_id || c._id || c.item_url || c.title)).join('|');
+  };
+  const winnerOf = new Map();
+  prepared.forEach(function (p) {
+    if (!p.indexable) return;
+    const sig = couponSig(p.list);
+    const prev = winnerOf.get(sig);
+    if (!prev || p.list.length > prev.list.length
+      || (p.list.length === prev.list.length && p.t.slug < prev.t.slug)) winnerOf.set(sig, p);
+  });
+  const mergedInto = new Map();
+  prepared.forEach(function (p) {
+    if (!p.indexable) return;
+    const winner = winnerOf.get(couponSig(p.list));
+    if (winner && winner !== p) mergedInto.set(p.t.slug, winner.t.slug);
+  });
+
+  // 站内入口只保留「过闸且是本组规范页」的条目：被 noindex 与被归并的页不再出现在索引页卡片、相关互链里。
+  // 否则 buy/index.html 会指向一堆不会进索引的页（显示「券源上新中」），既浪费用户点击也浪费互链传递的权重。
+  const openItems = prepared
+    .filter(p => p.indexable && !mergedInto.get(p.t.slug))
+    .map(p => p.t);
+
+  /* 第二遍：渲染写盘 */
+  const slugs = [];
+  let gated = 0;
+  let merged = 0;
+  prepared.forEach(function (p) {
+    const t = p.t;
+    const list = p.list;
+    // AI 导语优先（构建期拉取）；未命中回落条目自带 intro（中台已按条目生成，逐页唯一）/desc
     const aiIntro = String(aiIntros[t.slug] || '').trim();
     const intro = aiIntro || String(t.intro || t.desc || '').trim();
     const introSource = aiIntro ? 'ai' : 'fallback';
-    const canonical = SITE_URL + '/buy/' + t.slug + '.html';
+    const loserInto = mergedInto.get(t.slug) || '';
+    const canonical = SITE_URL + '/buy/' + (loserInto || t.slug) + '.html';
     let html = tpl
       .split('{{SLUG}}').join(t.slug)
       .split('{{KW}}').join(t.kw)
       .split('{{TITLE}}').join(t.title)
       .split('{{DESC}}').join(t.desc || '')
       .split('{{CANONICAL}}').join(canonical)
-      // 模板源件默认 noindex（防裸模板泄漏被收录）；生成的真实省钱攻略落地页恢复 index, follow 照常收录
-      .split('content="noindex, nofollow"').join('content="index, follow"');
+      .split('{{OG_IMAGE}}').join(SITE_URL + H.OG_IMAGE_PATH);
+    // 模板源件默认 noindex（防裸模板泄漏被收录）；仅过闸页恢复 index, follow 照常收录
+    if (p.indexable) html = html.split('content="noindex, nofollow"').join('content="index, follow"');
     // JSON-LD / 导语 / 比价表 / 卡片网格 / FAQ / 相关攻略 —— 标记内整段覆盖，幂等
     html = H.replaceBlock(html, H.BLOCKS.jsonld, H.jsonLdBlock(list, t, canonical, SITE_URL, intro));
     html = H.replaceBlock(html, H.BLOCKS.intro, `<p class="hero-sub" data-intro-source="${introSource}">${H.esc(intro)}</p>`);
     html = H.replaceBlock(html, H.BLOCKS.compare, list.length ? H.renderCompare(list, t.kw) : '<p class="cp-empty">该品类实时比价正在上新，稍后再来。</p>');
     html = H.replaceBlock(html, H.BLOCKS.grid, H.renderGrid(list));
-    html = H.replaceBlock(html, H.BLOCKS.faq, H.renderFaq(t.kw));
-    html = H.replaceBlock(html, RELATED, renderRelated(items, t.slug));
+    html = H.replaceBlock(html, H.BLOCKS.faq, H.renderFaq(t.kw, t.faq));
+    html = H.replaceBlock(html, RELATED, renderRelated(openItems, t.slug));
     html = applyBuyChrome(html);
     fs.writeFileSync(path.join(outDir, t.slug + '.html'), html, 'utf8');
-    console.log('[build-commercial] buy/' + t.slug + '.html：比价 ' + Math.min(list.length, 8) + ' 行 / 卡片 ' + Math.min(list.length, 12) + ' 张 / 导语 ' + (introSource === 'ai' ? 'AI' : '静态兜底'));
-    slugs.push(t.slug);
+    if (!p.indexable) {
+      gated++;
+      console.log('[build-commercial] buy/' + t.slug + '.html：在券 ' + list.length + ' < ' + MIN_INDEX_CARDS + ' → 保持 noindex，不进 sitemap');
+    } else if (loserInto) {
+      merged++;
+      console.log('[build-commercial] buy/' + t.slug + '.html：与 buy/' + loserInto + '.html 券集合相同 → canonical 归并，不进 sitemap');
+    } else {
+      console.log('[build-commercial] buy/' + t.slug + '.html：比价 ' + Math.min(list.length, 8) + ' 行 / 卡片 ' + Math.min(list.length, 12) + ' 张 / 导语 ' + (introSource === 'ai' ? 'AI' : '静态兜底'));
+      slugs.push(t.slug);
+    }
   });
-  buildBuyIndex(items.filter(t => t && t.slug), counts, SITE_URL);
+  buildBuyIndex(openItems, counts, SITE_URL);
   slugs.push('index');
-  console.log('[build-commercial] 完成，共 ' + (slugs.length - 1) + ' 个高商业意图省钱攻略页 + 1 个索引页');
+  console.log('[build-commercial] 完成：可索引省钱攻略页 ' + (slugs.length - 1) + ' 个 + 1 个索引页'
+    + '（空壳/薄页 noindex ' + gated + ' 个，重复组归并 ' + merged + ' 个，共 ' + prepared.length + ' 条目）');
   return slugs;
 }
 

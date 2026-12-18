@@ -409,6 +409,36 @@ function firstJsonLdValid(file) {
   }
 }
 
+// 15b) buy 页索引一致性（Search Console「重复网页，Google 选择的规范网页与用户指定的不同」回归闸）
+// 口径：进了 sitemap 的 /buy/ 页必须 ① 文件存在 ② 非 noindex ③ canonical 自指；
+// 被质量闸挡下的空壳/薄页与被归并的重复页只能以 noindex / canonical 指向规范页的形式存在，不得进图。
+{
+  let map = '';
+  try { map = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8'); } catch (e) { warn('sitemap.xml 不可读，跳过 buy 索引一致性：' + e.message); }
+  if (map) {
+    const inMap = (map.match(/<loc>[^<]*\/buy\/([^<]+)\.html<\/loc>/g) || [])
+      .map(s => s.replace(/^.*\/buy\//, '').replace(/\.html<\/loc>$/, ''));
+    const bad = [];
+    inMap.forEach(function (slug) {
+      const f = path.join(ROOT, 'buy', slug + '.html');
+      if (!fs.existsSync(f)) { bad.push(slug + ' 缺文件'); return; }
+      const html = fs.readFileSync(f, 'utf8');
+      if (/<meta[^>]+name="robots"[^>]*content="[^"]*noindex/i.test(html)) bad.push(slug + ' noindex 却在图');
+      const canon = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || '';
+      if (canon && canon.indexOf('/buy/' + slug + '.html') === -1) bad.push(slug + ' canonical 非自指');
+    });
+    let gated = 0;
+    try {
+      fs.readdirSync(path.join(ROOT, 'buy')).forEach(function (n) {
+        if (!/^buy-.*\.html$/.test(n)) return;
+        if (/<meta[^>]+name="robots"[^>]*content="[^"]*noindex/i.test(fs.readFileSync(path.join(ROOT, 'buy', n), 'utf8'))) gated++;
+      });
+    } catch (e) { /* buy/ 缺失已由 15) 报 */ }
+    if (bad.length) err('buy 页索引一致性：' + bad.join('；'));
+    else ok('buy 页 sitemap 与 noindex/canonical 一致（进图 ' + inMap.length + ' 条，质量闸外 noindex ' + gated + ' 页）');
+  }
+}
+
 // 16) sitemap 门禁：核心入口与全部品类页必须在图中
 {
   let map = '';

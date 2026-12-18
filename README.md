@@ -101,7 +101,7 @@ coupon/
 │   ├── categories.json 21 品类元数据（slug/name/kw/icon/desc，品类页与 build.js 共用）
 │   └── coupon-snapshot.json 构建期兜底快照（首页精选/日周月榜/全部好物/品类按 kw/drops 力度榜/detailIds 详情白名单），运行时后端不可达时回退渲染，nginx 放行 `/data/coupon-snapshot.json`
 ├── deploy/nginx.conf   部署配置（server_name 与证书路径按域名填）
-├── robots.txt / sitemap.xml  （sitemap 由 build.js 重写：固定页 + cat/* + /p/* 详情页 + /drops + /guides* + /topic/* + /buy/* + guide/calculator/holidays/about，线上 2026-12-18 实读 **168 条**：/p/ 96 + /buy/ 32 + /cat/ 21 + /topic/ 8 + /guides 1 + 其余固定页；favorites / my-alerts / double11 为 noindex 不入；/buy/* 属**条件收录**，口径见下方 WO-121 节。条数是动态值，引用一律现读产物，历史读数 160 / 181 / 221 / 234 已作废）
+├── robots.txt / sitemap.xml  （sitemap 由 build.js 重写：固定页 + cat/* + /p/* 详情页 + /drops + /guides* + /topic/* + /buy/* + guide/calculator/holidays/about，线上 2026-12-18 实读 **170 条**：/p/ 101 + /buy/ 29 + /cat/ 21 + /topic/ 8 + /guides 1 + 其余固定页；favorites / my-alerts / double11 为 noindex 不入；/buy/* 属**条件收录**，口径见下方 WO-121 节。条数是动态值，引用一律现读产物，历史读数 160 / 181 / 221 / 234 已作废）
 └── .github/workflows/deploy.yml  push-to-deploy（39.107 上的 self-hosted runner 执行）
 ```
 
@@ -257,7 +257,7 @@ python -m http.server 8080
 - **下发接口**：`GET /api/v1/front/coupon/content/commercialList`（sourceGuard 覆盖前缀、只回 published、字段白名单 7 项、异常降级 `[]`）。
 - **生产验证**（2026-10-25）：首轮 `{sampled:6000, seeds:8, produced:8, published:8, rejected:0}`；8 个新 buy 页外网 200、`/buy/` 入口收录、sitemap buy 共 21 条（12 seed + 8 AI + 1 索引）；8 页全文扫描 14 个绝对化用语 0 命中。
 - **日常运转**：任务已启用、每日滚动生成至上限；coupon 每次构建自动合并最新已发布条目，无需人工干预。
-- **2026-12-18 收录口径转向「条件收录 + 重复归并」**（GSC「重复网页」告警批次）：根因是条目 `match` 重叠产出内容几乎相同的薄页，修法在构建端而非声明层——`build-commercial.js` 按命中券卡数 ≥ `MIN_INDEX_CARDS=3` 才转 `index,follow` 并进图（薄页保持模板默认 `noindex` 且退出 sitemap，**文件仍写盘**以免坏链），券集合逐字相同的页互为重复、canonical 归并到券数多者；`selfcheck.js` 15b 为回归闸。中台侧只加**增量**护栏 `couponFront.commercialOverlapGuard`（同义变体 `overlap` 拒因），**不为去重删存量条目行**（本站部署 `tar xmf` 只增不删，停写会留下 `index,follow` 却不在 sitemap 的孤儿页）。线上 `/buy/` 57 → 32、sitemap 总 168 条；口径见 [`knowledge/40-platform/治理/04-处置记录档案.md`](../knowledge/40-platform/治理/04-处置记录档案.md) · 4.607 与 [`knowledge/10-projects/coupon/decisions.md`](../knowledge/10-projects/coupon/decisions.md)。
+- **2026-12-18 收录口径转向「条件收录 + 重复归并」**（GSC「重复网页」告警批次）：根因是条目 `match` 重叠产出内容几乎相同的薄页，修法在构建端而非声明层——`build-commercial.js` 按命中券卡数 ≥ `MIN_INDEX_CARDS=3` 才转 `index,follow` 并进图（薄页保持模板默认 `noindex` 且退出 sitemap，**文件仍写盘**以免坏链），券集合逐字相同的页互为重复、canonical 归并到券数多者；`selfcheck.js` 15b 为回归闸。中台侧只加**增量**护栏 `couponFront.commercialOverlapGuard`（同义变体 `overlap` 拒因），**不为去重删存量条目行**（本站部署 `tar xmf` 只增不删，停写会留下 `index,follow` 却不在 sitemap 的孤儿页）。线上 `/buy/` 57 → 32（同日再次重建 29）、sitemap 总 168 → 170 条；口径见 [`knowledge/40-platform/治理/04-处置记录档案.md`](../knowledge/40-platform/治理/04-处置记录档案.md) · 4.607 与 [`knowledge/10-projects/coupon/decisions.md`](../knowledge/10-projects/coupon/decisions.md)。
 
 ## 商家信息结构化数据（Search Console「宁缺毋错」口径 · 2026-11-11）
 

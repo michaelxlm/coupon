@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0",
-  "updated": "2026-12-08",
+  "version": "1.4.0",
+  "updated": "2026-12-18",
   "source": "knowledge/40-platform/治理/05-项目优化建议.md §Part 6 五 功能归属与迁移总览（原 07 已并入）；WO-156 ⑥ 微信能力卡登记（原引用的 11-开发任务清单.md 未迁入 knowledge vault，工单口径以 05 待办台账为准）",
   "note": "跨站能力单一事实源。每站对外可嵌入能力唯一清单，供前端软互联出站组件（WO-83）与功能落点评估脚本 feature-placement.js（WO-79）同一份数据消费。改动本文件即六站同步。",
   "fieldLegend": {
@@ -16,7 +16,7 @@
     "audience": "public（默认，面向所有访问者）| internal（内部/管理页，需鉴权或仅限 owner 使用，不出站卡）"
   },
   "embedAllowlist": {
-    "note": "H5 端 iframe / web-view 硬内嵌的跨站域名业务白名单（WO-84）。仅列于此的站点 origin 可被本站内嵌；小程序端永依 E7 不内嵌 H5，本白名单只对 H5 生效。域名备案接入（WO-56）不作为本白名单开关——按业务直接放行，服务端各站 nginx 以 CSP frame-ancestors 同步放行这些 origin。",
+    "note": "H5 端 iframe / web-view 硬内嵌的跨站域名业务白名单（WO-84）。仅列于此的站点 origin 可被本站内嵌（前端「嵌入」模态展示口径）；小程序端永依 E7 不内嵌 H5，本白名单只对 H5 生效。域名备案接入（WO-56）不作为本白名单开关——按业务直接放行。注：自 WO-116 起各静态站 nginx 已不再下发 frame-ancestors / X-Frame-Options，服务端不再同步限制嵌入来源，本清单仅约束本站主动内嵌谁，不再是被嵌准入名单。",
     "origins": {
       "color-tool": "https://2002cs.com",
       "visitor": "https://fangkelianmeng.com",

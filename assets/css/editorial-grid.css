@@ -274,11 +274,17 @@
 [data-editorial] .entry-list p { display: none; }
 [data-editorial] #news .post-meta { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ed-muted); }
 
-/* 统计卡：一条读数带，不用等宽方卡与装饰 */
+/* 统计卡：一条读数带，不用等宽方卡与装饰。
+   2026-12-18 修（history 首屏实测）：原 grid-auto-flow:column + 每列 1fr 把 5 个读数 +
+   来源说明（.stats-source 也是 .stats 的子节点）挤成 6 列，1920 宽下来源说明占 179px
+   被压成竖排，390 宽下每格 80px、数字「64 / 100」竖排且第 4 格被裁到屏外。
+   改为 auto-fit minmax 自适应：桌面 5 格一行、平板 2~3 格、手机 2 格；
+   来源说明 grid-column:1/-1 独占整行（桌面原先被挤成第 6 列窄块）。
+   本站是九站中唯一渲染 .stats 的 editorial 站，故该修正对其余八站零影响。 */
 [data-editorial] .stats {
   display: grid !important;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+  grid-auto-flow: row !important;
   gap: 0 !important;
   padding: 0 !important;
   border: 1px solid var(--ed-line) !important;
@@ -286,9 +292,11 @@
   overflow: hidden;
 }
 [data-editorial] .stat {
+  min-width: 0;
   padding: 16px 20px !important;
   border: 0 !important;
   border-right: 1px solid var(--ed-line) !important;
+  border-bottom: 1px solid var(--ed-line) !important;
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -296,6 +304,14 @@
 [data-editorial] .stat:last-child { border-right: 0 !important; }
 [data-editorial] .stat-value { font-size: 24px !important; font-variant-numeric: tabular-nums; }
 [data-editorial] .stat-label { font-size: 12px !important; }
+[data-editorial] .stats-source {
+  grid-column: 1 / -1 !important;
+  border-right: 0 !important;
+  border-bottom: 0 !important;
+  padding: 14px 20px !important;
+  text-align: left !important;
+  line-height: 1.7;
+}
 
 /* 移动端首屏：压缩留白，标题左对齐，文字不被截断 */
 @media (max-width: 720px) {

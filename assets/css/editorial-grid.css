@@ -8,8 +8,9 @@
 @charset "UTF-8";
 
 :root {
-  --ed-max: 1140px;
-  --ed-read: 720px;
+  /* 全屏口径：编辑式栅格不再收窄页面与正文栏。 */
+  --ed-max: none;
+  --ed-read: none;
   --ed-brand: var(--ss-brand, #3b6cff);
   --ed-bg: var(--ss-bg, #fff);
   --ed-surface: var(--ss-surface, #f6f8fc);
@@ -108,12 +109,16 @@
 [data-editorial] .hero-visual > * + *,
 [data-editorial] .hero-preview > * + * { margin-top: 16px; }
 
-/* 区块与栅格：一组内的间距小于组间间距 */
+/* 区块与栅格：一组内的间距小于组间间距。
+   页脚 .ss-related 不是内容 section，不套 --ed-section，否则页脚被撑高 128px。 */
 [data-editorial] .home-section,
-[data-editorial] .section,
-[data-editorial] .ss-related {
+[data-editorial] .section {
   padding-block: var(--ed-section) !important;
   border-top: 1px solid var(--ed-line);
+}
+[data-editorial] .ss-related {
+  padding-block: 0 !important;
+  border-top: 0 !important;
 }
 [data-editorial] .section-title {
   display: flex;
@@ -154,12 +159,12 @@
 [data-editorial] .article-layout,
 [data-editorial] .content-layout {
   display: grid;
-  grid-template-columns: minmax(0, var(--ed-read)) minmax(220px, 260px);
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
   gap: 48px;
   align-items: start;
 }
 [data-editorial] .article-body,
-[data-editorial] .content-main { max-width: var(--ed-read); }
+[data-editorial] .content-main { max-width: none; }
 [data-editorial] .article-body p,
 [data-editorial] .content-main p { margin-block: 0 16px; }
 [data-editorial] .article-body h2,

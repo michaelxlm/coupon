@@ -79,7 +79,14 @@
     'wx-menu', 'wx-reply', 'wx-qrcode', 'hub',
     // WO-174：微信贴图话题活动链接 / 小程序码带来的公域流量，单独成列看承接转化
     'wx-topic',
+    // 链接磁铁（WO-116 转向）：第三方内嵌本站工具后经署名回链进来的引荐。
+    //   与中台 channelSrcHelper.CHANNEL_LABELS 同批登记（check-hygiene 双向对账）；
+    //   一级维度只放这一个 code，embed_<site>_<tool> 的工具粒度由下方前缀规则归一进来。
+    'embed',
   ];
+
+  // 嵌入组件渠道码：embed_<site>_<tool> 归一为 'embed'（与服务端 EMBED_SRC_RE 同口径）
+  var EMBED_SRC_RE = /^embed[_-][a-z0-9_-]{1,26}$/;
 
   /** 渠道值归一：只保留小写字母/数字/下划线/短横线，且必须在白名单内 */
   function normalizeSrc(value) {
@@ -89,6 +96,8 @@
     for (var i = 0; i < SRC_ALLOWED.length; i++) {
       if (SRC_ALLOWED[i] === v) return v;
     }
+    // 嵌入组件渠道码归一：不先拦就到不了服务端的同名归一，会被当成未归因丢掉
+    if (EMBED_SRC_RE.test(v)) return 'embed';
     return '';
   }
 

@@ -583,6 +583,8 @@ function renderErrorPage(site, cfg, refs, status, sourceDigest) {
     ? ['页面不存在', '您访问的页面不存在或已迁移，请返回首页继续浏览。']
     : ['服务暂时不可用', '服务暂时无法完成请求，请稍后重试或返回首页。'];
   const tokens = tokensHref(site);
+  // 错误页此前漏 nav-seamless:v1（check:nav-seamless 的 1 页缺口）：与站群页同源注入
+  const navSeamless = NAVIGATION.renderNavSeamless({ site: site.key });
   return '<!doctype html>\n<html lang="zh-CN" data-theme-default="light">\n<head>\n' +
     '<meta charset="utf-8">\n' + normalizeViewport('<head>\n</head>').replace(/<\/?head>/g, '') + '\n' +
     PARTIALS.renderThemeBoot({ legacy: THEME_LEGACY[site.key] || [] }) + '\n' +
@@ -590,7 +592,7 @@ function renderErrorPage(site, cfg, refs, status, sourceDigest) {
     '<meta name="robots" content="noindex,follow">\n' +
     '<meta name="description" content="' + esc(copy[1]) + '">\n' +
     (sourceDigest ? '<meta name="xuyiheng-source-digest" content="' + esc(sourceDigest) + '">\n' : '') +
-    '<link rel="stylesheet" href="' + tokens + '">\n' + renderCss(refs) + '\n</head>\n<body data-page="' + status + '">\n' +
+    '<link rel="stylesheet" href="' + tokens + '">\n' + renderCss(refs) + '\n' + navSeamless + '\n</head>\n<body data-page="' + status + '">\n' +
     '<main id="main" class="section"><div class="container">\n' +
     '<h1>' + status + ' · ' + esc(copy[0]) + '</h1>\n<p>' + esc(copy[1]) + '</p>\n' +
     '<p><a class="btn" href="/">返回首页</a> <a class="btn btn-ghost" href="' + esc(site.sitemap) + '">查看站点地图</a></p>\n' +

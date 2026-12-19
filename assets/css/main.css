@@ -131,12 +131,12 @@ h3 { font-size: 1.1875rem; }
 p { margin: 0 0 var(--space-3, 12px); }
 p:last-child { margin-bottom: 0; }
 
-/* W0: 全站统一容器宽度，与 site-shell 的 .ss-wrap(max-width:1140px) 对齐，
-   tokens.css 里已定义 --maxw:1140px，之前 1920px 导致宽屏上内容无限拉伸 */
+/* 全屏口径：页面级容器不设最大宽度、不居中，横向呼吸交给 padding。
+   宽度限制只留给组件级元素（图片 / 弹层 / 表格等），不再约束页面阅读区。 */
 .container {
   width: 100%;
-  max-width: var(--maxw, 1140px);
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding: 0 var(--space-5, 24px);
 }
 
@@ -144,7 +144,7 @@ p:last-child { margin-bottom: 0; }
 .section-sm { padding: var(--space-4, 16px) 0; }
 .section-soft { background: var(--bg-soft); }
 section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
-.section-head { max-width: 860px; margin: 0 auto var(--space-4, 16px); text-align: center; }
+.section-head { max-width: none; margin: 0 0 var(--space-4, 16px); text-align: center; }
 .section-head.left { margin-left: 0; text-align: left; }
 .eyebrow {
   display: inline-block;
@@ -283,9 +283,9 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
   background: transparent;
   border-bottom: 1px solid var(--border);
 }
-.hero-inner { max-width: var(--maxw, 1140px); }
+.hero-inner { max-width: none; }
 .hero h1 { margin-bottom: var(--space-2, 8px); }
-.hero-sub { font-size: 0.975rem; color: var(--text-muted); max-width: 760px; }
+.hero-sub { font-size: 0.975rem; color: var(--text-muted); max-width: none; }
 .hero .btn-row { margin-top: 20px; }
 
 /* ---------------------------------- 统计 ---------------------------------- */
@@ -427,7 +427,7 @@ table.compare td { color: var(--text-muted); }
 }
 
 /* ----------------------------------- FAQ ---------------------------------- */
-.faq-list { max-width: 100%; margin: 0 auto; display: grid; gap: var(--space-3, 12px); }
+.faq-list { margin: 0; display: grid; gap: var(--space-3, 12px); }
 details.faq {
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -584,8 +584,8 @@ details.faq .faq-body { padding: 0 var(--space-4, 16px) var(--space-3, 12px); co
 
 /* --------------------------------- 空状态 --------------------------------- */
 .empty-state {
-  max-width: 640px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding: 28px var(--space-5, 24px);
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-lg);
@@ -601,7 +601,7 @@ details.faq .faq-body { padding: 0 var(--space-4, 16px) var(--space-3, 12px); co
   position: fixed;
   left: 50%;
   bottom: 40px;
-  z-index: 99;
+  z-index: var(--z-toast);
   transform: translate(-50%, 16px);
   padding: var(--space-3, 12px) 20px;
   border-radius: var(--radius-sm);

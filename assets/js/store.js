@@ -431,6 +431,7 @@
       card.appendChild(img);
     }
     var closeBtn = doc.createElement('button'); closeBtn.type = 'button'; closeBtn.className = 'rs-close'; closeBtn.textContent = '我知道了';
+    closeBtn.setAttribute('aria-label', '关闭提醒引导');
     card.appendChild(closeBtn);
     mask.appendChild(card);
     doc.body.appendChild(mask);

@@ -2484,8 +2484,8 @@
     autoFooter: true,
     // 是否自动在页脚区补一个话题活动码位（WO-176②，[data-mp-slot="topic"]）；九站可在引入前设 autoTopic:false 关掉
     autoTopic: true,
-    // 码图展示边长(px)：112 是页脚窄栏里仍能扫清的最小舒适值；manifest.width 决定源图分辨率
-    size: 112,
+    // 码图展示边长(px)：页脚压缩后取 80，manifest.width 仍保留高分辨率源图，保证可扫
+    size: 80,
     debug: false,
     scheme: 'auto', // auto | light | dark
     langSkip: true, // 英文页不展示（WO-140 拍板口径）
@@ -2565,7 +2565,7 @@
 
   var STYLE = [
     // 卡片：与站内广告位（.adsl-card）共用同一套中性色板，Shadow DOM 内自绘但视觉对齐；color:inherit 随宿主明暗自适应
-    '.mps{box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;margin:24px 0;padding:12px 16px;',
+    '.mps{box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;margin:4px 0;padding:8px 12px;',
     'font-family:inherit;font-size:14px;line-height:1.45;color:inherit;text-align:left;',
     'border:1px solid rgba(128,128,128,.28);border-radius:12px;background:rgba(128,128,128,.05);box-shadow:0 1px 2px rgba(0,0,0,.04);}',
     '.mps *{box-sizing:border-box;}',

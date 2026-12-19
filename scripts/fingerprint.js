@@ -12,6 +12,7 @@
  *
  * 用法：
  *   node scripts/fingerprint.js            # 按 site.json 模式运行（CI 用）
+ *   node scripts/fingerprint.js --help     # 只打印用法，早退不刷新任何资源
  *   node scripts/fingerprint.js --dry      # 仅报告命中，不落盘（rename 模式）
  *   node scripts/fingerprint.js --verbose  # 打印每条改写明细（rename 模式）
  *   require('./fingerprint').run()         # build.js 调用，返回 manifest（manifest 模式）
@@ -634,7 +635,12 @@ function run(opts) {
 }
 
 if (require.main === module) {
-  run();
+  // --help / -h 早退：只打印用法，绝不进入 run() 触发全站指纹刷新。
+  if (process.argv.includes('--help') || process.argv.includes('-h')) {
+    console.log('用法：node scripts/fingerprint.js [--dry] [--verbose] [--only=stem1,stem2] [--help]');
+  } else {
+    run();
+  }
 }
 
 module.exports = { run, resolveMode };

@@ -102,6 +102,7 @@
 .cp-search input {
   width: 260px;
   max-width: 60vw;
+  min-width: 0;
   /* 触控目标 ≥44px（WO-114：原 42px，与右侧搜索按钮同高对齐） */
   height: 44px;
   padding: 0 16px;
@@ -118,7 +119,10 @@
   min-height: 44px;
   min-width: 44px;
   height: 44px;
-  padding: 0 20px;
+  /* 390px 下「搜索」两字不折行：按钮不参与 flex 收缩 */
+  white-space: nowrap;
+  flex: 0 0 auto;
+  padding: 0 16px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: var(--accent-solid);
@@ -741,13 +745,15 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .cp-alert.is-on:hover { color: #fff; }
 .cp-expire.is-hot { background: var(--coupon-red); color: #fff; }
 
-/* 降价/到期提醒引导弹窗（web-push 已下线 → 点「开启提醒」走公众号网页授权，store.js showRemindGuide） */
-.rs-mask { position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, .55); display: flex; align-items: center; justify-content: center; padding: 20px; }
-.rs-card { background: var(--surface, #fff); color: var(--text, #222); border-radius: var(--radius, 14px); padding: 24px 20px; max-width: 320px; width: 100%; text-align: center; box-shadow: 0 12px 40px rgba(0, 0, 0, .22); }
+/* 降价/到期提醒引导：改为底部卡片，去掉 fixed 全屏遮罩，一进页面不盖住首屏券卡；
+   关闭按钮 / Esc / 焦点陷阱仍由 store.js openRemindModal 提供。 */
+.rs-mask { position: fixed; inset: auto 0 0 0; z-index: var(--z-backdrop); background: transparent; display: flex; align-items: flex-end; justify-content: center; padding: 12px; pointer-events: none; }
+.rs-card { pointer-events: auto; background: var(--surface, #fff); color: var(--text, #222); border-radius: var(--radius, 14px); padding: 24px 20px; max-width: 320px; width: 100%; max-height: calc(100dvh - 24px); overflow-y: auto; text-align: center; box-shadow: 0 12px 40px rgba(0, 0, 0, .22); }
 .rs-title { font-size: 1.05rem; font-weight: var(--weight-bold, 700); margin: 0 0 6px; }
 .rs-sub { font-size: .8125rem; color: var(--text-muted); line-height: 1.6; margin: 0 0 var(--space-3, 12px); }
-.rs-img { width: 180px; height: 180px; border-radius: 10px; background: #fff; display: block; }
-.rs-close { border: 1px solid var(--border-strong, #ccc); background: transparent; color: var(--text-muted); border-radius: var(--radius-pill, 999px); padding: 7px 24px; font-size: .875rem; cursor: pointer; font-family: inherit; }
+.rs-img { width: 180px; height: 180px; border-radius: 10px; background: #fff; display: block; margin: 0 auto var(--space-2, 8px); }
+.rs-close { min-height: 44px; border: 1px solid var(--border-strong, #ccc); background: transparent; color: var(--text-muted); border-radius: var(--radius-pill, 999px); padding: 7px 24px; font-size: .875rem; cursor: pointer; font-family: inherit; }
+.rs-close:hover { color: var(--accent); border-color: var(--accent); }
 
 /* ---------------------------------- 回到顶部 ---------------------------------- */
 /* 右下角落位与尺寸走 --float-* 令牌（tokens.css 分发）；--float-bottom 已含 env(safe-area-inset-bottom) */
@@ -755,7 +761,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
   position: fixed;
   right: var(--float-inset, 24px);
   bottom: var(--float-bottom, calc(24px + env(safe-area-inset-bottom, 0px)));
-  z-index: 50;
+  z-index: var(--z-fixed);
   /* 触控目标 ≥44px（审计 T5）：--float-size 即 --tap-min */
   width: var(--float-size, 44px);
   height: var(--float-size, 44px);
@@ -919,7 +925,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .ma-guide-qr-img { border: 1px solid var(--border); border-radius: var(--radius-sm, 8px); background: #fff; padding: 6px; }
 .ma-guide-qr-tip { margin: 0; font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6; }
 /* ------------------------- 非微信环境 · 站内底部关注引导条（store.js mountFollowBanner 注入） ------------------------- */
-.oa-banner { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 9998; display: flex; align-items: center; gap: var(--space-3, 12px); width: min(92vw, 460px); padding: 12px var(--space-3, 12px); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius, 14px); box-shadow: 0 8px 28px rgba(0, 0, 0, .16); }
+.oa-banner { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: var(--z-toast); display: flex; align-items: center; gap: var(--space-3, 12px); width: min(92vw, 460px); padding: 12px var(--space-3, 12px); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius, 14px); box-shadow: 0 8px 28px rgba(0, 0, 0, .16); }
 .oa-banner-qr { width: 64px; height: 64px; flex: 0 0 auto; border-radius: var(--radius-sm, 8px); border: 1px solid var(--border); background: #fff; }
 .oa-banner-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
 .oa-banner-txt strong { font-size: .9rem; }
@@ -1010,7 +1016,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .gd-date { font-size: 0.75rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
 /* 文章页 */
-.gd-article .container { max-width: var(--maxw-read, 760px); }
+.gd-article .container { max-width: none; margin: 0; }
 .gd-crumb { font-size: 0.8125rem; color: var(--text-muted); margin-bottom: var(--space-3, 12px); }
 .gd-crumb a { color: var(--text-muted); text-decoration: none; }
 .gd-crumb a:hover { color: var(--coupon-red); }
@@ -1076,7 +1082,7 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 /* 场景页标题：左对齐 + 收字号，hero 不再占半屏 */
 #topicTitle { margin: 0 0 12px; text-align: left; font-size: clamp(24px, 3vw, 32px); }
 body[data-page="topic"] .hero { padding: 20px 0 20px; }
-body[data-page="topic"] .hero-sub { font-size: 0.9375rem; max-width: 900px; }
+body[data-page="topic"] .hero-sub { font-size: 0.9375rem; max-width: none; }
 .cp-compare {
   width: 100%;
   border-collapse: collapse;
@@ -1176,6 +1182,22 @@ body[data-page="topic"] .hero-sub { font-size: 0.9375rem; max-width: 900px; }
   .cp-top-rank { width: 20px; height: 20px; font-size: 0.75rem; }
   .cp-top-name { font-size: 0.75rem; }
   .cp-top-go { display: none; }
+}
+
+/* 420px 以下：进一步收紧 hero / chip / 筛选区，让首屏券卡更早露出 */
+@media (max-width: 420px) {
+  body[data-page="coupon"] .hero { padding: 8px 0; }
+  .hero h1 { font-size: 1.375rem; }
+  .hero-sub { font-size: .8125rem; }
+  .cp-cats, .cp-his { gap: 4px; }
+  .cp-cat-chip, .cp-his-chip { min-height: 40px; padding: 0 10px; font-size: .75rem; }
+  .cp-toolbar { gap: 6px; }
+  .cp-tabs { padding: 2px; }
+  .cp-tab { min-height: 40px; padding: var(--space-1, 4px) var(--space-2, 8px); font-size: .8125rem; }
+  .cp-sort select { max-width: 104px; }
+  .cp-search { gap: 6px; }
+  .cp-search button { padding: 0 12px; }
+  .cp-grid { gap: 8px; }
 }
 
 

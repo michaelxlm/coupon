@@ -133,7 +133,7 @@
     '.mgx-tool-ico{font-size:20px;line-height:1.2;}',
     '.mgx-tool-name{font-size:13px;font-weight:600;color:#1d4ed8;}',
     '.mgx-tool-tag{font-size:11.5px;color:#57606a;line-height:1.4;}',
-  ].join('');
+  ];
 
   function escapeHtml(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {

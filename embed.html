@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-theme-default="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>嵌入指南 · 把实时折扣卡片放进你的页面 | 小满券仓</title>
+  <meta name="description" content="把小满券仓的实时折扣卡片嵌入自己的博客、作品集或后台页面：粘贴一段 iframe 即可，实时展示全网优惠券并带署名回链。任意站点可直接嵌入，无需申请、无需注册。">
+  <meta name="keywords" content="优惠券嵌入组件,iframe 嵌入,实时折扣卡片,embed,postMessage 高度自适应,领券挂件">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="/assets/img/favicon.svg">
+  <link rel="canonical" href="https://coupon.zangeng.com/embed.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="小满券仓">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="嵌入指南 · 把实时折扣卡片放进你的页面">
+  <meta property="og:description" content="粘贴一段 iframe，把实时折扣卡片放进你的页面。任意站点可直接嵌入，无需申请。">
+  <meta property="og:url" content="https://coupon.zangeng.com/embed.html">
+  <meta property="og:image" content="https://coupon.zangeng.com/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"小满券仓 实时折扣卡片嵌入组件","url":"https://coupon.zangeng.com/embed.html","applicationCategory":"ShoppingApplication","description":"可粘贴 iframe 的实时优惠券嵌入组件，含署名回链与高度自适应","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"小满券仓","url":"https://coupon.zangeng.com"}}</script>
+  <script>(function(){try{function m(q){return !!(window.matchMedia&&window.matchMedia(q).matches);}var k="mrx_theme",t=localStorage.getItem(k);if(t!=="auto"&&t!=="light"&&t!=="dark"){var o=["__theme"];for(var i=0;i<o.length;i++){var v=localStorage.getItem(o[i]);if(v==="light"||v==="dark"){t=v;break;}}}if(t!=="light"&&t!=="dark"){t=m("(prefers-color-scheme: dark)")?"dark":m("(prefers-color-scheme: light)")?"light":(document.documentElement.getAttribute("data-theme-default")==="dark"?"dark":"light");}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/css/tokens.sKPVz5auhY.css">
+  <link rel="stylesheet" href="/assets/css/main.QvBzEmBZHs.css" />
+  <link rel="stylesheet" href="/assets/css/coupon.3eh4ACLZwa.css" />
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"or":[{"href_matches":"/api/*"},{"href_matches":"/admin/*"},{"href_matches":"/login*"},{"href_matches":"*logout*"}]}}]},"eagerness":"moderate"}]}</script>
+  <style>@view-transition{navigation:auto}</style>
+  <link rel="preconnect" href="https://api.xuyiheng.com" crossorigin>
+  <link rel="dns-prefetch" href="https://api.xuyiheng.com">
+  <!-- SITE-SHELL:CSS:START -->
+  <link rel="stylesheet" href="/assets/css/site-shell.8wNTLuFkJR.css" data-site-shell="css">
+  <link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
+  <link rel="stylesheet" href="/assets/css/editorial-grid.gXPrAyvsIH.css" data-editorial-grid="css">
+  <!-- SITE-SHELL:CSS:END -->
+  <style>
+    .eg-hero { margin: 0 0 24px; padding: 28px; border-radius: 22px; color: #fff;
+      background: radial-gradient(120% 160% at 12% 8%, color-mix(in srgb, #ea580c 82%, #ffffff), transparent 62%),
+                  linear-gradient(135deg, #3a1c0b, #1a1206); }
+    .eg-hero h1 { margin: 0 0 10px; font-size: clamp(1.55rem, 3.2vw, 2.25rem); letter-spacing: -.02em; }
+    .eg-hero p { margin: 0; max-width: 66ch; color: rgba(255,255,255,.82); line-height: 1.75; font-size: .93rem; }
+    .eg-hero code { color: #fff; background: rgba(255,255,255,.16); padding: 1px 6px; border-radius: 6px; }
+    .eg-sec { margin: 0 0 26px; }
+    .eg-sec > h2 { margin: 0 0 6px; font-size: 1.18rem; }
+    .eg-lead { margin: 0 0 14px; color: var(--text-muted, #64748b); font-size: .9rem; line-height: 1.75; max-width: 74ch; }
+    .eg-card { border: 1px solid var(--border, #e2e8f0); border-radius: 16px; background: var(--surface, #fff); padding: 18px 20px; }
+    .eg-card + .eg-card { margin-top: 14px; }
+    .eg-card h3 { margin: 0 0 4px; font-size: 1rem; }
+    .eg-card p { margin: 0 0 12px; font-size: .89rem; line-height: 1.75; color: var(--text-muted, #64748b); }
+    .eg-code { position: relative; }
+    .eg-code pre { margin: 0; padding: 14px 16px; border-radius: 12px; overflow-x: auto; background: #0f1729; color: #dbe4f5; font-size: .8rem; line-height: 1.7; }
+    .eg-copy { position: absolute; top: 8px; right: 8px; padding: 5px 11px; border-radius: 8px; cursor: pointer; border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.1); color: #fff; font-size: .74rem; }
+    .eg-copy:hover { background: rgba(255,255,255,.2); }
+    .eg-table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+    .eg-table th, .eg-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border, #e2e8f0); vertical-align: top; }
+    .eg-table th { font-weight: 600; color: var(--text, #0f172a); background: color-mix(in srgb, var(--border, #e2e8f0) 40%, transparent); }
+    .eg-table td code { font-size: .82em; }
+    .eg-faq { border: 0; border-bottom: 1px solid var(--border, #e2e8f0); padding: 12px 0; }
+    .eg-faq summary { cursor: pointer; font-weight: 600; font-size: .92rem; }
+    .eg-faq p { margin: 10px 0 0; font-size: .88rem; line-height: 1.75; color: var(--text-muted, #64748b); }
+    /* 嵌入态：由 ?embed=1 触发，隐藏整站 chrome，只留卡片容器（自包含，不依赖 theme.css 单源） */
+    html[data-embed="1"] .site-header,
+    html[data-embed="1"] .bottom-nav,
+    html[data-embed="1"] #site-shell-footer,
+    html[data-embed="1"] .ss-footer,
+    html[data-embed="1"] .eg-hero,
+    html[data-embed="1"] .eg-sec { display: none !important; }
+    html[data-embed="1"] body { padding: 0; margin: 0; }
+    html[data-embed="1"] .embed-stage { padding: 0; margin: 0; }
+  </style>
+  <!-- nav-seamless:v1 · 原生导航无缝化，由 shared/navigation 单一源注入，请勿手改本块 -->
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"or":[{"href_matches":"/api/*"},{"href_matches":"/admin/*"},{"href_matches":"/login*"},{"href_matches":"*logout*"}]}}]},"eagerness":"moderate"}]}</script>
+  <style>@view-transition{navigation:auto}</style>
+</head>
+<body data-page="embed" data-editorial="1" data-page-id="embed">
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <script>window.TrackerConfig={"endpoint":"https://api.xuyiheng.com/api/v1/public/track","project":"coupon-zangeng","terminal":"web"};</script>
+  <script>(function(){try{var p=new URLSearchParams(location.search);if(p.get("embed")==="1"||p.get("embed")==="true")document.documentElement.setAttribute("data-embed","1");}catch(e){}})();</script>
+
+  <!-- CHROME:HEADER:START -->
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="小满券仓 首页">
+      <span class="brand-mark">券</span>
+      <span class="brand-text">小满券仓</span>
+    </a>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <a class="nav-link" href="/">领券中心</a>
+      <a class="nav-link" href="/browse.html">全部好物</a>
+      <a class="nav-link" href="/rank.html">榜单</a>
+      <a class="nav-link" href="/category.html">品类</a>
+      <a class="nav-link" href="/topic/index.html">场景导购</a>
+      <a class="nav-link" href="/buy/index.html">省钱攻略</a>
+      <a class="nav-link" href="/guide.html">攻略</a>
+      <a class="nav-link" href="/guides.html">长文导购</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle icon-btn" id="themeToggle" data-theme-icon="auto" type="button" aria-label="切换主题" title="切换主题"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 0 0 16"></path></svg></button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="展开菜单" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    </div>
+  </div>
+</header>
+<!-- CHROME:HEADER:END -->
+
+  <main id="main">
+    <div class="embed-stage">
+      <section class="eg-hero">
+        <h1>把实时折扣卡片放进你自己的页面</h1>
+        <p>不用注册、不用后端、不依赖框架：复制一段 <code>&lt;iframe&gt;</code> 粘进你的 HTML、博客编辑器或后台页面，就能嵌入一张实时更新的全网优惠券卡片。嵌入版会自动精简页头页脚，只保留一条署名回链。</p>
+      </section>
+
+      <section class="eg-sec" aria-labelledby="eg-live">
+        <h2 id="eg-live">这就是嵌进来的效果</h2>
+        <p class="eg-lead">下面这块是实时运行的嵌入版折扣卡片：券值、到手价与标题来自实时券池，点券卡跳转到商家活动页领券。卡片由本站同源脚本在 Shadow DOM 内渲染，与你的页面样式双向隔离。</p>
+        <div class="eg-card">
+          <div data-magnet-embed></div>
+          <script>window.MagnetEmbedConfig={tool:"coupon",brand:"小满券仓",title:"实时折扣 · 先领券再下单",tagline:"全网优惠券实时更新 · 点卡片直达领券",href:"https://coupon.zangeng.com/",view:"coupon",couponLimit:3,couponMainUrl:"coupon.zangeng.com",couponMoreUrl:"https://coupon.zangeng.com/",ctaText:"去领券中心 →"};</script>
+          <script src="/assets/js/magnet-embed.qwISsixaaf.js" defer></script>
+        </div>
+      </section>
+
+      <section class="eg-sec" aria-labelledby="eg-way">
+        <h2 id="eg-way">三种接法，按需选一种</h2>
+        <p class="eg-lead">从「粘一段代码」到「完全控制高度」，代价依次增加。三种都保留署名回链与 <code>?src=embed_coupon</code> 归因参数。</p>
+
+        <div class="eg-card">
+          <h3>① 一行 iframe<span style="font-size:.72rem;color:#ea580c"> · 最简单</span></h3>
+          <p>直接粘进 HTML。高度写死，超出部分子页内部滚动；不引我们任何脚本。</p>
+          <div class="eg-code">
+            <button type="button" class="eg-copy" data-eg-copy="#eg-snippet-1">复制代码</button>
+            <pre id="eg-snippet-1"><code>&lt;iframe
+  src="https://coupon.zangeng.com/embed.html?embed=1&amp;ads=0&amp;src=embed_coupon"
+  width="100%" height="360" loading="lazy"
+  style="border:0;border-radius:12px"
+  title="实时折扣卡片 · 小满券仓"&gt;&lt;/iframe&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="eg-card">
+          <h3>② 加一行脚本，让高度自己适应<span style="font-size:.72rem;color:#ea580c"> · 推荐</span></h3>
+          <p>想要「无滚动条、随内容长高」，在容器后多引一个 <code>host-embed.js</code>：它会创建 iframe、监听子页回传的高度并调整。也可以只用 <code>data-*</code> 属性批量挂载。</p>
+          <div class="eg-code">
+            <button type="button" class="eg-copy" data-eg-copy="#eg-snippet-2">复制代码</button>
+            <pre id="eg-snippet-2"><code>&lt;div data-visitor-widget="coupon"
+     data-src="https://coupon.zangeng.com/embed.html?embed=1&amp;ads=0&amp;src=embed_coupon"
+     data-max-height="1200"&gt;&lt;/div&gt;
+
+&lt;script src="https://coupon.zangeng.com/assets/js/host-embed.js"&gt;&lt;/script&gt;</code></pre>
+          </div>
+        </div>
+
+        <div class="eg-card">
+          <h3>③ 只要一张带链接的卡片<span style="font-size:.72rem;color:#ea580c"> · 体积最小</span></h3>
+          <p>不嵌交互组件、只放一个署名链接：适合文章配图、作品集标注。</p>
+          <div class="eg-code">
+            <button type="button" class="eg-copy" data-eg-copy="#eg-snippet-3">复制代码</button>
+            <pre id="eg-snippet-3"><code>&lt;a href="https://coupon.zangeng.com/?src=embed_coupon"
+   rel="noopener" target="_blank"&gt;
+  实时优惠券由 小满券仓 提供 →
+&lt;/a&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="eg-sec" aria-labelledby="eg-params">
+        <h2 id="eg-params">嵌入参数</h2>
+        <p class="eg-lead">全部走 URL query，没有 JS SDK 依赖，也没有版本协商。</p>
+        <div class="eg-card" style="padding:0;overflow:hidden">
+          <table class="eg-table">
+            <thead><tr><th>参数</th><th>取值</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td><code>embed</code></td><td><code>1</code> / <code>true</code></td><td>嵌入模式：精简页头页脚，只留折扣卡片与署名回链。</td></tr>
+              <tr><td><code>ads</code></td><td><code>0</code> / <code>false</code></td><td>关闭广告位。嵌入版建议始终带上。</td></tr>
+              <tr><td><code>src</code></td><td><code>embed_&lt;名称&gt;</code></td><td>来源标识，只接受 <code>embed_</code> 开头、小写字母数字与 <code>-</code> <code>_</code>、总长 ≤ 32。用于统计哪个组件被嵌得多。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="eg-sec" aria-labelledby="eg-msg">
+        <h2 id="eg-msg">高度：postMessage 协议</h2>
+        <p class="eg-lead">引 <code>host-embed.js</code> 就不用管这一节；想自己写宿主逻辑时按下面协议接。子页在加载完成、以及收到父页 hello/init 时会各发一次高度。</p>
+        <div class="eg-card" style="padding:0;overflow:hidden">
+          <table class="eg-table">
+            <thead><tr><th>方向</th><th>消息</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>子页 → 父页</td><td><code>{ type: 'cs-color-tool:height', height }</code></td><td>静态页通用协议。</td></tr>
+              <tr><td>子页 → 父页</td><td><code>{ source: 'visitor-widget', type: 'height', href, height }</code></td><td>矩阵内组件协议，带 <code>href</code> 便于同页多 iframe 对号。</td></tr>
+              <tr><td>父页 → 子页</td><td><code>{ type: 'cs-color-tool:hello' }</code> / <code>{ source:'visitor-widget-host', type:'init' }</code></td><td>要求子页重发一次高度。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="eg-sec" aria-labelledby="eg-faq-sec">
+        <h2 id="eg-faq-sec">常见问题</h2>
+        <details class="eg-faq"><summary>粘上去是一片空白 / 控制台报 refused to display？</summary><p>本站已不限制被谁嵌入（不下发 <code>X-Frame-Options</code>，也不写 <code>frame-ancestors</code>），正常不会因本站被拒。若仍报 <code>Refused to display</code>，通常是<strong>你自己页面</strong>的 CSP <code>frame-src</code> 或浏览器安全插件拦了外部 iframe。</p></details>
+        <details class="eg-faq"><summary>券数据是实时的吗？</summary><p>是。卡片从本站实时券池拉取，券值、到手价与标题随券池更新；券池为空时自动降级为「去领券中心」引导链接，不会出现空白卡片。</p></details>
+        <details class="eg-faq"><summary>能拿到 API 自己渲染吗？</summary><p>目前没有对外 API：卡片渲染跑在你的浏览器 iframe 内。如需批量、服务端侧的需求，写信说明场景，我们看是否值得开接口。</p></details>
+        <details class="eg-faq"><summary>会不会拖慢我的页面？</summary><p>iframe 是 <code>loading="lazy"</code> 的，滚动到附近才加载；主线程彼此隔离。真正需要注意的是别在同一屏里放太多 iframe。</p></details>
+      </section>
+
+      <section class="eg-sec" aria-labelledby="eg-ask">
+        <h2 id="eg-ask">不用申请，直接用</h2>
+        <div class="eg-card">
+          <p style="margin-bottom:0">没有接入流程：复制上面任意一段代码，粘进你的页面即可——个人博客、作品集、教学演示、产品后台、活动页，全部免费，不注册、不登记域名。只希望保留底部那条署名回链。如需更深的需求——完全自托管、批量券数据或服务端 API——写信到 <a href="mailto:xlm8826@gmail.com?subject=%E5%B5%8C%E5%85%A5%E7%BB%84%E4%BB%B6%E5%92%A8%E8%AF%A2">xlm8826@gmail.com</a> 说明场景即可。</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- CHROME:FOOTER:START -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark">券</span>
+          <span class="brand-text">小满券仓</span>
+        </a>
+        <p>全网优惠券，先领券再下单更省</p>
+        
+        
+        <div class="footer-contact">
+          <h4>联系</h4>
+          <ul>
+            <li><a href="mailto:xlm8826@gmail.com">xlm8826@gmail.com</a></li>
+            <li><a href="https://antucao.com" target="_blank" rel="noopener">反馈 / 其他</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>导航</h4>
+        <ul class="is-split">
+          <li><a href="/">领券中心</a></li>
+          <li><a href="/browse.html">全部好物</a></li>
+          <li><a href="/rank.html">榜单</a></li>
+          <li><a href="/drops.html">降价热榜</a></li>
+          <li><a href="/category.html">品类</a></li>
+          <li><a href="/topic/index.html">场景导购</a></li>
+          <li><a href="/buy/index.html">省钱攻略</a></li>
+          <li><a href="/guide.html">领券攻略</a></li>
+          <li><a href="/calculator.html">凑单计算器</a></li>
+          <li><a href="/holidays.html">大促日历</a></li>
+          <li><a href="/favorites.html">我的收藏</a></li>
+          <li><a href="/about.html">关于与免责</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>更多站点</h4>
+        <ul class="is-split">
+          <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener">明先生日常 · xuliming.com</a></li>
+          <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener">cs调色盘 · 2002cs.com</a></li>
+          <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener">访客小站 · fangkelianmeng.com</a></li>
+          <li><a href="https://img.fangkelianmeng.com/?src=hub" target="_blank" rel="noopener">小满美图 · img.fangkelianmeng.com</a></li>
+          <li><a href="https://zangeng.com/?src=hub" target="_blank" rel="noopener">小满手记 · zangeng.com</a></li>
+          <li><a href="https://585.ink/?src=hub" target="_blank" rel="noopener">实测手记 · 585.ink</a></li>
+          <li><a href="https://20101115.com/?src=hub" target="_blank" rel="noopener">年表拾遗 · 20101115.com</a></li>
+          <li><a href="https://xuyiheng.com/?src=hub" target="_blank" rel="noopener">一珩成长笔记 · xuyiheng.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container"><div class="ad-slot" data-ad-slot="footer"></div></div>
+    <div class="container footer-bottom">
+      <span>© 2026 小满券仓</span>
+      <div class="footer-links">
+        <a href="/sitemap.xml">站点地图</a>
+        <a href="/about.html">关于</a>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备18062653号-26</a>
+        
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- CHROME:FOOTER:END -->
+
+  <script src="/assets/js/tracker.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      function track(name, props) { try { if (window.Tracker && window.Tracker.track) window.Tracker.track(name, props); } catch (e) {} }
+      function flash(btn, text) { var old = btn.textContent; btn.textContent = text; setTimeout(function () { btn.textContent = old; }, 1600); }
+      document.querySelectorAll('[data-eg-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.querySelector(btn.getAttribute('data-eg-copy'));
+          if (!target) return;
+          var text = target.textContent;
+          var done = function (ok) { flash(btn, ok ? '已复制 ✓' : '复制失败'); };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+          } else {
+            try { var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+              document.body.appendChild(ta); ta.select(); done(document.execCommand('copy')); document.body.removeChild(ta); } catch (e) { done(false); }
+          }
+          track('embed_code_copy', { src: 'embed_coupon', tool: location.pathname });
+        });
+      });
+      track('embed_guide_view', { src: 'embed_coupon', page: location.pathname });
+    })();
+  </script>
+  <!-- SITE-SHELL:RUNTIME:START -->
+  <script id="site-shell-config" type="application/json">{"version":"2.2.0","key":"coupon","mpSite":"coupon","domain":"coupon.zangeng.com","name":"小满券仓","tagline":"优惠券聚合、比价与领券指引","brand":"#2b52d8","type":"commerce","quota":{"total":3,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/about.html#privacy","hub":"/sites.html","sister":[{"label":"明先生日常 · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"cs调色盘 · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"访客小站 · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"小满美图 · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"小满手记 · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"实测手记 · 585.ink","url":"https://585.ink/?src=hub"},{"label":"年表拾遗 · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"一珩成长笔记 · xuyiheng.com","url":"https://xuyiheng.com/?src=hub"}],"related":[{"name":"明先生日常","domain":"xuliming.com","tagline":"AI 建站教程与日常实操笔记","url":"https://xuliming.com/?src=hub","group":"content"},{"name":"cs调色盘","domain":"2002cs.com","tagline":"免费在线配色、取色与色彩工具","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"访客小站","domain":"fangkelianmeng.com","tagline":"纯静态、免登录的在线小工具集合","url":"https://fangkelianmeng.com/?src=hub","group":"tool"}],"siteCount":9}</script>
+  <script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
+  <script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
+  <!-- SITE-SHELL:RUNTIME:END -->
+  <!-- SITE-SHELL:FOOTER:START -->
+  <footer id="site-shell-footer" class="ss-footer" data-site-shell-footer="1" data-shell-version="2.2.0">
+    <div class="ss-wrap">
+      <div class="ss-head">
+        <div class="ss-brand"><a class="ss-brand-link" href="/">小满券仓</a><p class="ss-tagline">优惠券聚合、比价与领券指引</p></div>
+      </div>
+      <p class="ss-disclosure">本站部分推荐为合作内容，点击后可能跳转第三方；付费投放已标注「广告」。</p>
+      <div class="ss-bottom"><span>© 2026 小满券仓</span><nav aria-label="页脚链接"><a href="/about.html">关于</a><a href="/sitemap.xml">站点地图</a><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备18062653号-26</a></nav></div>
+    </div>
+  </footer>
+  <!-- SITE-SHELL:FOOTER:END -->
+</body>
+</html>

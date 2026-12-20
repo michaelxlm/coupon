@@ -109,6 +109,7 @@ const STATIC_PAGES = {
   'double11.html': '',
   'my-alerts.html': '',
   'about.html': '',
+  'embed.html': '',
   '404.html': '',
 };
 
@@ -1359,6 +1360,7 @@ function writeSitemap(slugs, detailIds, guideSlugs, topicSlugs, buySlugs) {
   }
   urls.push(['/guides.html', '0.5', 'weekly']);
   for (const g of (guideSlugs || [])) urls.push(['/guides/' + g + '.html', '0.5', 'weekly']);
+  urls.push(['/embed.html', '0.5', 'monthly']);
   urls.push(['/guide.html', '0.6', 'monthly']);
   urls.push(['/calculator.html', '0.6', 'monthly']);
   urls.push(['/holidays.html', '0.6', 'monthly']);

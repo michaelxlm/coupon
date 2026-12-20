@@ -23,7 +23,7 @@ const ROOT = path.resolve(__dirname, '..');
 const STATIC_PAGES = [
   'index.html', 'browse.html', 'rank.html', 'category.html', 'guide.html',
   'calculator.html', 'holidays.html', 'favorites.html', 'double11.html',
-  'my-alerts.html', 'about.html',
+  'my-alerts.html', 'about.html', 'embed.html',
 ];
 
 let errors = 0;

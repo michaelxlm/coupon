@@ -723,6 +723,13 @@
   function boot() {
     var doc = global.document;
     if (!doc) return;
+    // 展示改版：本站若按主题收敛掉券条频道，直接隐藏所有券位容器（含外层 section），不拉接口。
+    // AdPolicy 由 ad-slots.js 先于本脚本定义；缺席时（单脚本独立引入）默认放行，保持向后兼容。
+    if (global.AdPolicy && typeof global.AdPolicy.channelEnabled === 'function' && !global.AdPolicy.channelEnabled('coupon')) {
+      var allCoupon = doc.querySelectorAll('[data-coupon-slot]');
+      for (var c = 0; c < allCoupon.length; c++) hideHost(allCoupon[c]);
+      return;
+    }
     watchTheme();
     var hosts = collectHosts(doc);
     if (!hosts.length) return;

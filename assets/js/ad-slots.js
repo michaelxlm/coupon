@@ -50,6 +50,54 @@
 
   var PARTNER_PLACEMENTS = [ 'tool-list-featured', 'home-textlink', 'banner120x60' ];
 
+  // 展示改版（2026-12-21）：按站点主题定「主频道 / 辅频道 / 抑制」，五个频道 = 返利(affiliate)、
+  // 自营互推(self)、付费固定位(fixed)、优惠券(coupon)、图片(img)；next 归入自营互推族。
+  //   channels   —— 本站允许的 inline 广告频道（candidateMatches 过滤）；fixed 始终允许（已售付费位）。
+  //   coupon/img —— 本站是否渲染独立券条 / 图条（由 coupon-slot.js / img-slot.js 读取）。
+  //   footerCluster —— 是否在页脚渲染「你可能也喜欢」同族站点小簇（用 self 位）。
+  // 默认全开（与改版前一致）；仅列出的站点收敛。键为 AdSlotsConfig.site 的站点 key。
+  var SITE_CHANNEL_POLICY = {
+    aiweb:        { channels: [ 'affiliate', 'self', 'fixed' ], coupon: true, img: false, footerCluster: false },
+    'color-tool': { channels: [ 'self', 'fixed', 'affiliate' ], coupon: false, img: false, footerCluster: false },
+    visitor:      { channels: [ 'self', 'fixed', 'affiliate' ], coupon: false, img: false, footerCluster: false },
+    'xuyiheng-tools': { channels: [ 'self', 'fixed', 'affiliate' ], coupon: false, img: false, footerCluster: false },
+    '20101115':   { channels: [ 'self', 'fixed' ], coupon: false, img: true, footerCluster: true },
+    '585ink':     { channels: [ 'self', 'fixed' ], coupon: true, img: false, footerCluster: true },
+    zangeng:      { channels: [ 'self', 'fixed' ], coupon: true, img: true, footerCluster: true },
+    'img-fangkelianmeng': { channels: [ 'self', 'fixed' ], coupon: false, img: true, footerCluster: false },
+    'coupon-zangeng': { channels: [ 'affiliate', 'self', 'fixed' ], coupon: true, img: false, footerCluster: false },
+  };
+  var DEFAULT_CHANNEL_POLICY = {
+    channels: [ 'affiliate', 'self', 'fixed' ], coupon: true, img: true, footerCluster: false,
+  };
+  function channelPolicy() {
+    return SITE_CHANNEL_POLICY[CONFIG.site] || DEFAULT_CHANNEL_POLICY;
+  }
+  // 供 coupon-slot / img-slot / 页面读取：是否在某频道启用；site 缺省取当前 CONFIG.site。
+  // 付费固定位独占状态：ad-slots 在 apply() 里 setFixed()，coupon/img 订阅后联动隐藏，避免三连排。
+  var fixedActive = false;
+  var fixedListeners = [];
+  global.AdPolicy = {
+    site: function () { return CONFIG.site; },
+    policy: channelPolicy,
+    channelEnabled: function (channel, site) {
+      var p = site && site !== CONFIG.site ? (SITE_CHANNEL_POLICY[site] || DEFAULT_CHANNEL_POLICY) : channelPolicy();
+      if (channel === 'coupon' || channel === 'img') return p[channel] !== false;
+      return (p.channels || []).indexOf(channel) !== -1;
+    },
+    isFixed: function () { return fixedActive; },
+    setFixed: function (active) {
+      active = !!active;
+      if (active === fixedActive) return;
+      fixedActive = active;
+      try { global.document.documentElement.setAttribute('data-ad-fixed', active ? '1' : '0'); } catch (e) { /* 静默 */ }
+      for (var i = 0; i < fixedListeners.length; i++) {
+        try { fixedListeners[i](active); } catch (e) { /* 单个订阅失败不影响其它 */ }
+      }
+    },
+    onFixedChange: function (fn) { if (typeof fn === 'function') fixedListeners.push(fn); },
+  };
+
   if (global.AdSlotsConfig && typeof global.AdSlotsConfig === 'object') {
     for (var key in global.AdSlotsConfig) {
       if (Object.prototype.hasOwnProperty.call(global.AdSlotsConfig, key)) {
@@ -125,6 +173,9 @@
     '.partner-articles-content{white-space:pre-line;font-size:13px;line-height:1.75;}',
     '.partner-articles-shot{max-width:100%;height:auto;border-radius:8px;margin-top:8px;display:block;}',
     '@media(max-width:720px){.partner-articles--standalone{width:calc(100% - 32px);max-width:calc(100% - 32px);}}',
+    // 付费固定位独占：激活时联动隐藏同页券条/图条，避免「固定位 + 券条 + 图条」三连排。
+    // !important 覆盖券/图脚本 showHost 的内联 display；逻辑在 AdPolicy.setFixed 设 html[data-ad-fixed]。
+    'html[data-ad-fixed="1"] [data-coupon-slot],html[data-ad-fixed="1"] [data-img-slot]{display:none!important;}',
   ].join('');
 
   function injectStyle(doc) {
@@ -665,6 +716,8 @@
   function candidateMatches(ad, placement, page) {
     if (!ad || ad.enabled === false || ad.type === 'next') return false;
     if (!matchPage(ad, page) || !matchPlacement(ad, placement) || !safeUrl(ad.url)) return false;
+    // 展示改版：付费固定位始终允许；其余按本站频道策略过滤（工具站白名单 self）。
+    if (ad.kind !== 'fixed' && !global.AdPolicy.channelEnabled(ad.type)) return false;
     return !(ad.kind === 'fixed' && expiredFixed[fixedKey(ad)]);
   }
 
@@ -699,6 +752,14 @@
     for (i = 0; i < hosts.length; i++) {
       if (PARTNER_PLACEMENTS.indexOf(hosts[i].getAttribute('data-ad-slot') || '') !== -1) partnerIdx.push(i);
     }
+    // 页脚同族站点小簇：仅 footerCluster 站点启用，用 self 位渲染 3–4 个卡片
+    var footerIdx = [];
+    var footerClusterOn = channelPolicy().footerCluster === true;
+    if (footerClusterOn) {
+      for (i = 0; i < hosts.length; i++) {
+        if (hosts[i].getAttribute('data-ad-slot') === 'footer') footerIdx.push(i);
+      }
+    }
     if (!target) { // 兜底：无 inline 时取首个非顶部、非页脚、非 next、非合作位容器
       for (i = 0; i < hosts.length; i++) {
         var pb = hosts[i].getAttribute('data-ad-slot') || '';
@@ -715,8 +776,8 @@
       if (host.className.indexOf('adsl-host') === -1) host.className = (host.className ? host.className + ' ' : '') + 'adsl-host';
       host.removeAttribute('data-ad-filled');
       host.removeAttribute('data-ad-empty');
-      // 顶部轮播、底部页脚与多余广告位：不渲染、不占高（next / 合作位容器留待下面单独处理）
-      if (i !== targetIdx && nextIdx.indexOf(i) === -1 && partnerIdx.indexOf(i) === -1) {
+      // 顶部轮播、多余广告位：不渲染、不占高（next / 合作位 / 页脚簇留待下面单独处理）
+      if (i !== targetIdx && nextIdx.indexOf(i) === -1 && partnerIdx.indexOf(i) === -1 && footerIdx.indexOf(i) === -1) {
         hideHost(host); // 外层 section 一并隐藏，避免 padding 留白
       }
     }
@@ -744,6 +805,8 @@
         }
       }
       var chosen = fixed.length ? [ fixed[0] ] : (expiringFixedKey ? [] : pickMany(candidates, 1));
+      var isFixed = !!(chosen.length && chosen[0].kind === 'fixed');
+      global.AdPolicy.setFixed(isFixed); // 付费固定位独占：联动隐藏同页券条/图条
       if (!chosen.length) {
         hideHost(target);
         log('empty: single ad @', page);
@@ -754,6 +817,7 @@
       }
       if (upcomingFixed) scheduleBoundary(target, upcomingFixed, data, hosts);
     } else {
+      global.AdPolicy.setFixed(false);
       log('no in-article ad host');
     }
 
@@ -765,6 +829,11 @@
     // ③ 合作位：工具推荐 / 首页文字链 / banner，按 placement 独立渲染
     for (var m = 0; m < partnerIdx.length; m++) {
       renderPartnerHost(hosts[partnerIdx[m]], all, page);
+    }
+
+    // ③b 页脚同族站点小簇：3–4 条 self 位横排（内容站），无 self 位则隐藏
+    for (var q = 0; q < footerIdx.length; q++) {
+      renderFooterCluster(hosts[footerIdx[q]], all, page);
     }
 
     // ④ 合作专题文章：按站点分片渲染正文，不参与广告位候选池
@@ -797,6 +866,29 @@
       out.push(ad);
     }
     return out;
+  }
+
+  /**
+   * 页脚同族站点小簇：取 3–4 条 self 位横排（内容站「你可能也喜欢」），复用 inline 卡埋点；
+   * 与广告位配额无关（页脚容器默认隐藏，仅 footerCluster 站点启用）。无 self 位则隐藏不占高。
+   */
+  function renderFooterCluster(host, all, page) {
+    var cands = [];
+    for (var j = 0; j < all.length; j++) {
+      var ad = all[j];
+      if (!ad || ad.enabled === false || ad.type !== 'self') continue;
+      if (!safeUrl(ad.url) || !inPeriod(ad) || !matchPage(ad, page)) continue;
+      cands.push(ad);
+    }
+    if (!cands.length) { hideHost(host); return; }
+    showHost(host);
+    var list = global.document.createElement('div');
+    list.className = 'adsl-list';
+    pickMany(cands, Math.min(4, cands.length)).forEach(function (ad) {
+      list.appendChild(buildCard(ad, 'footer'));
+    });
+    host.appendChild(list);
+    host.setAttribute('data-ad-filled', '1');
   }
 
   /**

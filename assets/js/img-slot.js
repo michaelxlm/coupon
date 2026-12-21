@@ -505,6 +505,13 @@
   function boot() {
     var doc = global.document;
     if (!doc) return;
+    // 展示改版：本站若按主题收敛掉图条频道，直接隐藏所有图位容器（含外层 section），不拉接口。
+    // AdPolicy 由 ad-slots.js 先于本脚本定义；缺席时默认放行，保持向后兼容。
+    if (global.AdPolicy && typeof global.AdPolicy.channelEnabled === 'function' && !global.AdPolicy.channelEnabled('img')) {
+      var allImg = doc.querySelectorAll('[data-img-slot]');
+      for (var c = 0; c < allImg.length; c++) hideHost(allImg[c]);
+      return;
+    }
     var hosts = collectHosts(doc);
     if (!hosts.length) return;
     watchScheme(); // 主题切换（手动或跟随系统）后只换类名，不重拉接口

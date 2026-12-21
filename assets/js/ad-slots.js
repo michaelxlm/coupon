@@ -57,13 +57,13 @@
   //   footerCluster —— 是否在页脚渲染「你可能也喜欢」同族站点小簇（用 self 位）。
   // 默认全开（与改版前一致）；仅列出的站点收敛。键为 AdSlotsConfig.site 的站点 key。
   var SITE_CHANNEL_POLICY = {
-    aiweb:        { channels: [ 'affiliate', 'self', 'fixed' ], coupon: true, img: false, footerCluster: false },
+    aiweb: { channels: [ 'affiliate', 'self', 'fixed' ], coupon: true, img: false, footerCluster: false },
     'color-tool': { channels: [ 'self', 'fixed', 'affiliate' ], coupon: false, img: false, footerCluster: false },
-    visitor:      { channels: [ 'self', 'fixed', 'affiliate' ], coupon: false, img: false, footerCluster: false },
+    visitor: { channels: [ 'self', 'fixed', 'affiliate' ], coupon: false, img: false, footerCluster: false },
     'xuyiheng-tools': { channels: [ 'self', 'fixed', 'affiliate' ], coupon: false, img: false, footerCluster: false },
-    '20101115':   { channels: [ 'self', 'fixed' ], coupon: false, img: true, footerCluster: true },
-    '585ink':     { channels: [ 'self', 'fixed' ], coupon: true, img: false, footerCluster: true },
-    zangeng:      { channels: [ 'self', 'fixed' ], coupon: true, img: true, footerCluster: true },
+    20101115: { channels: [ 'self', 'fixed' ], coupon: false, img: true, footerCluster: true },
+    '585ink': { channels: [ 'self', 'fixed' ], coupon: true, img: false, footerCluster: true },
+    zangeng: { channels: [ 'self', 'fixed' ], coupon: true, img: true, footerCluster: true },
     'img-fangkelianmeng': { channels: [ 'self', 'fixed' ], coupon: false, img: true, footerCluster: false },
     'coupon-zangeng': { channels: [ 'affiliate', 'self', 'fixed' ], coupon: true, img: false, footerCluster: false },
   };

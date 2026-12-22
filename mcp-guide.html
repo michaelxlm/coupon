@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN" data-theme-default="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){try{function m(q){return !!(window.matchMedia&&window.matchMedia(q).matches);}var k="mrx_theme",t=localStorage.getItem(k);if(t!=="auto"&&t!=="light"&&t!=="dark"){var o=["__theme"];for(var i=0;i<o.length;i++){var v=localStorage.getItem(o[i]);if(v==="light"||v==="dark"){t=v;break;}}}if(t!=="light"&&t!=="dark"){t=m("(prefers-color-scheme: dark)")?"dark":m("(prefers-color-scheme: light)")?"light":(document.documentElement.getAttribute("data-theme-default")==="dark"?"dark":"light");}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<title>把公版数据接入你的 AI 项目 · MCP 使用手册</title>
+<meta name="description" content="把历史上的今天、公版内容文库等公版数据通过 MCP 接入你自己的 AI 项目。永久免费、无需 Key，复制配置即用。">
+<meta name="keywords" content="公版数据 MCP,历史上的今天 API,AI 项目接入,Model Context Protocol">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://coupon.zangeng.com/mcp-guide.html">
+<!-- SITE-SHELL:CSS:START -->
+<link rel="stylesheet" href="/assets/css/site-shell.8wNTLuFkJR.css" data-site-shell="css">
+<link rel="stylesheet" href="/assets/css/ui-baseline.jeRegAWpk1.css" data-ui-baseline="css">
+<link rel="stylesheet" href="/assets/css/editorial-grid.gXPrAyvsIH.css" data-editorial-grid="css">
+<!-- SITE-SHELL:CSS:END -->
+</head>
+<body data-editorial="1">
+<main class="doc-wrap">
+  <article class="doc">
+    <header>
+      <p class="eyebrow">数据接入 · MCP</p>
+      <h1>把数据接进你的 AI 项目</h1>
+      <p>小满券仓的相关数据已通过 MCP（Model Context Protocol）开放。Claude、Cursor 或你自己写的 Agent 都能直接调用——永久免费、无需注册、无需 Key。</p>
+    </header>
+
+    <h2>本站相关的工具</h2>
+    <p>接入后，AI 客户端能自动发现下面这些工具，按需调用；完整工具清单见 <a href="https://xuliming.com/mcp.html" target="_blank" rel="noopener">数据 MCP 服务主页</a>。</p>
+    <ul>
+      <li><code>history_of_today</code> · 历史上的今天：按日期返回当天发生过的历史事件。</li>
+      <li><code>content_search</code> · 公版内容文库：按集合检索诗词、名言、笑话等八类内容。</li>
+      <li><code>daily_today</code> · 今日卡：按日期返回节气、传统色、签语与短句。</li>
+    </ul>
+
+    <h2>接入配置</h2>
+    <p>把下面任意一段贴进你的 AI 客户端或项目配置，把端点指向数据服务即可，无需任何鉴权字段。</p>
+    <h3>Cursor / 通用远程 MCP</h3>
+    <pre><code>{
+  "mcpServers": {
+    "xuliming-data": {
+      "url": "https://api.xuyiheng.com/api/v1/mcp"
+    }
+  }
+}</code></pre>
+    <h3>Claude Desktop（经 mcp-remote 代理）</h3>
+    <pre><code>{
+  "mcpServers": {
+    "xuliming-data": {
+      "command": "npx",
+      "args": ["mcp-remote", "https://api.xuyiheng.com/api/v1/mcp"]
+    }
+  }
+}</code></pre>
+    <h3>自检（curl）</h3>
+    <pre><code>curl -X POST https://api.xuyiheng.com/api/v1/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre>
+
+    <h2>常见问题</h2>
+    <h3>收费吗？要注册吗？</h3>
+    <p>永久免费、无需注册、无需 Key。所有工具对所有使用者开放、返回字段完整一致。为防滥用，单个 IP 每分钟最多 60 次请求，正常接入不会触及。</p>
+    <h3>只能用在 Claude / Cursor 吗？</h3>
+    <p>不局限于特定客户端。任何支持 MCP 协议的程序都能接入；自己写的 Agent 也可以按 MCP 的 JSON-RPC 规范调用。</p>
+    <h3>还有哪些数据可用？</h3>
+    <p>还有历史上的今天、周公解梦、传统色彩、公版内容文库、配色方案与命理测算等能力，完整清单见 <a href="https://xuliming.com/mcp.html" target="_blank" rel="noopener">数据 MCP 服务主页</a>。</p>
+
+    <p class="disclaimer">优惠券能力不对外开放；本页所列均为公版数据，仅供参考。第三方信息与价格以对方页面为准。</p>
+  </article>
+</main>
+<!-- SITE-SHELL:RUNTIME:START -->
+<script id="site-shell-config" type="application/json">{"version":"2.2.0","key":"coupon","mpSite":"coupon","domain":"coupon.zangeng.com","name":"小满券仓","tagline":"优惠券聚合、比价与领券指引","brand":"#2b52d8","type":"commerce","quota":{"total":3,"aboveFold":1,"aux":1,"next":1},"about":"/about.html","privacy":"/about.html#privacy","hub":"/sites.html","sister":[{"label":"明先生日常 · xuliming.com","url":"https://xuliming.com/?src=hub"},{"label":"cs调色盘 · 2002cs.com","url":"https://2002cs.com/?src=hub"},{"label":"访客小站 · fangkelianmeng.com","url":"https://fangkelianmeng.com/?src=hub"},{"label":"小满美图 · img.fangkelianmeng.com","url":"https://img.fangkelianmeng.com/?src=hub"},{"label":"小满手记 · zangeng.com","url":"https://zangeng.com/?src=hub"},{"label":"实测手记 · 585.ink","url":"https://585.ink/?src=hub"},{"label":"年表拾遗 · 20101115.com","url":"https://20101115.com/?src=hub"},{"label":"一珩成长笔记 · xuyiheng.com","url":"https://xuyiheng.com/?src=hub"}],"related":[{"name":"明先生日常","domain":"xuliming.com","tagline":"AI 建站教程与日常实操笔记","url":"https://xuliming.com/?src=hub","group":"content"},{"name":"cs调色盘","domain":"2002cs.com","tagline":"免费在线配色、取色与色彩工具","url":"https://2002cs.com/?src=hub","group":"tool"},{"name":"访客小站","domain":"fangkelianmeng.com","tagline":"纯静态、免登录的在线小工具集合","url":"https://fangkelianmeng.com/?src=hub","group":"tool"}],"siteCount":9}</script>
+<script>window.MpSlotConfig={site:"coupon",autoTopic:false};</script>
+<script src="/assets/js/site-shell.as2dhxD0a3.js" data-site-shell="js" defer></script>
+<script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></script>
+
+<!-- SITE-SHELL:RUNTIME:END -->
+<!-- SITE-SHELL:FOOTER:START -->
+<footer id="site-shell-footer" class="ss-footer" data-site-shell-footer="1" data-shell-version="2.2.0">
+  <div class="ss-wrap">
+    <div class="ss-head">
+      <div class="ss-brand">
+        <a class="ss-brand-link" href="/">小满券仓</a>
+        <p class="ss-tagline">优惠券聚合、比价与领券指引</p>
+        <p class="ss-contact"><svg class="ss-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M4 7l8 6 8-6"></path></svg><a href="mailto:xlm8826@gmail.com">xlm8826@gmail.com</a></p>
+      </div>
+      <section class="ss-related" aria-label="相关站点">
+        <div class="ss-related-head"><h2>接着逛</h2><a class="ss-all" href="/sites.html">全部 9 个站点<svg class="ss-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+        <ul>
+        <li><a href="https://xuliming.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#4f8cff" aria-hidden="true"></span><strong>明先生日常</strong><em>xuliming.com</em></a></li>
+        <li><a href="https://2002cs.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2457d6" aria-hidden="true"></span><strong>cs调色盘</strong><em>2002cs.com</em></a></li>
+        <li><a href="https://fangkelianmeng.com/?src=hub" target="_blank" rel="noopener"><span class="ss-dot" style="--ss-dot:#2f6bff" aria-hidden="true"></span><strong>访客小站</strong><em>fangkelianmeng.com</em></a></li>
+        </ul>
+      </section>
+    </div>
+    <p class="ss-disclosure">本站部分推荐为合作内容，点击后可能跳转第三方；付费投放已标注「广告」。</p>
+    <p class="ss-disclaimer">商品标题、图片、价格与优惠信息来自第三方平台采集，本站仅作聚合展示与跳转，不对商品功效、质量或描述真实性负责；购买请以平台官方页面为准。</p>
+    <div class="ss-bottom">
+      <span>© 2026 小满券仓</span>
+      <nav aria-label="页脚链接"><a href="/about.html">关于</a><a href="/about.html#privacy">隐私</a><a href="/sitemap.xml">站点地图</a><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备18062653号-26</a><a href="#top" class="ss-top-link" data-site-shell-top="1">回到顶部<svg class="ss-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a></nav>
+    </div>
+  </div>
+</footer>
+<!-- SITE-SHELL:FOOTER:END -->
+</body>
+</html>

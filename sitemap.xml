@@ -1059,4 +1059,10 @@
 <!-- SITE-SHELL:SITEMAP:START -->
 <url><loc>https://coupon.zangeng.com/sites.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <!-- SITE-SHELL:SITEMAP:END -->
+  <url>
+    <loc>https://coupon.zangeng.com/mcp-guide.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

@@ -379,6 +379,8 @@ function renderFooter(site, cfg, legacy, lang) {
     '      <nav aria-label="' + esc(i18n(lang, '页脚链接', 'Footer links')) + '">' +
     '<a href="' + esc(site.about) + '">' + esc(i18n(lang, '关于', 'About')) + '</a>' +
     '<a href="' + esc(site.privacy) + '">' + esc(i18n(lang, '隐私', 'Privacy')) + '</a>' +
+    (site.contact ? '<a href="' + esc(site.contact) + '">' + esc(i18n(lang, '联系', 'Contact')) + '</a>' : '') +
+    (site.terms ? '<a href="' + esc(site.terms) + '">' + esc(i18n(lang, '条款', 'Terms')) + '</a>' : '') +
     '<a href="' + esc(site.sitemap) + '">' + esc(i18n(lang, '站点地图', 'Sitemap')) + '</a>' +
     '<a href="' + R.ICP_URL + '" target="_blank" rel="noopener">' + esc(icp) + '</a>' +
     (gongan ? '<a href="' + R.GONGAN_URL + gongan.replace(/\D/g, '') + '" target="_blank" rel="noopener noreferrer">' + esc(gongan) + '</a>' : '') +
@@ -453,6 +455,8 @@ function renderAbout(site, lang) {
     '  </div>\n' +
     '  <p class="ss-about-links">' +
     '<a href="' + esc(site.privacy) + '">' + esc(isEn ? 'Privacy' : '隐私') + '</a> · ' +
+    (site.contact ? '<a href="' + esc(site.contact) + '">' + esc(isEn ? 'Contact' : '联系') + '</a> · ' : '') +
+    (site.terms ? '<a href="' + esc(site.terms) + '">' + esc(isEn ? 'Terms' : '条款') + '</a> · ' : '') +
     '<a href="' + esc(site.sitemap) + '">' + esc(isEn ? 'Sitemap' : '站点地图') + '</a> · ' +
     '<a href="' + R.HUB_PATH + '">' + esc(isEn ? 'All sites' : '全部站点') + '</a></p>\n' +
     '</section>';
@@ -547,8 +551,14 @@ function injectFooter(html, site, cfg, lang) {
       const gongan = resolveGongan(site, legacy);
       const expected = gongan ? R.GONGAN_URL + gongan.replace(/\D/g, '') : '';
       const actual = (legacy.match(/href="([^"]*beian\.gov\.cn[^"]*)"/i) || [])[1] || '';
-      if (expected === actual) return html;
-      return patchGonganLink(html, legacy, gongan);
+      // WO-487：站点信任页配置变化也要刷新页脚，仅靠 SHELL_VERSION 会在不升版时
+      // 把新的隐私 / 联系 / 条款入口挡在旧产物里；其他站点无这些字段则保持原样。
+      const trustCurrent = legacy.includes('href="' + esc(site.privacy) + '"')
+        && (!site.contact || legacy.includes('href="' + esc(site.contact) + '"'))
+        && (!site.terms || legacy.includes('href="' + esc(site.terms) + '"'));
+      if (expected === actual && trustCurrent) return html;
+      if (expected !== actual) return patchGonganLink(html, legacy, gongan);
+      return html.replace(shellRe, () => renderFooter(site, cfg, legacy, lang));
     }
     return html.replace(shellRe, () => renderFooter(site, cfg, legacy, lang));
   }

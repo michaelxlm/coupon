@@ -224,3 +224,14 @@ jobs:
         # 诊断报告落站点根目录之外（.prune-diag/），成功即删、异常才保留。
         run: |
           ssh -i /root/.ssh/id_rsa -o StrictHostKeyChecking=accept-new root@60.205.214.88 'bash -s' < scripts/remote-prune-p.sh || echo "[warn] remote-prune-p.sh 未完成（不阻断部署），详见上方输出"
+
+      - name: Notify SEO auto submission
+        continue-on-error: true
+        shell: bash
+        run: |
+          # 部署成功后把本轮真正变化的 URL 回推中台，自动执行 IndexNow / 百度推送 / sitemap ping。
+          # 未配置 SEO_SUBMISSION_TOKEN 时脚本只打印跳过原因，不阻断部署。
+          SEO_SUBMISSION_TOKEN="${{ secrets.SEO_SUBMISSION_TOKEN }}" \
+          node scripts/emit-seo-changes.js \
+            --site-key=coupon \
+            --base-url=https://coupon.zangeng.com

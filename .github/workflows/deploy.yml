@@ -195,7 +195,19 @@ jobs:
           # *-template.html 是 build-topics.js / build-commercial.js 的纯构建源件（CI 读盘生成
           # topic/*.html、buy/*.html），运行期无人请求；文件头注释亦标注「不应对外服务」。
           # 历史泄漏到生产后带 noindex 被 Search Console 报「noindex 排除」并浪费抓取，故 sync 时排除。
-          tar cf - --exclude=.git --exclude=.github --exclude=.user.ini --exclude=.workbuddy --exclude=deploy --exclude=node_modules --exclude=package-lock.json --exclude='*-template.html' . | ssh -i /root/.ssh/id_rsa -o StrictHostKeyChecking=accept-new root@60.205.214.88 "mkdir -p /www/wwwroot/coupon.zangeng.com ; cd /www/wwwroot/coupon.zangeng.com ; tar xmf -"
+          # 2026-12-23：未压缩 tar 在跨机 SSH 管道易超时（同 color-tool / main-img）；
+          # gzip 压缩 + 放宽 keepalive + 重试，保持只增不删的增量覆盖语义与模板排除。
+          SSH_OPTS=(-i /root/.ssh/id_rsa -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=20 -o TCPKeepAlive=yes)
+          for attempt in 1 2; do
+            if tar czf - --exclude=.git --exclude=.github --exclude=.user.ini --exclude=.workbuddy --exclude=deploy --exclude=node_modules --exclude=package-lock.json --exclude='*-template.html' . \
+              | ssh "${SSH_OPTS[@]}" root@60.205.214.88 "mkdir -p /www/wwwroot/coupon.zangeng.com ; cd /www/wwwroot/coupon.zangeng.com ; tar xzf -"; then
+              exit 0
+            fi
+            echo "[warn] 第 $attempt 次同步失败，重试中..."
+            sleep 5
+          done
+          echo "::error::两次 tar|ssh 同步均失败"
+          exit 1
       - name: Prune leaked build-source templates on remote
         shell: bash
         # tar xmf 只增不删：历史已上传的纯构建源件模板会残留对外 200。本步精确点名删除这 4 个

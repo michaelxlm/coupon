@@ -182,6 +182,16 @@
     // 付费固定位独占：激活时联动隐藏同页券条/图条，避免「固定位 + 券条 + 图条」三连排。
     // !important 覆盖券/图脚本 showHost 的内联 display；逻辑在 AdPolicy.setFixed 设 html[data-ad-fixed]。
     'html[data-ad-fixed="1"] [data-coupon-slot],html[data-ad-fixed="1"] [data-img-slot]{display:none!important;}',
+    // 返利卡定制化改造（2026-12-25）：rebate 走专用行式卡，左侧 logo + 右侧平台面 
+    // 、标题、省钱高亮、CTA；eyebrow 被 platform pill 替代。旧数据无 logo 时自动回退为无图行式，
+    // 无 saving 时整行不渲染，不破坏存量卡片行为。
+    '.adsl-card--rebate{flex-direction:row;align-items:center;gap:12px;padding:12px 16px;min-height:96px;}',
+    '.adsl-rebate-icon{width:40px;height:40px;border-radius:10px;object-fit:contain;flex-shrink:0;background:rgba(128,128,128,.1);}',
+    '.adsl-rebate-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}',
+    '.adsl-rebate-platform{display:inline-flex;align-items:center;gap:6px;font-size:11px;opacity:.72;line-height:1;}',
+    '.adsl-rebate-platform-dot{width:6px;height:6px;border-radius:50%;background:#f59e0b;display:inline-block;}',
+    '.adsl-rebate-saving{font-size:12px;font-weight:600;color:#dc2626;line-height:1.3;}',
+    '@media(max-width:520px){.adsl-card--rebate{gap:10px;padding:10px 12px;}.adsl-rebate-icon{width:32px;height:32px;}}',
   ].join('');
 
   function injectStyle(doc) {
@@ -480,6 +490,60 @@
     return (typeof cta === 'string' && cta.indexOf('返利') !== -1) ? '去看看 →' : cta;
   }
 
+  // 返利卡行内 eyebrow 自然语气（按 scene 分群）：数据侧未写 eyebrow 时兜底，避免「合作推广」硬卖面。
+  var REBATE_SCENE_EYEBROW = {
+    developer: '站长推荐',
+    design: '设计师用得上',
+    productivity: '办公省一笔',
+    lifestyle: '吃饭先领券',
+    learning: '学习投资',
+    general: '你可能需要',
+  };
+
+  /**
+   * 返利行式卡内部渲染（buildCard 对 kind==='rebate' 命中时调用）：
+   *   左侧 40×40 logo（ad.logo 优先，其次 ad.image）；右侧 body：
+   *   platform pill（小橙点 + 展示名）→ title → saving 红字 → CTA，
+   *   数据字段缺位时相应行自动不渲染（旧存量 rebate 卡无新字段仍可降级为无图行式）。
+   * @param a 父元素（已携带 adsl-card 基础 class 的 <a>）
+   * @param ad 广告数据
+   * @param doc document
+   */
+  function renderRebateCard(a, ad, doc) {
+    a.classList.add('adsl-card--rebate');
+    // 1) 平台 logo：优先 ad.logo（小方形），回落 ad.image（活动图）
+    var iconSrc = safeUrl(ad.logo || ad.image);
+    if (iconSrc) {
+      var icon = doc.createElement('img');
+      icon.className = 'adsl-rebate-icon';
+      icon.src = iconSrc;
+      icon.alt = ad.platformName || '';
+      icon.setAttribute('loading', 'lazy');
+      icon.setAttribute('decoding', 'async');
+      icon.setAttribute('referrerpolicy', 'no-referrer');
+      icon.onerror = function () { icon.parentNode && icon.parentNode.removeChild(icon); };
+      a.appendChild(icon);
+    }
+    // 2) body 容器
+    var body = doc.createElement('div');
+    body.className = 'adsl-rebate-body';
+    // 2a) 平台 pill（小橙点 + 展示名）
+    var plat = doc.createElement('span');
+    plat.className = 'adsl-rebate-platform';
+    var dot = doc.createElement('i');
+    dot.className = 'adsl-rebate-platform-dot';
+    plat.appendChild(dot);
+    plat.appendChild(doc.createTextNode(ad.platformName || REBATE_SCENE_EYEBROW[ad.scene] || '推荐'));
+    body.appendChild(plat);
+    // 2b) 标题（复用 adsl-title）
+    appendText(body, 'adsl-title', ad.title);
+    // 2c) 省钱高亮（无 saving 不占位）
+    if (ad.saving) appendText(body, 'adsl-rebate-saving', ad.saving);
+    // 2d) CTA（数据侧已清洗，前端兼容旧 JSON）
+    appendText(body, 'adsl-cta', cleanCta(ad.cta) || '去看看 →');
+    a.appendChild(body);
+  }
+
   /**
    * 生成广告卡片 <a>：仅保留广告内容（标题/描述/CTA），不显示标签、副标题与图片
    * @param ad
@@ -502,11 +566,17 @@
       card: ad.cardType || '', site: CONFIG.site, page: pageId(),
     }));
     if (ad.title) a.setAttribute('aria-label', ad.title);
+    // 返利卡走专用行式分支（logo + platform pill + title + saving + CTA），
+    // 不进入下面 eyebrow/title/desc/cta 堆叠。carousel placement 仍由 renderCarousel 自己处理图。
+    if (kind === 'rebate' && placement !== 'carousel') {
+      renderRebateCard(a, ad, doc);
+      return a;
+    }
     // 第三方付费投放保留「广告」角标；返利/互推是内部内容，不展示广告字样（页脚统一披露）
     if (kind === 'paid') {
       appendText(a, 'adsl-badge', AD_BADGE_TEXT);
     } else {
-      appendText(a, 'adsl-eyebrow', ad.eyebrow || (kind === 'rebate' ? '可能用得上' : '相关推荐'));
+      appendText(a, 'adsl-eyebrow', ad.eyebrow || (kind === 'rebate' ? (REBATE_SCENE_EYEBROW[ad.scene] || '你可能需要') : '相关推荐'));
     }
     appendText(a, 'adsl-title', ad.title);
     appendText(a, 'adsl-desc', ad.desc);

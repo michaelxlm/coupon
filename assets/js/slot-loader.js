@@ -309,6 +309,28 @@
     return false;
   }
 
+  /* --------------------------- 展示区域（中英文站过滤） --------------------------- */
+  // 国际站检测：当前只支持 URL 含 /en/ 的路径形式（与 static 站英文目录约定对齐）；
+  // 若未来国际站改用子域名部署，需同步调整此处的判定。
+  var _localeCache = null;
+  function detectLocale() {
+    if (_localeCache) return _localeCache;
+    try {
+      var p = (global.location && global.location.pathname) || '';
+      _localeCache = p.indexOf('/en/') >= 0 ? 'intl' : 'cn';
+    } catch (e) {
+      _localeCache = 'cn';
+    }
+    return _localeCache;
+  }
+
+  // 区域匹配：广告/返利条目未声明 region 时不干预（向后兼容）；
+  // region='both' 全站通投；'cn'/'intl' 按当前 locale 过滤。
+  function matchRegion(ad) {
+    if (!ad || !ad.region || ad.region === 'both') return true;
+    return ad.region === detectLocale();
+  }
+
   // 历史能力保留：carousel 顶部轮播默认不启用，启用时按 placement 过滤候选位
   function matchPlacement(ad, placement) {
     if (ad.placement) return String(ad.placement) === placement;
@@ -791,7 +813,7 @@
 
   function candidateMatches(ad, placement, page) {
     if (!ad || ad.enabled === false || ad.type === 'next') return false;
-    if (!matchPage(ad, page) || !matchPlacement(ad, placement) || !safeUrl(ad.url)) return false;
+    if (!matchPage(ad, page) || !matchRegion(ad) || !matchPlacement(ad, placement) || !safeUrl(ad.url)) return false;
     // 展示改版：付费固定位始终允许；其余按本站频道策略过滤（工具站白名单 self）。
     if (ad.kind !== 'fixed' && !global.AdPolicy.channelEnabled(ad.type)) return false;
     return !(ad.kind === 'fixed' && expiredFixed[fixedKey(ad)]);
@@ -936,7 +958,7 @@
         var hit = false;
         for (var t = 0; t < trig.length; t++) { if (trig[t] === '*' || trig[t] === page) { hit = true; break; } }
         if (!hit) continue;
-      } else if (!matchPage(ad, page)) {
+      } else if (!matchPage(ad, page) || !matchRegion(ad)) {
         continue;
       }
       out.push(ad);
@@ -953,7 +975,7 @@
     for (var j = 0; j < all.length; j++) {
       var ad = all[j];
       if (!ad || ad.enabled === false || ad.type !== 'self') continue;
-      if (!safeUrl(ad.url) || !inPeriod(ad) || !matchPage(ad, page)) continue;
+      if (!safeUrl(ad.url) || !inPeriod(ad) || !matchPage(ad, page) || !matchRegion(ad)) continue;
       cands.push(ad);
     }
     if (!cands.length) { hideHost(host); return; }
@@ -1037,7 +1059,7 @@
     for (var i = 0; i < all.length; i++) {
       var ad = all[i];
       if (!ad || ad.enabled === false || ad.type === 'next') continue;
-      if (!matchPage(ad, page) || !matchPlacement(ad, placement) || !inPeriod(ad, nowMs)) continue;
+      if (!matchPage(ad, page) || !matchRegion(ad) || !matchPlacement(ad, placement) || !inPeriod(ad, nowMs)) continue;
       if (!safeUrl(ad.url)) continue;
       cands.push(ad);
     }
@@ -1094,7 +1116,7 @@
     for (var i = 0; i < articles.length; i++) {
       var item = articles[i];
       if (!item || item.enabled === false) continue;
-      if (!matchPage(item, page) || !inPeriod(item, nowMs)) continue;
+      if (!matchPage(item, page) || !matchRegion(item) || !inPeriod(item, nowMs)) continue;
       visible.push(item);
     }
     if (!visible.length) { hideHost(host); return; }

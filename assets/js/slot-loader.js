@@ -509,7 +509,8 @@
    * @param cta
    */
   function cleanCta(cta) {
-    return (typeof cta === 'string' && cta.indexOf('返利') !== -1) ? '去看看 →' : cta;
+    if (typeof cta === 'string' && cta.indexOf('返利') !== -1) return intlChrome() ? CTA_EN_DEFAULT : CTA_CN_DEFAULT;
+    return cta;
   }
 
   // 返利卡行内 eyebrow 自然语气（按 scene 分群）：数据侧未写 eyebrow 时兜底，避免「合作推广」硬卖面。
@@ -521,6 +522,68 @@
     learning: '学习投资',
     general: '你可能需要',
   };
+
+  /* -------- 英文页卡片外壳本地化（/en/ 页不能出中文壳） --------
+   * slot 数据里的 eyebrow / cta / platformName 由 main-api service/rebate/slots.js
+   * 固定写入中文常量（DEFAULT_EYEBROW / DEFAULT_CTA / rebatePlatform 字典中文 name），
+   * rebates 表不设 nameEn 一类字段；因此英文外壳在渲染层按 locale 还原，
+   * 调整英文措辞只需重发 slot-loader.js，不必重发 ad-slots.json。
+   * region=intl 的条目已被 matchRegion 挡在中文页之外，这里只服务英文页。
+   */
+  var REBATE_SCENE_EYEBROW_EN = {
+    developer: 'Hand-picked for webmasters',
+    design: 'Handy for designers',
+    productivity: 'Save on work tools',
+    lifestyle: 'Grab a coupon first',
+    learning: 'Invest in skills',
+    general: 'You might need this',
+  };
+  // 平台英文展示名：键与 rebatePlatform 字典 code（= model enum）一一对应
+  var PLATFORM_NAME_EN = {
+    cloud: 'Cloud services',
+    ai: 'AI tools',
+    server: 'Servers & ops',
+    api: 'Data APIs',
+    storage: 'Cloud storage',
+    productivity: 'Productivity',
+    learning: 'Learning',
+    other: 'More picks',
+  };
+  var CTA_CN_DEFAULT = '去看看 →';
+  var CTA_EN_DEFAULT = 'View details →';
+
+  function intlChrome() { return detectLocale() === 'intl'; }
+
+  // 数据侧写死的中文常量（或旧 JSON 残留）在英文页需要替换为英文
+  function hasCjk(text) { return typeof text === 'string' && /[\u4e00-\u9fa5]/.test(text); }
+
+  /**
+   * 返利眉标（英文页忽略数据侧中文常量，走 scene 英文表）
+   * @param ad
+   */
+  function rebateEyebrow(ad) {
+    if (!intlChrome()) return ad.eyebrow || REBATE_SCENE_EYEBROW[ad.scene] || '你可能需要';
+    return (ad.eyebrow && !hasCjk(ad.eyebrow)) ? ad.eyebrow : (REBATE_SCENE_EYEBROW_EN[ad.scene] || 'You might need this');
+  }
+
+  /**
+   * 返利平台标识文案（英文页按 platform code 查英文表，回落通用推荐语）
+   * @param ad
+   */
+  function rebatePlatformLabel(ad) {
+    if (!intlChrome()) return ad.platformName || REBATE_SCENE_EYEBROW[ad.scene] || '推荐';
+    return PLATFORM_NAME_EN[ad.platform] || 'Recommended';
+  }
+
+  /**
+   * 返利 CTA（合规清洗 + 英文页不吃中文常量）
+   * @param ad
+   */
+  function rebateCta(ad) {
+    var cta = cleanCta(ad.cta);
+    if (intlChrome() && (!cta || hasCjk(cta))) return CTA_EN_DEFAULT;
+    return cta || CTA_CN_DEFAULT;
+  }
 
   /**
    * 返利行式卡内部渲染（buildCard 对 kind==='rebate' 命中时调用）：
@@ -539,7 +602,7 @@
       var icon = doc.createElement('img');
       icon.className = 'adsl-rebate-icon';
       icon.src = iconSrc;
-      icon.alt = ad.platformName || '';
+      icon.alt = rebatePlatformLabel(ad);
       icon.setAttribute('loading', 'lazy');
       icon.setAttribute('decoding', 'async');
       icon.setAttribute('referrerpolicy', 'no-referrer');
@@ -555,14 +618,14 @@
     var dot = doc.createElement('i');
     dot.className = 'adsl-rebate-platform-dot';
     plat.appendChild(dot);
-    plat.appendChild(doc.createTextNode(ad.platformName || REBATE_SCENE_EYEBROW[ad.scene] || '推荐'));
+    plat.appendChild(doc.createTextNode(rebatePlatformLabel(ad)));
     body.appendChild(plat);
     // 2b) 标题（复用 adsl-title）
     appendText(body, 'adsl-title', ad.title);
     // 2c) 省钱高亮（无 saving 不占位）
     if (ad.saving) appendText(body, 'adsl-rebate-saving', ad.saving);
     // 2d) CTA（数据侧已清洗，前端兼容旧 JSON）
-    appendText(body, 'adsl-cta', cleanCta(ad.cta) || '去看看 →');
+    appendText(body, 'adsl-cta', rebateCta(ad));
     a.appendChild(body);
   }
 
@@ -598,7 +661,7 @@
     if (kind === 'paid') {
       appendText(a, 'adsl-badge', AD_BADGE_TEXT);
     } else {
-      appendText(a, 'adsl-eyebrow', ad.eyebrow || (kind === 'rebate' ? (REBATE_SCENE_EYEBROW[ad.scene] || '你可能需要') : '相关推荐'));
+      appendText(a, 'adsl-eyebrow', kind === 'rebate' ? rebateEyebrow(ad) : (ad.eyebrow || '相关推荐'));
     }
     appendText(a, 'adsl-title', ad.title);
     appendText(a, 'adsl-desc', ad.desc);

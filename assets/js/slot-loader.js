@@ -504,6 +504,10 @@
     parent.appendChild(span);
   }
 
+  // CTA 兜底串（中文页 / 英文页）：cleanCta 与 rebateCta 共用，声明须在函数之前
+  var CTA_CN_DEFAULT = '去看看 →';
+  var CTA_EN_DEFAULT = 'View details →';
+
   /**
    * 合规兜底：CTA 不出现「返利」字眼（数据侧已清洗，此兼容旧分片 / 浏览器缓存的旧 JSON）
    * @param cta
@@ -549,8 +553,6 @@
     learning: 'Learning',
     other: 'More picks',
   };
-  var CTA_CN_DEFAULT = '去看看 →';
-  var CTA_EN_DEFAULT = 'View details →';
 
   function intlChrome() { return detectLocale() === 'intl'; }
 

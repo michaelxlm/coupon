@@ -17,7 +17,7 @@ const path = require('path');
 
 // 2.1.0 · 页脚再精简（S2 v2.1）：去掉重复的「站内导航/更多站点」两列，只留「接着逛」文字条；
 // 小程序码只保留一个（关掉话题活动位）。递增版本让存量页重新生成（injectFooter 按版本判幂等）。
-const SHELL_VERSION = '2.2.0';
+const SHELL_VERSION = '2.2.1';
 
 /** 顺序与 main-api/shared/partials/index.js 的 SISTER_SITES 保持一致 */
 const SITES = [

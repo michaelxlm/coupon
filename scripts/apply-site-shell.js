@@ -384,7 +384,8 @@ function renderFooter(site, cfg, legacy, lang) {
     '<a href="' + esc(site.sitemap) + '">' + esc(i18n(lang, '站点地图', 'Sitemap')) + '</a>' +
     '<a href="' + R.ICP_URL + '" target="_blank" rel="noopener">' + esc(icp) + '</a>' +
     (gongan ? '<a href="' + R.GONGAN_URL + gongan.replace(/\D/g, '') + '" target="_blank" rel="noopener noreferrer">' + esc(gongan) + '</a>' : '') +
-    '<a href="#top" class="ss-top-link" data-site-shell-top="1">' + esc(i18n(lang, '回到顶部', 'Back to top')) + footIcon('up') + '</a>' +
+    // v2.2.1：页脚不再放「回到顶部」文字链——与 site-shell.js 运行时注入的统一悬浮按钮 #site-shell-top
+    // 在页面底部叠显（owner 2026-12-25 拍板去重，SITE-SHELL-SPEC §三），回顶由悬浮按钮单通道提供。
     '</nav>\n' +
     '    </div>\n' +
     '  </div>\n' +

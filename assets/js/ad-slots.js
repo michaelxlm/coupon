@@ -176,8 +176,8 @@
     // 付费固定位独占：激活时联动隐藏同页券条/图条，避免「固定位 + 券条 + 图条」三连排。
     // !important 覆盖券/图脚本 showHost 的内联 display；逻辑在 AdPolicy.setFixed 设 html[data-ad-fixed]。
     'html[data-ad-fixed="1"] [data-coupon-slot],html[data-ad-fixed="1"] [data-img-slot]{display:none!important;}',
-    // 返利卡定制化改造（2026-12-25）：rebate 走专用行式卡，左侧 logo + 右侧平台面 
-    // 、标题、省钱高亮、CTA；eyebrow 被 platform pill 替代。旧数据无 logo 时自动回退为无图行式，
+    // 返利卡定制化改造（2026-12-25）：rebate 走专用行式卡，左侧 logo + 右侧平台面板，
+    // 标题、省钱高亮、CTA；eyebrow 被 platform pill 替代。旧数据无 logo 时自动回退为无图行式，
     // 无 saving 时整行不渲染，不破坏存量卡片行为。
     '.adsl-card--rebate{flex-direction:row;align-items:center;gap:12px;padding:12px 16px;min-height:96px;}',
     '.adsl-rebate-icon{width:40px;height:40px;border-radius:10px;object-fit:contain;flex-shrink:0;background:rgba(128,128,128,.1);}',

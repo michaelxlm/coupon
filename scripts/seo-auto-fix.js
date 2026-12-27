@@ -263,12 +263,14 @@ function ensureSitemapAlternates(xml, baseUrl, locSet, noindexPaths) {
     if (!locMatch) return entry;
     const loc = canonicalUrl(locMatch[1].replace(/&amp;/g, '&'));
     if (noindexPaths.has(comparePath(pathnameOf(loc, baseUrl)))) return entry;
-    const links = alternateLinks(loc, loc, baseUrl, locSet);
-    const xhtml = links.map(hrefTag => '    ' + hrefTag.replace(/^<link /, '<xhtml:link ').replace(/>$/, ' />')).join('\n') + '\n';
-    // 必须整行移除旧的 xhtml:link：只删标签会留下缩进空白，导致每次运行多出空行、
-    // --write 后再 --check 仍判定 changed，部署门禁因此永远红。
+    // 把 xhtml:link 归一为 link 后传给 alternateLinks，保留已有的 x-default 指向。
+    const links = alternateLinks(entry.replace(/<xhtml:link\b/gi, '<link'), loc, baseUrl, locSet);
+    const indentMatch = /^[ \t]*(?=<loc\b)/im.exec(entry);
+    const indent = indentMatch ? indentMatch[0] : '    ';
+    const xhtml = links.map(hrefTag => indent + hrefTag.replace(/^<link /, '<xhtml:link ').replace(/>$/, ' />')).join('\n') + '\n';
+    // 必须整行移除旧的 xhtml:link，再按 </url> 原缩进插回，保证 --write → --check 幂等。
     const without = entry.replace(/[ \t]*<xhtml:link\b[^>]*\/?>[ \t]*(?:\r?\n)?/gi, '');
-    const next = without.replace(/(<\/url>)/i, xhtml + '$1');
+    const next = without.replace(/([ \t]*)(<\/url>)/i, xhtml + '$1$2');
     if (next !== entry) changed = true;
     count += 1;
     return next;

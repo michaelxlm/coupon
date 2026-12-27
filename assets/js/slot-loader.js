@@ -283,15 +283,20 @@
   }
 
   // 渲染层图片瘦身：不改 OSS ad-slots.json 权威库存，仅对已知支持实时处理的 CDN 静态图片
-  // 追加缩放 + WebP 参数；带查询串或非图片链接保持原样，处理失败时回退原图。
+  // 追加缩放 + WebP 参数；覆盖 aliyuncs.com（含 antucao.oss-accelerate.aliyuncs.com 加速域名），
+  // 带 #fragment 的 URL 将参数插在片段前；带查询串或非图片链接保持原样，处理失败时回退原图。
   function optimizeImageUrl(url) {
-    if (!url || url.indexOf('?') !== -1) return url;
-    if (!/\.(png|jpe?g|webp)$/i.test(url.split('#')[0])) return url;
-    if (/antucao\.oss-cn-beijing\.aliyuncs\.com/i.test(url)) {
-      return url + '?x-oss-process=image/resize,w_640/quality,Q_75/format,webp';
+    if (!url) return url;
+    var parts = url.split('#');
+    var origin = parts[0];
+    var fragment = parts.length > 1 ? '#' + parts.slice(1).join('#') : '';
+    if (origin.indexOf('?') !== -1) return url;
+    if (!/\.(png|jpe?g|webp)$/i.test(origin)) return url;
+    if (/aliyuncs\.com/i.test(origin)) {
+      return origin + '?x-oss-process=image/resize,w_640/quality,Q_75/format,webp' + fragment;
     }
-    if (/dscache\.tencent-cloud\.cn/i.test(url)) {
-      return url + '?imageMogr2/thumbnail/640x/format/webp';
+    if (/dscache\.tencent-cloud\.cn/i.test(origin)) {
+      return origin + '?imageMogr2/thumbnail/640x/format/webp' + fragment;
     }
     return url;
   }

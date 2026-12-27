@@ -9,6 +9,8 @@ tags: [coupon, 小满券仓, 优惠券, 纯静态, sourceGuard, 统一埋点, �
 
 # 小满券仓（coupon.zangeng.com）
 
+> 计数口径：页面 / sitemap / 条目数量一律以当前仓库 `sitemap.xml` 与构建产物为准；本 README 与 `knowledge/10-projects/coupon/docs/*-项目信息.md` 中的历史数字可能漂移，不作为判据。
+
 > 文档治理：本文件是 coupon 唯一项目介绍；跨项目规范与集中文档见 `knowledge/40-platform/`；
 > 项目事实源见 `knowledge/10-projects/coupon/docs/coupon-项目信息.md`（2026-10-09 纳入知识库；原 `knowledge-base/projects/coupon/README.md` 已于 2026-10-31 并入并撤销）。
 

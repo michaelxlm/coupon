@@ -21,6 +21,7 @@
  * 用法：
  *   node scripts/seo-auto-fix.js --write --site-key=color-tool --base-url=https://2002cs.com
  *   node scripts/seo-auto-fix.js --check --site-key=color-tool --base-url=https://2002cs.com
+ *   在工作区根调用时按 --site-key 自动推导站点根目录（也可用 --root 显式指定），不会扫全工作区。
  */
 
 const fs = require('fs');
@@ -33,7 +34,7 @@ const WEBPAGE_ATTR = 'data-seo-auto-fix="webpage"';
 
 function parseArgs(argv) {
   const opts = {
-    root: process.cwd(),
+    root: '',
     sitemaps: [ 'sitemap.xml' ],
     hub: 'sites.html',
     siteKey: '',
@@ -432,8 +433,41 @@ function collectSitemapFiles(root, sitemapRels, baseUrl) {
   return files;
 }
 
+function isSiteDir(dir) {
+  return fs.existsSync(path.join(dir, 'sitemap.xml')) || fs.existsSync(path.join(dir, 'index.html'));
+}
+
+/**
+ * 解析站点根目录：
+ *   - 显式 --root 永远优先（CI / 单测 / 任意自定义目录）；
+ *   - 无 --site-key 时沿用 cwd；
+ *   - CI 在站点目录执行（cwd 即 --site-key 站点根）时保持原行为；
+ *   - 在工作区根执行且给出 --site-key 时，按站点键推导 <workspace>/<site-key>，
+ *     避免默认 cwd 扫整个工作区；推不出来则明确报错要求显式 --root。
+ */
+function resolveSiteRoot(opts) {
+  const cwd = path.resolve(process.cwd());
+  const siteKey = String(opts.siteKey || '').trim();
+  if (opts.root) return { root: path.resolve(opts.root) };
+  if (!siteKey) return { root: cwd };
+  if (!/^[A-Za-z0-9_-]+$/.test(siteKey)) {
+    return { error: `非法 --site-key=${siteKey}（仅允许字母/数字/连字符/下划线），请显式传入 --root=<站点目录>` };
+  }
+  if (path.basename(cwd) === siteKey && isSiteDir(cwd)) return { root: cwd };
+  const candidates = [...new Set([
+    path.resolve(cwd, siteKey),
+    path.resolve(__dirname, '..', '..', '..', siteKey), // packages/static-build-kit/src 单源
+    path.resolve(__dirname, '..', '..', siteKey),       // <site>/scripts 分发副本
+  ])];
+  const root = candidates.find(isSiteDir);
+  if (root) return { root };
+  return { error: `无法按 --site-key=${siteKey} 推导站点根目录（已尝试 ${candidates.join('、')}）；请切换到站点目录执行，或显式传入 --root=<站点目录>` };
+}
+
 function runAutoFix(opts) {
-  const root = path.resolve(opts.root || process.cwd());
+  const resolved = resolveSiteRoot(opts);
+  if (resolved.error) return { ok: false, error: resolved.error };
+  const root = resolved.root;
   const hubFile = path.resolve(root, opts.hub || 'sites.html');
   const baseUrl = opts.baseUrl || firstLoc(root, path.resolve(root, (Array.isArray(opts.sitemaps) ? opts.sitemaps[0] : opts.sitemap) || 'sitemap.xml'));
   const sitemapFiles = collectSitemapFiles(root, opts.sitemaps, baseUrl);
@@ -553,6 +587,7 @@ function main() {
   if (!opts.write && !opts.check) opts.check = true;
   const report = runAutoFix(opts);
   console.log(JSON.stringify(report, null, 2));
+  if (report.error) console.error('[seo-auto-fix] ' + report.error);
   if (report.ok === false || (opts.check && report.issues.length)) process.exit(1);
 }
 

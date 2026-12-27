@@ -121,7 +121,7 @@
     var s = doc.createElement('style');
     s.id = 'qn-style';
     s.textContent = [
-      '#qn-panel{position:fixed;inset:0;z-index:9999;display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 16px;background:rgba(10,14,24,.48);font-family:inherit}',
+      '#qn-panel{position:fixed;inset:0;z-index:var(--z-modal,1050);display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 16px;background:rgba(10,14,24,.48);font-family:inherit}',
       '#qn-panel.is-open{display:flex}',
       '#qn-box{width:min(92vw,560px);max-height:72vh;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--border,#d8dde6);border-radius:14px;background:var(--surface,#fff);color:var(--text,#16181d);box-shadow:0 18px 48px rgba(0,0,0,.22)}',
       '#qn-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border,#d8dde6)}',

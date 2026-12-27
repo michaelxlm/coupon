@@ -46,7 +46,7 @@
       'transition:background .15s,border-color .15s;}' +
       '.ss-sale-btn:hover{background:var(--color-accent-soft,rgba(37,99,235,.08));' +
       'border-color:var(--color-accent,var(--ss-brand,#2563eb));}' +
-      '.site-sale-mask{position:fixed;inset:0;z-index:2147483000;display:flex;' +
+      '.site-sale-mask{position:fixed;inset:0;z-index:var(--z-modal,1050);display:flex;' +
       'align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.55);}' +
       '.site-sale-dialog{box-sizing:border-box;max-width:420px;width:100%;padding:24px;border-radius:16px;' +
       'background:var(--ss-surface,#fff);color:var(--ss-fg,#0f172a);' +

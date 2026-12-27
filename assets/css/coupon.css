@@ -931,7 +931,13 @@ body[data-page="coupon"] .cp-list-section { padding-top: 10px; }
 .oa-banner-txt strong { font-size: .9rem; }
 .oa-banner-txt span { font-size: .75rem; color: var(--text-muted); line-height: 1.45; }
 .oa-banner-cta { flex: 0 0 auto; }
+.oa-banner-toggle { flex: 0 0 auto; border: 1px solid var(--border); border-radius: var(--radius-sm, 8px); background: transparent; color: var(--text-muted); font-size: .75rem; padding: 4px 8px; cursor: pointer; }
 .oa-banner-close { flex: 0 0 auto; width: 26px; height: 26px; border: none; border-radius: var(--radius-full, 50%); background: transparent; color: var(--text-muted); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.oa-banner.is-collapsed { width: auto; max-width: min(92vw, 340px); padding: 8px 10px; gap: 8px; }
+.oa-banner.is-collapsed .oa-banner-qr { width: 36px; height: 36px; }
+.oa-banner.is-collapsed .oa-banner-txt span,
+.oa-banner.is-collapsed .oa-banner-cta { display: none; }
+.oa-banner.is-collapsed .oa-banner-txt strong { font-size: .8125rem; }
 @media (max-width: 720px) { .oa-banner-txt span { display: none; } }
 .ma-cell {
   display: flex;

@@ -256,6 +256,14 @@ function tokensHref(site) {
 function renderTokensCss(site) {
   return '<link rel="stylesheet" href="' + tokensHref(site) + '" data-site-tokens="css">';
 }
+function quickNavSrc() {
+  try {
+    const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'manifest.json'), 'utf8'));
+    return m['/assets/js/quick-nav.min.js'] || m['/assets/js/quick-nav.js'] || '/assets/js/quick-nav.js';
+  } catch (e) {
+    return '/assets/js/quick-nav.js';
+  }
+}
 function renderRuntime(cfg, refs, lang) {
   const json = JSON.stringify(cfg).replace(/</g, '\\u003c');
   const cfgTag = '<script id="site-shell-config" type="application/json">' + json + '</' + 'script>';
@@ -267,8 +275,12 @@ function renderRuntime(cfg, refs, lang) {
   // 走裸路径（不带指纹），与 mp-slot 直连脚本一致；src 在 assets/js/ 由 site-sdk 分发。
   var domainSale = lang === 'en' ? '' :
     '<script src="/assets/js/domain-sale.js" data-domain-sale="js" defer></' + 'script>\n';
+  // 全站快捷导航（Ctrl/⌘+K 搜索 + 最近浏览 + 收藏）：未触发零 UI，与站点壳同源分发。
+  // manifest 模式站（xuyiheng-tools）必须引用指纹化 .min 产物，否则构建产物门禁判红。
+  var quickNav = lang === 'en' ? '' :
+    '<script src="' + quickNavSrc() + '" data-quick-nav="js" defer></' + 'script>\n';
   return block('runtime', cfgTag + '\n' + mpCfg +
-    '<script src="' + refs.js + '" data-site-shell="js" defer></' + 'script>\n' + domainSale);
+    '<script src="' + refs.js + '" data-site-shell="js" defer></' + 'script>\n' + domainSale + quickNav);
 }
 
 function legacyNav(legacy, site, lang) {

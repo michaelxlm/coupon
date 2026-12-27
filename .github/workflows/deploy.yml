@@ -180,6 +180,15 @@ jobs:
           TOP="$(dirname "$GITHUB_WORKSPACE")"
           bash "$TOP/packages/static-build-kit/deploy/run-e2e.sh" https://coupon.zangeng.com
 
+      - name: SEO auto-fix (canonical / hreflang / JSON-LD / dead links / orphans)
+        shell: bash
+        run: |
+          # 构建末端的确定性 SEO 修复：canonical / hreflang / WebPage JSON-LD / 死链 / 孤儿页。
+          # 必须在 sync 前执行；不能唯一判定的问题只报告（advisory），不猜改。
+          NODE=/www/server/nodejs/v20.18.3/bin/node
+          [ -x "$NODE" ] || NODE=node
+          $NODE scripts/seo-auto-fix.js --write --site-key=coupon --base-url=https://coupon.zangeng.com
+          $NODE scripts/seo-auto-fix.js --check --site-key=coupon --base-url=https://coupon.zangeng.com
       - name: Inject orphan internal links (WO-220)
         shell: bash
         run: |

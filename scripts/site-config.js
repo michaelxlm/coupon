@@ -23,8 +23,8 @@ const COUPON_SITE = {
     { label: '榜单', url: '/rank.html' },
     { label: '品类', url: '/category.html' },
     { label: '场景导购', url: '/topic/index.html' },
-    { label: '省钱攻略', url: '/buy/index.html' },
-    { label: '攻略', url: '/guide.html' },
+    { label: '品类攻略', url: '/buy/index.html' },
+    { label: '领券指南', url: '/guide.html' },
     { label: '长文导购', url: '/guides.html' },
   ],
   footer_nav: [

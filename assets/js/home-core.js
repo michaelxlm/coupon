@@ -2199,27 +2199,52 @@
     } catch (e) { /* 忽略 */ }
   }
 
-  // 非微信环境：站内底部轻量关注引导条（列表/详情页通用，本函数注入；my-alerts 已有内联卡故跳过；可关闭并记忆）
+  // 非微信环境：站内底部关注引导条（列表/详情页通用，本函数注入；my-alerts 已有内联卡故跳过）
+  // 延后挂载（滚动过首屏或停留 6s）且默认折叠成小条，避免首屏弹出遮挡券卡；可关闭并记忆。
   function mountFollowBanner() {
     if (isWeixin()) return;
     try { if (global.localStorage.getItem('coupon_oa_banner') === '1') return; } catch (e) { /* 无痕忽略 */ }
     if (/my-alerts/i.test(global.location.pathname || '')) return;
-    fetchJson(oaConfigUrl('expiry')).then(function (cfg) {
-      if (!cfg || !cfg.enabled || !cfg.qr) return;
-      if (doc.getElementById('oaBanner')) return;
-      var bar = doc.createElement('div'); bar.className = 'oa-banner'; bar.id = 'oaBanner';
-      var img = doc.createElement('img'); img.className = 'oa-banner-qr'; img.alt = '服务号关注二维码'; img.referrerPolicy = 'no-referrer'; img.src = cfg.qr;
-      var txt = doc.createElement('div'); txt.className = 'oa-banner-txt';
-      var strong = doc.createElement('strong'); strong.textContent = '开启券到期提醒';
-      var span = doc.createElement('span'); span.textContent = '微信「扫一扫」关注服务号，关注后回复「提醒」即可开启到期/大额券直达提醒（手机可先截图再到微信里识别）。';
-      txt.appendChild(strong); txt.appendChild(span);
-      var cta = doc.createElement('button'); cta.type = 'button'; cta.className = 'btn btn-sm oa-banner-cta'; cta.textContent = '如何开启';
-      cta.addEventListener('click', function () { showRemindGuide(); });
-      var close = doc.createElement('button'); close.type = 'button'; close.className = 'oa-banner-close'; close.setAttribute('aria-label', '关闭'); close.textContent = '\u00d7';
-      close.addEventListener('click', function () { try { global.localStorage.setItem('coupon_oa_banner', '1'); } catch (e) { /* 忽略 */ } if (bar.parentNode) bar.parentNode.removeChild(bar); });
-      bar.appendChild(img); bar.appendChild(txt); bar.appendChild(cta); bar.appendChild(close);
-      doc.body.appendChild(bar);
-    }).catch(function () { /* 静默失败：不打扰 */ });
+    var mounted = false;
+    var timer = null;
+    function render() {
+      if (mounted) return;
+      mounted = true;
+      fetchJson(oaConfigUrl('expiry')).then(function (cfg) {
+        if (!cfg || !cfg.enabled || !cfg.qr) return;
+        if (doc.getElementById('oaBanner')) return;
+        var bar = doc.createElement('div'); bar.className = 'oa-banner is-collapsed'; bar.id = 'oaBanner';
+        var img = doc.createElement('img'); img.className = 'oa-banner-qr'; img.alt = '服务号关注二维码'; img.referrerPolicy = 'no-referrer'; img.src = cfg.qr;
+        var txt = doc.createElement('div'); txt.className = 'oa-banner-txt';
+        var strong = doc.createElement('strong'); strong.textContent = '开启券到期提醒';
+        var span = doc.createElement('span'); span.textContent = '微信「扫一扫」关注服务号，关注后回复「提醒」即可开启到期/大额券直达提醒（手机可先截图再到微信里识别）。';
+        txt.appendChild(strong); txt.appendChild(span);
+        var toggle = doc.createElement('button'); toggle.type = 'button'; toggle.className = 'oa-banner-toggle'; toggle.textContent = '展开';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.addEventListener('click', function () {
+          var open = bar.classList.toggle('is-collapsed') === false;
+          toggle.textContent = open ? '收起' : '展开';
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        var cta = doc.createElement('button'); cta.type = 'button'; cta.className = 'btn btn-sm oa-banner-cta'; cta.textContent = '如何开启';
+        cta.addEventListener('click', function () { showRemindGuide(); });
+        var close = doc.createElement('button'); close.type = 'button'; close.className = 'oa-banner-close'; close.setAttribute('aria-label', '关闭'); close.textContent = '\u00d7';
+        close.addEventListener('click', function () { try { global.localStorage.setItem('coupon_oa_banner', '1'); } catch (e) { /* 忽略 */ } if (bar.parentNode) bar.parentNode.removeChild(bar); });
+        bar.appendChild(img); bar.appendChild(txt); bar.appendChild(toggle); bar.appendChild(cta); bar.appendChild(close);
+        doc.body.appendChild(bar);
+      }).catch(function () { /* 静默失败：不打扰 */ });
+    }
+    function onScroll() {
+      if ((global.pageYOffset || doc.documentElement.scrollTop || 0) < 480) return;
+      clearTimeout(timer);
+      global.removeEventListener('scroll', onScroll);
+      render();
+    }
+    global.addEventListener('scroll', onScroll, { passive: true });
+    timer = global.setTimeout(function () {
+      global.removeEventListener('scroll', onScroll);
+      render();
+    }, 6000);
   }
 
   function boot() {

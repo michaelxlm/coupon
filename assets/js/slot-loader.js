@@ -282,6 +282,34 @@
     return /^https?:\/\//i.test(value) ? value : '';
   }
 
+  // 渲染层图片瘦身：不改 OSS ad-slots.json 权威库存，仅对已知支持实时处理的 CDN 静态图片
+  // 追加缩放 + WebP 参数；带查询串或非图片链接保持原样，处理失败时回退原图。
+  function optimizeImageUrl(url) {
+    if (!url || url.indexOf('?') !== -1) return url;
+    if (!/\.(png|jpe?g|webp)$/i.test(url.split('#')[0])) return url;
+    if (/antucao\.oss-cn-beijing\.aliyuncs\.com/i.test(url)) {
+      return url + '?x-oss-process=image/resize,w_640/quality,Q_75/format,webp';
+    }
+    if (/dscache\.tencent-cloud\.cn/i.test(url)) {
+      return url + '?imageMogr2/thumbnail/640x/format/webp';
+    }
+    return url;
+  }
+
+  function setAdImage(img, url, onFail) {
+    var origin = safeUrl(url);
+    if (!origin) return;
+    var optimized = optimizeImageUrl(origin);
+    img.onerror = function () {
+      if (optimized !== origin && img.src !== origin) {
+        img.src = origin;
+        return;
+      }
+      if (onFail) onFail();
+    };
+    img.src = optimized;
+  }
+
   // D-03（方案 12 §六）海外联盟参数追加：广告数据支持 tag（Amazon Associates 关联 ID）与
   //   append（任意查询串，如速卖通 aff_short_key），在链接尾拼接且不改权威 URL 本体——
   //   联盟位无需新增组件，ad-slots.json 加 type:'affiliate' 条目即可落地（已带 ? 用 & 分隔）
@@ -603,12 +631,11 @@
     if (iconSrc) {
       var icon = doc.createElement('img');
       icon.className = 'adsl-rebate-icon';
-      icon.src = iconSrc;
       icon.alt = rebatePlatformLabel(ad);
       icon.setAttribute('loading', 'lazy');
       icon.setAttribute('decoding', 'async');
       icon.setAttribute('referrerpolicy', 'no-referrer');
-      icon.onerror = function () { icon.parentNode && icon.parentNode.removeChild(icon); };
+      setAdImage(icon, iconSrc, function () { icon.parentNode && icon.parentNode.removeChild(icon); });
       a.appendChild(icon);
     }
     // 2) body 容器
@@ -742,8 +769,7 @@
         img.setAttribute('loading', i === 0 ? 'eager' : 'lazy');
         img.setAttribute('decoding', 'async');
         img.setAttribute('referrerpolicy', 'no-referrer');
-        img.onerror = function () { img.parentNode && (img.parentNode.style.display = 'none'); };
-        img.src = ad.image;
+        setAdImage(img, ad.image, function () { img.parentNode && (img.parentNode.style.display = 'none'); });
         a.appendChild(img);
       }
       var cap = doc.createElement('div');
@@ -1153,8 +1179,7 @@
         img.loading = 'lazy';
         img.decoding = 'async';
         img.referrerPolicy = 'no-referrer';
-        img.onerror = function () { if (img.parentNode) img.parentNode.style.display = 'none'; };
-        img.src = image;
+        setAdImage(img, image, function () { if (img.parentNode) img.parentNode.style.display = 'none'; });
         a.appendChild(img);
       }
     }
@@ -1222,8 +1247,7 @@
         img.loading = 'lazy';
         img.decoding = 'async';
         img.referrerPolicy = 'no-referrer';
-        img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); };
-        img.src = image;
+        setAdImage(img, image, function () { if (img.parentNode) img.parentNode.removeChild(img); });
         detail.appendChild(img);
       });
       if (safeUrl(article.url)) {

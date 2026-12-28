@@ -352,7 +352,23 @@
     gap: 16px;
     align-items: stretch;
   }
-  [data-editorial] .post-row { height: 100%; align-content: start; }
+  [data-editorial] .post-list > *,
+  [data-editorial] .card-list > *,
+  [data-editorial] .card-grid > *,
+  [data-editorial] .cards-grid > *,
+  [data-editorial] .list-grid > *,
+  [data-editorial] .story-list > *,
+  [data-editorial] .item-list > *,
+  [data-editorial] .events-list > *,
+  [data-editorial] .browse-list > *,
+  [data-editorial] .dialogue-list > *,
+  [data-editorial] .article-list > *,
+  [data-editorial] .news-list > *,
+  [data-editorial] .tool-list > *,
+  [data-editorial] .grid-3 > *,
+  [data-editorial] .grid-4 > *,
+  [data-editorial] .plans > * { min-width: 0; overflow-wrap: anywhere; }
+  [data-editorial] .post-row { height: 100%; align-content: start; min-width: 0; }
   [data-editorial] .grid-3,
   [data-editorial] .grid-4,
   [data-editorial] .plans {

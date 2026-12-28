@@ -131,12 +131,11 @@ h3 { font-size: 1.1875rem; }
 p { margin: 0 0 var(--space-3, 12px); }
 p:last-child { margin-bottom: 0; }
 
-/* 全屏口径：页面级容器不设最大宽度、不居中，横向呼吸交给 padding。
-   宽度限制只留给组件级元素（图片 / 弹层 / 表格等），不再约束页面阅读区。 */
+/* 分层限宽 + 全宽背景：页面级容器限宽居中，背景带铺满视口。 */
 .container {
   width: 100%;
-  max-width: none;
-  margin: 0;
+  max-width: var(--maxw, 1200px);
+  margin-inline: auto;
   padding: 0 var(--space-5, 24px);
 }
 

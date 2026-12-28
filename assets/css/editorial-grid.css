@@ -8,9 +8,9 @@
 @charset "UTF-8";
 
 :root {
-  /* 全屏口径：编辑式栅格不再收窄页面与正文栏。 */
-  --ed-max: none;
-  --ed-read: none;
+  /* 分层限宽：编辑式栅格页面级 1200px、正文栏 760px，均居中。 */
+  --ed-max: var(--ss-maxw, 1200px);
+  --ed-read: var(--ss-read, 760px);
   --ed-brand: var(--ss-brand, #3b6cff);
   --ed-bg: var(--ss-bg, #fff);
   --ed-surface: var(--ss-surface, #f6f8fc);
@@ -164,7 +164,7 @@
   align-items: start;
 }
 [data-editorial] .article-body,
-[data-editorial] .content-main { max-width: none; }
+[data-editorial] .content-main { max-width: var(--ed-read, 760px); }
 [data-editorial] .article-body p,
 [data-editorial] .content-main p { margin-block: 0 16px; }
 [data-editorial] .article-body h2,

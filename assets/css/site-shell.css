@@ -5,13 +5,13 @@
    仅作用于 .ss-* / #site-shell-* 组件，不改各站业务样式。
    ========================================================================== */
 
-/* 全屏口径：去掉浏览器默认 body 外边距，容器才能从视口左边缘铺到右边缘。 */
+/* 分层限宽 + 全宽背景：去掉浏览器默认 body 外边距，背景层铺满视口，内容层居中限宽。 */
 html, body { margin: 0; padding: 0; }
 
 :root {
-  /* 全屏口径：页面级容器与阅读栏均不设最大宽度。 */
-  --ss-maxw: none;
-  --ss-read: none;
+  /* 页面级外壳与阅读栏分层限宽（与 platform 令牌 --maxw / --maxw-read 等值）。 */
+  --ss-maxw: 1200px;
+  --ss-read: 760px;
   --ss-brand: #3b6cff;           /* 运行时由 site-shell.js 按注册表覆盖 */
   --ss-bg: #ffffff;
   --ss-surface: #f6f8fc;
@@ -116,10 +116,20 @@ footer.ss-footer {
 }
 .ss-ico { display: inline-block; flex: 0 0 auto; vertical-align: -3px; }
 
+/* 分层限宽：背景层（.ss-footer / .section / header）全宽铺满视口，
+   内容层统一限宽居中，避免宽屏左对齐贴边。 */
+.wrap,
+.container,
+.shell,
+.main-inner,
+.ss-wrap,
+.ss-hub-main {
+  max-width: var(--ss-maxw, 1200px);
+  margin-inline: auto;
+}
+
 .ss-wrap {
-  max-width: none;
   width: 100%;
-  margin: 0;
   padding: 12px 24px 8px;
 }
 
@@ -221,7 +231,7 @@ footer.ss-footer {
 
 /* ---------------------------- 关于页信息卡（S3 · v2） ---------------------------- */
 .ss-about {
-  max-width: none;
+  max-width: var(--ss-maxw, 1200px);
   margin: 44px auto 0;
   padding: 28px 32px 24px;
   border: 1px solid var(--ss-line);
@@ -308,7 +318,7 @@ footer.ss-footer {
 
 /* ------------------------------ 站群页 ------------------------------ */
 .ss-hub { margin: 0; background: var(--ss-bg); color: var(--ss-fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
-.ss-hub-main { max-width: none; width: 100%; margin: 0; padding: 16px 24px 32px; }
+.ss-hub-main { max-width: var(--ss-maxw, 1200px); width: 100%; margin-inline: auto; padding: 16px 24px 32px; }
 .ss-hub-head h1 { margin: 20px 0 8px !important; font-size: 30px !important; }
 .ss-hub-head p { margin: 0 !important; color: var(--ss-muted); font-size: 14px; }
 .ss-hub-back, .ss-hub a { color: var(--ss-brand) !important; text-decoration: none; }

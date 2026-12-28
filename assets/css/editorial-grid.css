@@ -383,4 +383,139 @@
   }
   [data-editorial] .section-head .eyebrow { flex-basis: 100%; }
   [data-editorial] .section-head .section-desc { max-width: 56ch; }
+
+  /* 榜单 / 数据报告页（zangeng/report.html、main-img/report.html）：
+     标题与说明分置全宽两端，稀疏长表改为自动扩列的榜单卡片，
+     每卡自带名次、路径、PV / UV 与环比，宽屏由真实数据铺满而非横向拉空。 */
+  [data-editorial] .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px 48px;
+    padding: 32px var(--page-gutter, clamp(20px, 2.5vw, 48px)) 24px;
+    border-bottom: 1px solid var(--ed-line);
+  }
+  [data-editorial] .page-head h1 { margin: 0; }
+  [data-editorial] .page-head .page-sub {
+    max-width: 56ch;
+    margin: 0;
+    color: var(--ed-muted);
+    font-size: 14px;
+  }
+  [data-page="report"] .hero > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 44ch);
+    grid-template-rows: auto auto;
+    align-items: end;
+    gap: 8px 48px;
+  }
+  [data-page="report"] .hero > .container .eyebrow { grid-column: 1; grid-row: 1; justify-self: start; }
+  [data-page="report"] .hero > .container h1 { grid-column: 1; grid-row: 2; }
+  [data-page="report"] .hero > .container .hero-sub {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-width: none;
+    margin: 0;
+  }
+  [data-editorial] .rp-stats { margin-block: 24px; }
+  [data-editorial] .rp-stats .v { font-size: clamp(24px, 2vw, 34px); }
+
+  [data-editorial] .rp-table {
+    display: block;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  [data-editorial] .rp-table tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  [data-editorial] .rp-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  [data-editorial] .rp-table tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "rank path"
+      "pv uv"
+      "delta delta";
+    align-content: start;
+    gap: 12px 16px;
+    min-width: 0;
+    padding: 18px 20px;
+    border: 1px solid var(--ed-line);
+    border-radius: var(--ss-radius, 14px);
+    background: var(--ed-bg);
+  }
+  [data-editorial] .rp-table td {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+  }
+  [data-editorial] .rp-table td::before {
+    font-size: 11px;
+    color: var(--ed-muted);
+    letter-spacing: 0.02em;
+  }
+  [data-editorial] .rp-table td.rp-rank {
+    grid-area: rank;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 36px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ed-brand) 10%, transparent);
+    color: var(--ed-brand);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-editorial] .rp-table td.rp-rank::before { content: none; }
+  [data-editorial] .rp-table tr:nth-child(-n+3) td.rp-rank {
+    background: var(--ed-brand);
+    color: #fff;
+  }
+  [data-editorial] .rp-table td:nth-child(2) { grid-area: path; font-size: 15px; font-weight: 600; }
+  [data-editorial] .rp-table .rp-path { font-size: 15px; word-break: break-word; }
+  [data-editorial] .rp-table td:nth-child(2)::before { content: none; }
+  [data-editorial] .rp-table td:nth-child(3) { grid-area: pv; }
+  [data-editorial] .rp-table td:nth-child(4) { grid-area: uv; }
+  [data-editorial] .rp-table td:nth-child(5) { grid-area: delta; }
+  [data-editorial] .rp-table td:nth-child(3)::before { content: "浏览量 PV"; }
+  [data-editorial] .rp-table td:nth-child(4)::before { content: "访客数 UV"; }
+  [data-editorial] .rp-table td:nth-child(5)::before { content: "环比"; }
+  [data-editorial] .rp-table td:nth-child(3),
+  [data-editorial] .rp-table td:nth-child(4) {
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-editorial] .rp-notice {
+    display: grid;
+    grid-template-columns: minmax(140px, 200px) minmax(0, 1fr);
+    gap: 10px 32px;
+    align-items: start;
+    margin-top: 20px;
+    padding: 20px 24px;
+  }
+  [data-editorial] .rp-notice strong { grid-row: 1 / span 2; }
+  [data-editorial] .rp-notice p { margin: 0; }
 }

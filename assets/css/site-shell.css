@@ -13,11 +13,13 @@ html, body { margin: 0; padding: 0; }
   --ss-maxw: none;
   --ss-read: none;
   --ss-brand: #3b6cff;           /* 运行时由 site-shell.js 按注册表覆盖 */
-  --ss-bg: #ffffff;
-  --ss-surface: #f6f8fc;
-  --ss-fg: #1f2937;
-  --ss-muted: #64748b;
-  --ss-line: rgba(15, 23, 42, 0.12);
+  /* 页脚/悬浮按钮跟随宿主站点配色令牌，避免暗色下蓝灰底与暖色站点正文割裂；
+     兼容 --bg / --color-background / --color-bg 两套站点令牌命名，末位为独立页兜底。 */
+  --ss-bg: var(--bg, var(--color-background, var(--color-bg, #ffffff)));
+  --ss-surface: var(--bg-soft, var(--surface, var(--color-surface, var(--color-surface-2, #f6f8fc))));
+  --ss-fg: var(--text, var(--color-text, #1f2937));
+  --ss-muted: var(--text-muted, var(--color-muted-text, var(--text-dim, #64748b)));
+  --ss-line: var(--border, var(--color-border, rgba(15, 23, 42, 0.12)));
   --ss-radius: 14px;
   /* 等值消费平台阴影令牌（tokens.css 分发）；令牌缺失时 fallback 到同值字面量 */
   --ss-shadow: var(--shadow-sm, 0 1px 2px rgba(18, 23, 42, 0.06));
@@ -26,12 +28,8 @@ html, body { margin: 0; padding: 0; }
   --ss-editorial-brand: var(--ss-brand);
 }
 
+/* 暗色只切换阴影：背景/前景/分割线已由 :root 动态跟随站点暗色令牌，不再另写一套蓝灰调色板 */
 [data-theme="dark"] {
-  --ss-bg: #0f1623;
-  --ss-surface: #172033;
-  --ss-fg: #e6edf7;
-  --ss-muted: #9aa8bd;
-  --ss-line: rgba(226, 235, 247, 0.16);
   --ss-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.4));
 }
 

@@ -77,7 +77,7 @@ const SITES = [
     tagline: '只做年表，不做评论', group: 'content', type: 'content',
     brand: '#8c5a3c', icp: '京ICP备18062653号-24', adQuota: 2,
     about: '/about.html', privacy: '/about.html#privacy', sitemap: '/sitemap.xml',
-    source: '年表以公开史料与中台结构化事件表为准。',
+    source: '年表条目依据公开史料整理，并附来源出处供读者核对。',
     update: '事件按考据结果增补，修订会在条目内标注。',
   },
   {

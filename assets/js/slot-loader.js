@@ -1,7 +1,7 @@
 /* slot-loader.js · WO-210 单一加载器（自动生成，勿手改）
- * 由 packages/site-sdk/src 下 ad-slots / coupon-slot / img-slot / mp-slot 四文件拼接，
- * 行为等价：四模块各自独立 IIFE、自启、暴露 window.{AdSlots,CouponSlot,ImgSlot,MpSlot}。
- * 页面把 4 个 slot <script> 换成 1 个 slot-loader.js 即可少 3 个请求。 */
+ * 由 packages/site-sdk/src 下 ad-slots.js / coupon-slot.js / img-slot.js / mp-slot.js 拼接，
+ * 行为等价：各模块独立 IIFE、自启、暴露对应 window.*Slot。
+ * 页面把多个 slot <script> 换成 1 个 slot-loader.js 即可少请求。 */
 
 /* ===== ad-slots.js ===== */
 /* ==========================================================================

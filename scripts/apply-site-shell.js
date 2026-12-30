@@ -217,15 +217,41 @@ const EN_SITE_COPY = {
     disclaimer: 'Product titles, images, prices and offers are aggregated from third-party platforms. Verify all details on the official merchant page before buying.',
   },
   'xuyiheng.com': {
-    name: 'Growth Notes', tagline: 'Everyday calculators, personal growth records and practical tools',
-    source: 'Algorithms and copy are curated by the site; results are for everyday reference.',
-    update: 'Tools improve with feedback; major algorithm changes are documented on the about page.',
+    name: 'Yiheng Notes', tagline: 'Everyday calculations, growth tracking and practical tools',
+    source: 'Formulas and copy are maintained by this site; results are for everyday reference.',
+    update: 'Updated from user feedback; major formula changes are noted on the About page.',
   },
 };
 
 function siteView(site, lang) {
   if (lang !== 'en' || !site) return site;
   return Object.assign({}, site, EN_SITE_COPY[site.domain] || {});
+}
+
+function enHref(href, lang) {
+  const s = String(href || '');
+  return lang === 'en' && s.charAt(0) === '/' ? '/en' + s : s;
+}
+
+// 英文页运行期配置必须与英文镜像同源：除站点文案外，兄弟站/相关站标签也一并英文化，
+// 避免 CI 在 Build 之后重跑注入器时把 #site-shell-config 写回中文。
+function configView(cfg, lang) {
+  if (lang !== 'en' || !cfg) return cfg;
+  const view = Object.assign({}, cfg);
+  const copy = EN_SITE_COPY[cfg.domain];
+  if (copy) { view.name = copy.name; view.tagline = copy.tagline; }
+  view.sister = (cfg.sister || []).map((item) => {
+    const m = String(item.url || '').match(/^https?:\/\/([^/]+)/i);
+    const peer = m ? R.get(m[1]) : null;
+    const en = peer ? siteView(peer, lang) : null;
+    return en ? Object.assign({}, item, { label: en.name + ' · ' + en.domain }) : item;
+  });
+  view.related = (cfg.related || []).map((item) => {
+    const peer = R.get(item.domain);
+    const en = peer ? siteView(peer, lang) : null;
+    return en ? Object.assign({}, item, { name: en.name, tagline: en.tagline }) : item;
+  });
+  return view;
 }
 
 function relatedView(item, lang) {
@@ -349,6 +375,8 @@ function footIcon(name) {
 
 function renderFooter(site, cfg, legacy, lang) {
   site = siteView(site, lang);
+  const about = enHref(site.about, lang), privacy = enHref(site.privacy, lang);
+  const contact = enHref(site.contact, lang), terms = enHref(site.terms, lang);
   const icp = ((legacy || '').match(/[\u4e00-\u9fa5]{0,2}ICP备\d+号-\d+/) || [])[0] || site.icp;
   // WO-194 公安备案号：缺省（尚未申请到号码）不输出任何链接，不得写占位号
   const gongan = resolveGongan(site, legacy);
@@ -371,7 +399,7 @@ function renderFooter(site, cfg, legacy, lang) {
     '  <div class="ss-wrap">\n' +
     '    <div class="ss-head">\n' +
     '      <div class="ss-brand">\n' +
-    '        <a class="ss-brand-link" href="/">' + esc(site.name) + '</a>\n' +
+    '        <a class="ss-brand-link" href="' + (lang === 'en' ? '/en/' : '/') + '">' + esc(site.name) + '</a>\n' +
     '        <p class="ss-tagline">' + esc(site.tagline) + '</p>\n' +
     '        <p class="ss-contact">' + footIcon('mail') + '<a href="mailto:' + R.CONTACT_EMAIL + '">' + R.CONTACT_EMAIL + '</a></p>\n' +
     '      </div>\n' +
@@ -389,10 +417,10 @@ function renderFooter(site, cfg, legacy, lang) {
     '    <div class="ss-bottom">\n' +
     '      <span>© ' + new Date().getFullYear() + ' ' + esc(site.name) + '</span>\n' +
     '      <nav aria-label="' + esc(i18n(lang, '页脚链接', 'Footer links')) + '">' +
-    '<a href="' + esc(site.about) + '">' + esc(i18n(lang, '关于', 'About')) + '</a>' +
-    '<a href="' + esc(site.privacy) + '">' + esc(i18n(lang, '隐私', 'Privacy')) + '</a>' +
-    (site.contact ? '<a href="' + esc(site.contact) + '">' + esc(i18n(lang, '联系', 'Contact')) + '</a>' : '') +
-    (site.terms ? '<a href="' + esc(site.terms) + '">' + esc(i18n(lang, '条款', 'Terms')) + '</a>' : '') +
+    '<a href="' + esc(about) + '">' + esc(i18n(lang, '关于', 'About')) + '</a>' +
+    '<a href="' + esc(privacy) + '">' + esc(i18n(lang, '隐私', 'Privacy')) + '</a>' +
+    (site.contact ? '<a href="' + esc(contact) + '">' + esc(i18n(lang, '联系', 'Contact')) + '</a>' : '') +
+    (site.terms ? '<a href="' + esc(terms) + '">' + esc(i18n(lang, '条款', 'Terms')) + '</a>' : '') +
     '<a href="' + esc(site.sitemap) + '">' + esc(i18n(lang, '站点地图', 'Sitemap')) + '</a>' +
     '<a href="' + R.ICP_URL + '" target="_blank" rel="noopener">' + esc(icp) + '</a>' +
     (gongan ? '<a href="' + R.GONGAN_URL + gongan.replace(/\D/g, '') + '" target="_blank" rel="noopener noreferrer">' + esc(gongan) + '</a>' : '') +
@@ -467,9 +495,9 @@ function renderAbout(site, lang) {
     '    <a class="ss-about-mail" href="mailto:' + R.CONTACT_EMAIL + '">' + R.CONTACT_EMAIL + '</a>\n' +
     '  </div>\n' +
     '  <p class="ss-about-links">' +
-    '<a href="' + esc(site.privacy) + '">' + esc(isEn ? 'Privacy' : '隐私') + '</a> · ' +
-    (site.contact ? '<a href="' + esc(site.contact) + '">' + esc(isEn ? 'Contact' : '联系') + '</a> · ' : '') +
-    (site.terms ? '<a href="' + esc(site.terms) + '">' + esc(isEn ? 'Terms' : '条款') + '</a> · ' : '') +
+    '<a href="' + esc(enHref(site.privacy, lang)) + '">' + esc(isEn ? 'Privacy' : '隐私') + '</a> · ' +
+    (site.contact ? '<a href="' + esc(enHref(site.contact, lang)) + '">' + esc(isEn ? 'Contact' : '联系') + '</a> · ' : '') +
+    (site.terms ? '<a href="' + esc(enHref(site.terms, lang)) + '">' + esc(isEn ? 'Terms' : '条款') + '</a> · ' : '') +
     '<a href="' + esc(site.sitemap) + '">' + esc(isEn ? 'Sitemap' : '站点地图') + '</a> · ' +
     '<a href="' + R.HUB_PATH + '">' + esc(isEn ? 'All sites' : '全部站点') + '</a></p>\n' +
     '</section>';
@@ -566,9 +594,9 @@ function injectFooter(html, site, cfg, lang) {
       const actual = (legacy.match(/href="([^"]*beian\.gov\.cn[^"]*)"/i) || [])[1] || '';
       // WO-487：站点信任页配置变化也要刷新页脚，仅靠 SHELL_VERSION 会在不升版时
       // 把新的隐私 / 联系 / 条款入口挡在旧产物里；其他站点无这些字段则保持原样。
-      const trustCurrent = legacy.includes('href="' + esc(site.privacy) + '"')
-        && (!site.contact || legacy.includes('href="' + esc(site.contact) + '"'))
-        && (!site.terms || legacy.includes('href="' + esc(site.terms) + '"'));
+      const trustCurrent = legacy.includes('href="' + esc(enHref(site.privacy, lang)) + '"')
+        && (!site.contact || legacy.includes('href="' + esc(enHref(site.contact, lang)) + '"'))
+        && (!site.terms || legacy.includes('href="' + esc(enHref(site.terms, lang)) + '"'));
       if (expected === actual && trustCurrent) return html;
       if (expected !== actual) return patchGonganLink(html, legacy, gongan);
       return html.replace(shellRe, () => renderFooter(site, cfg, legacy, lang));
@@ -648,9 +676,10 @@ function injectHtml(html, ctx) {
   // 第三轮 unslop：编辑式栅格以 body 级 opt-in 生效，内容顺序与业务标记不变。
   out = out.replace(/<body(\s[^>]*)?>/i, (tag) => /data-editorial=/.test(tag) ? tag : tag.replace(/>$/, ' data-editorial="1">'));
   out = replaceOrInsert(out, 'css', renderCss(ctx.refs), /<\/head>/i);
-  out = replaceOrInsert(out, 'runtime', renderRuntime(ctx.cfg, ctx.refs, ctx.lang), /<\/body>/i);
+  const cfg = configView(ctx.cfg, ctx.lang);
+  out = replaceOrInsert(out, 'runtime', renderRuntime(cfg, ctx.refs, ctx.lang), /<\/body>/i);
   if (!ctx.isHub && !ctx.isError) {
-    out = injectFooter(out, ctx.site, ctx.cfg, ctx.lang);
+    out = injectFooter(out, ctx.site, cfg, ctx.lang);
     if (ctx.isAbout) out = injectAbout(out, ctx.site, ctx.lang);
   }
   return out;

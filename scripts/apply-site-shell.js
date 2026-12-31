@@ -675,6 +675,11 @@ function injectHtml(html, ctx) {
   if (ctx.isError) out = out.replace(/<body(\s[^>]*)?>/i, tag => /data-site-shell-error=/.test(tag) ? tag : tag.replace(/>$/, ' data-site-shell-error="1">'));
   // 第三轮 unslop：编辑式栅格以 body 级 opt-in 生效，内容顺序与业务标记不变。
   out = out.replace(/<body(\s[^>]*)?>/i, (tag) => /data-editorial=/.test(tag) ? tag : tag.replace(/>$/, ' data-editorial="1">'));
+  // 无图标声明的页面让浏览器默认请求 /favicon.ico，线上会报 404；补一个内联图标兜底。
+  if (!/<link\b[^>]*\brel=["']?(?:shortcut )?icon["']?/i.test(out)) {
+    out = out.replace(/<\/head>/i,
+      '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'%3E%3Crect width=\'32\' height=\'32\' rx=\'8\' fill=\'%232457d6\'/%3E%3Ccircle cx=\'16\' cy=\'16\' r=\'6\' fill=\'%23fff\'/%3E%3C/svg%3E">\n</head>');
+  }
   out = replaceOrInsert(out, 'css', renderCss(ctx.refs), /<\/head>/i);
   const cfg = configView(ctx.cfg, ctx.lang);
   out = replaceOrInsert(out, 'runtime', renderRuntime(cfg, ctx.refs, ctx.lang), /<\/body>/i);

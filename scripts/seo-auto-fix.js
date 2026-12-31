@@ -380,6 +380,7 @@ function findOrphans(root, files, sitemapPaths, noindexPaths) {
 }
 
 function renderOrphanBlock(orphans) {
+  if (!orphans || !orphans.length) return '';
   const items = orphans.map(o =>
     '      <li><a href="' + escapeAttr(o.href) + '">' + escapeHtml(o.title || o.href) + '</a></li>').join('\n');
   return '<!-- ' + ORPHAN_MARK + ':START -->\n' +
@@ -391,7 +392,8 @@ function renderOrphanBlock(orphans) {
 }
 
 function ensureOrphanBlock(html, block) {
-  const re = new RegExp('<!--\\s*' + escapeRe(ORPHAN_MARK) + ':START\\s*-->[\\s\\S]*?<!--\\s*' + escapeRe(ORPHAN_MARK) + ':END\\s*-->', 'i');
+  const re = new RegExp('<!--\\s*' + escapeRe(ORPHAN_MARK) + ':START\\s*-->[\\s\\S]*?<!--\\s*' + escapeRe(ORPHAN_MARK) + ':END\\s*-->\\s*', 'i');
+  if (!block) return html.replace(re, '');
   if (re.test(html)) return html.replace(re, block);
   if (/<\/main\s*>/i.test(html)) return html.replace(/<\/main\s*>/i, block + '\n</main>');
   return insertBeforeHeadClose(html, block);

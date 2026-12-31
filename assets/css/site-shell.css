@@ -318,7 +318,7 @@ footer.ss-footer {
 
 /* ------------------------------ 站群页 ------------------------------ */
 .ss-hub { margin: 0; background: var(--ss-bg); color: var(--ss-fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
-.ss-hub-main { max-width: none; width: 100%; margin: 0; padding: 16px 24px 32px; }
+.ss-hub-main { box-sizing: border-box; max-width: none; width: 100%; margin: 0; padding: 16px 24px 32px; }
 .ss-hub-head h1 { margin: 20px 0 8px !important; font-size: 30px !important; }
 .ss-hub-head p { margin: 0 !important; color: var(--ss-muted); font-size: 14px; }
 .ss-hub-back, .ss-hub a { color: var(--ss-brand) !important; text-decoration: none; }

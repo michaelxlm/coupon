@@ -138,9 +138,23 @@
 
   function load() {
     try {
-      fetch(API + '?domain=' + encodeURIComponent(siteDomain()), { credentials: 'omit' })
+      var domain = siteDomain();
+      var cacheKey = 'domain-sale:' + domain;
+      var cached = null;
+      try { cached = sessionStorage.getItem(cacheKey); } catch (e) { /* 隐私模式禁用存储 */ }
+      if (cached) {
+        try { apply(JSON.parse(cached)); } catch (e) { /* 缓存损坏则重新拉取 */ }
+        return;
+      }
+      fetch(API + '?domain=' + encodeURIComponent(domain), { credentials: 'omit' })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (json) { apply(json && json.data); })
+        .then(function (json) {
+          var data = json && json.data;
+          if (data && data.enabled === true && data.email) {
+            try { sessionStorage.setItem(cacheKey, JSON.stringify(data)); } catch (e) {}
+          }
+          apply(data);
+        })
         .catch(function () { /* 取不到配置则不展示任何转让 UI */ });
     } catch (e) { /* 老浏览器无 fetch：静默降级 */ }
   }

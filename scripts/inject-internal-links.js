@@ -141,13 +141,21 @@ function injectIntoHtml(html, entries) {
   // 1) 先吃掉旧注入块，得到「干净页」，保证幂等（重跑不累加）
   const clean = src.replace(BLOCK_OPEN_RE, '');
 
-  // 2) 去重 + 剔除正文里已自然链到的 href
+  // 2) 去重 + 剔除正文里已自然链到的 href + 剔除无法区分页面的重复锚文本
   const seen = new Set();
+  const anchorCount = new Map();
+  for (const e of entries) {
+    if (!e || !e.href || seen.has(e.href)) continue;
+    seen.add(e.href);
+    const anchor = String(e.anchor || e.href).trim();
+    anchorCount.set(anchor, (anchorCount.get(anchor) || 0) + 1);
+  }
   const toInject = [];
   let skippedDup = 0;
   for (const e of entries) {
-    if (!e || !e.href || seen.has(e.href)) { skippedDup += 1; continue; }
-    seen.add(e.href);
+    if (!e || !e.href) { skippedDup += 1; continue; }
+    const anchor = String(e.anchor || e.href).trim();
+    if ((anchorCount.get(anchor) || 0) > 1) { skippedDup += 1; continue; }
     // 正文（去块后）已存在指向该 href 的 <a>，不重复注入
     const natural = new RegExp(`<a\\b[^>]*href=["']${escapeAttr(e.href).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`, 'i');
     if (natural.test(clean)) { skippedDup += 1; continue; }
